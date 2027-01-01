@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Plane에 오신 것을 환영합니다",
-      "welcome_with_name": "{name}님, Plane에 오신 것을 환영합니다",
-      "intro": "Plane을 선택해 주셔서 감사합니다. 이제 프로젝트를 손쉽게 관리할 수 있습니다. 프로젝트를 만들어 시작하세요.",
+      "welcome": "Spacecraft에 오신 것을 환영합니다",
+      "welcome_with_name": "{name}님, Spacecraft에 오신 것을 환영합니다",
+      "intro": "Spacecraft를 선택해 주셔서 감사합니다. 이제 프로젝트를 손쉽게 관리할 수 있습니다. 프로젝트를 만들어 시작하세요.",
       "start": "제품 둘러보기",
       "skip": "건너뛰고 직접 살펴보기",
       "sidebar_title": "시작해 볼까요?",
-      "sidebar_subtitle": "Plane을 더 알차게 활용하세요.",
+      "sidebar_subtitle": "Spacecraft를 더 알차게 활용하세요.",
       "work_items": {
         "title": "작업 항목으로 계획 세우기",
-        "description": "작업 항목은 Plane의 기본 단위입니다. Plane에서 사용하는 개념은 대부분 작업 항목이나 그 속성과 관련이 있습니다."
+        "description": "작업 항목은 Spacecraft의 기본 단위입니다. Spacecraft에서 사용하는 개념은 대부분 작업 항목이나 그 속성과 관련이 있습니다."
       },
       "cycles": {
         "title": "사이클로 작업 진행하기",
@@ -34,7 +34,7 @@
       "not_right_now": "지금은 안 함",
       "create_project": {
         "title": "프로젝트 생성",
-        "description": "Plane에서 대부분의 작업은 프로젝트로 시작됩니다.",
+        "description": "Spacecraft에서 대부분의 작업은 프로젝트로 시작됩니다.",
         "cta": "시작하기"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "이 작업 공간 설정"
       },
       "personalize_account": {
-        "title": "Plane을 개인화하세요.",
+        "title": "Spacecraft를 개인화하세요.",
         "description": "사진, 색상 등을 선택하세요.",
         "cta": "지금 개인화"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Plane의 새로운 기능"
+      "title": "Spacecraft의 새로운 기능"
     },
     "quick_tutorial": {
       "title": "빠른 튜토리얼"
@@ -88,7 +88,6 @@
       "reordering_failed": "위젯 재정렬 중 오류가 발생했습니다."
     },
     "manage_widgets": "위젯 관리",
-    "title": "홈",
-    "star_us_on_github": "GitHub에서 별표"
+    "title": "홈"
   }
 }

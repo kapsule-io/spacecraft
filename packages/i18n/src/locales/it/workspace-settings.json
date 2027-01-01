@@ -2,7 +2,7 @@
   "workspace_settings": {
     "page_label": "{workspace} - Impostazioni generali",
     "key_created": "Chiave creata",
-    "copy_key": "Copia e salva questa chiave segreta in Plane Pages. Non potrai vederla dopo aver cliccato Chiudi. È stato scaricato un file CSV contenente la chiave.",
+    "copy_key": "Copia e salva questa chiave segreta in Spacecraft Pages. Non potrai vederla dopo aver cliccato Chiudi. È stato scaricato un file CSV contenente la chiave.",
     "token_copied": "Token copiato negli appunti.",
     "settings": {
       "general": {
@@ -62,11 +62,6 @@
         "leave_input_label": "Digita il nome di questo spazio di lavoro per continuare.",
         "description": "Gestisci l'accesso a questo spazio di lavoro.",
         "leave_title": "Lasciare lo spazio di lavoro?"
-      },
-      "billing_and_plans": {
-        "heading": "Fatturazione e piani",
-        "description": "Scegli il tuo piano, gestisci gli abbonamenti e aggiorna facilmente man mano che le tue esigenze crescono.",
-        "title": "Fatturazione e Piani"
       },
       "exports": {
         "heading": "Esportazioni",
@@ -140,7 +135,7 @@
         "generating": "Generazione in corso",
         "delete": {
           "title": "Elimina token API",
-          "description": "Qualsiasi applicazione che utilizza questo token non avrà più accesso ai dati di Plane. Questa azione non può essere annullata.",
+          "description": "Qualsiasi applicazione che utilizza questo token non avrà più accesso ai dati di Spacecraft. Questa azione non può essere annullata.",
           "success": {
             "title": "Successo!",
             "message": "Il token API è stato eliminato con successo"

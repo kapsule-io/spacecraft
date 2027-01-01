@@ -127,7 +127,8 @@ export function DevErrorComponent({ error, onGoHome, onReload }: DevErrorCompone
 
             <div className="rounded-md bg-layer-1 p-4">
               <p className="text-body-xs-regular text-secondary">
-                An unknown error occurred. Please try refreshing the page or contact support if the problem persists.
+                An unknown error occurred. Please try refreshing the page or contact your administrator if the problem
+                persists.
               </p>
             </div>
 

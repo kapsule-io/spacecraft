@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "歡迎使用 Plane",
-      "welcome_with_name": "{name}，歡迎使用 Plane",
-      "intro": "很高興您選擇試用 Plane。現在您可以輕鬆管理專案了。先建立一個專案吧。",
+      "welcome": "歡迎使用 Spacecraft",
+      "welcome_with_name": "{name}，歡迎使用 Spacecraft",
+      "intro": "很高興您選擇試用 Spacecraft。現在您可以輕鬆管理專案了。先建立一個專案吧。",
       "start": "查看產品導覽",
       "skip": "不用了，我想自己探索",
       "sidebar_title": "開始使用",
-      "sidebar_subtitle": "充分運用 Plane 的功能。",
+      "sidebar_subtitle": "充分運用 Spacecraft 的功能。",
       "work_items": {
         "title": "用工作事項擬定計畫",
-        "description": "工作事項是 Plane 的基本單位。Plane 中的大多數概念都與工作事項或其屬性有關。"
+        "description": "工作事項是 Spacecraft 的基本單位。Spacecraft 中的大多數概念都與工作事項或其屬性有關。"
       },
       "cycles": {
         "title": "用週期推進工作",
@@ -34,7 +34,7 @@
       "not_right_now": "現在不要",
       "create_project": {
         "title": "建立專案",
-        "description": "Plane 中的大多數事情都始於一個專案。",
+        "description": "Spacecraft 中的大多數事情都始於一個專案。",
         "cta": "開始使用"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "設定此工作區"
       },
       "personalize_account": {
-        "title": "讓 Plane 成為您的。",
+        "title": "讓 Spacecraft 成為您的。",
         "description": "選擇您的圖片、配色及其他個人化設定。",
         "cta": "立即個人化"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Plane 新功能"
+      "title": "Spacecraft 新功能"
     },
     "quick_tutorial": {
       "title": "快速教學"
@@ -88,7 +88,6 @@
       "reordering_failed": "重新排序小工具時發生錯誤。"
     },
     "manage_widgets": "管理小工具",
-    "title": "首頁",
-    "star_us_on_github": "在 GitHub 上給我們星星"
+    "title": "首頁"
   }
 }

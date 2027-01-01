@@ -223,12 +223,6 @@
       }
     }
   },
-  "bulk_operations": {
-    "upgrade_banner": {
-      "message": "Ändra status, prioritet med mera för flera arbetsuppgifter samtidigt. Spara i snitt tre minuter per åtgärd.",
-      "cta": "Uppgradera till One"
-    }
-  },
   "epic": {
     "new": "Ny epic",
     "label": "{count, plural, one {Epic} other {Epics}}",

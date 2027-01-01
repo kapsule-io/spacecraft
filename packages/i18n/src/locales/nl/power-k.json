@@ -136,9 +136,7 @@
     },
     "help_actions": {
       "open_keyboard_shortcuts": "Sneltoetsen openen",
-      "open_plane_documentation": "Plane-documentatie openen",
-      "join_forum": "Word lid van ons Forum",
-      "report_bug": "Een bug melden"
+      "open_plane_documentation": "Spacecraft-documentatie openen"
     },
     "page_placeholders": {
       "default": "Typ een opdracht of zoek",

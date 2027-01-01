@@ -53,13 +53,13 @@ export const InstanceProvider = observer(function InstanceProvider({ children }:
           <div className="z-50 container mx-auto flex h-[110px] flex-shrink-0 items-center justify-between gap-5 px-5 lg:px-0">
             <div className="flex items-center gap-x-2 py-10">
               {/* i18n-ignore: product name, matches the logo text */}
-              <Link to={`${SPACE_BASE_PATH}/`} aria-label="Plane">
+              <Link to={`${SPACE_BASE_PATH}/`} aria-label="Spacecraft">
                 <PlaneLockup className="h-7 w-auto text-primary" />
               </Link>
             </div>
           </div>
           <div className="absolute inset-0 z-0">
-            <img src={patternBackground} className="h-full w-screen object-cover" alt="Plane background pattern" />
+            <img src={patternBackground} className="h-full w-screen object-cover" alt="Spacecraft background pattern" />
           </div>
           <div className="relative z-10 flex-grow">
             <div className="relative mx-auto flex h-full w-full items-center justify-center overflow-y-auto px-6 py-10">

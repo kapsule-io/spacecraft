@@ -7,7 +7,7 @@
 import Link from "next/link";
 // plane packages
 import type { TAdminAuthErrorInfo } from "@plane/constants";
-import { SUPPORT_EMAIL, EAdminAuthErrorCodes, WEB_BASE_URL } from "@plane/constants";
+import { EAdminAuthErrorCodes, WEB_BASE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 
 export enum EErrorAlertType {
@@ -91,7 +91,7 @@ const errorCodeMessages: {
   },
   [EAdminAuthErrorCodes.ADMIN_USER_DEACTIVATED]: {
     title: `User account deactivated`,
-    message: () => `User account deactivated. Please contact ${SUPPORT_EMAIL ? SUPPORT_EMAIL : "administrator"}.`,
+    message: () => "User account deactivated. Please contact your administrator.",
   },
 };
 

@@ -136,9 +136,7 @@
     },
     "help_actions": {
       "open_keyboard_shortcuts": "Відкрити гарячі клавіші",
-      "open_plane_documentation": "Відкрити документацію Plane",
-      "join_forum": "Приєднатися до нашого форуму",
-      "report_bug": "Повідомити про помилку"
+      "open_plane_documentation": "Відкрити документацію Spacecraft"
     },
     "page_placeholders": {
       "default": "Введіть команду або пошуковий запит",

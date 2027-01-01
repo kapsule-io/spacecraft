@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "ワークスペースを作成",
-    "subheading": "Planeを使用するには、ワークスペースを作成するか参加する必要があります。",
+    "subheading": "Spacecraftを使用するには、ワークスペースを作成するか参加する必要があります。",
     "form": {
       "name": {
         "label": "ワークスペース名を設定",

@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Bun venit în Plane",
-      "welcome_with_name": "Bun venit în Plane, {name}",
-      "intro": "Mulțumim pentru interesul acordat aplicației Plane. Gestionarea proiectelor este acum mai simplă. Primul pas este crearea unui proiect.",
+      "welcome": "Bun venit în Spacecraft",
+      "welcome_with_name": "Bun venit în Spacecraft, {name}",
+      "intro": "Mulțumim pentru interesul acordat aplicației Spacecraft. Gestionarea proiectelor este acum mai simplă. Primul pas este crearea unui proiect.",
       "start": "Încep turul ghidat",
       "skip": "Nu, mulțumesc. Prefer să explorez pe cont propriu",
       "sidebar_title": "Să începem",
-      "sidebar_subtitle": "Cum să folosim Plane la maximum.",
+      "sidebar_subtitle": "Cum să folosim Spacecraft la maximum.",
       "work_items": {
         "title": "Planificarea cu ajutorul activităților",
-        "description": "Activitățile stau la baza aplicației Plane. Majoritatea conceptelor din Plane au legătură cu activitățile sau cu proprietățile acestora."
+        "description": "Activitățile stau la baza aplicației Spacecraft. Majoritatea conceptelor din Spacecraft au legătură cu activitățile sau cu proprietățile acestora."
       },
       "cycles": {
         "title": "Progresul în cicluri",
@@ -34,7 +34,7 @@
       "not_right_now": "Nu acum",
       "create_project": {
         "title": "Creează un proiect",
-        "description": "Majoritatea lucrurilor încep cu un proiect în Plane.",
+        "description": "Majoritatea lucrurilor încep cu un proiect în Spacecraft.",
         "cta": "Începe acum"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Configurează acest spațiu de lucru"
       },
       "personalize_account": {
-        "title": "Personalizează Plane.",
+        "title": "Personalizează Spacecraft.",
         "description": "Alege-ți poza de profil, culorile și multe altele.",
         "cta": "Personalizează acum"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Noutăți în Plane"
+      "title": "Noutăți în Spacecraft"
     },
     "quick_tutorial": {
       "title": "Tutorial rapid"
@@ -88,7 +88,6 @@
       "reordering_failed": "Eroare la reordonarea mini-aplicației."
     },
     "manage_widgets": "Gestionează mini-aplicațiile",
-    "title": "Acasă",
-    "star_us_on_github": "Dă-ne o stea pe GitHub"
+    "title": "Acasă"
   }
 }

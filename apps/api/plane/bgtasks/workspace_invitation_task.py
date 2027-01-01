@@ -47,7 +47,7 @@ def workspace_invitation(email, workspace_id, token, current_site, inviter):
 
         # Subject of the email
         inviter_name = get_name_for_email(user)
-        subject = f"{inviter_name} has invited you to join them in {workspace.name} on Plane"
+        subject = f"{inviter_name} has invited you to join them in {workspace.name} on Spacecraft"
 
         context = {
             "email": email,

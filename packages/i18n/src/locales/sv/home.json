@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Välkommen till Plane",
-      "welcome_with_name": "Välkommen till Plane, {name}",
-      "intro": "Vad kul att du vill testa Plane. Nu kan du enkelt hantera dina projekt. Skapa ett projekt för att komma igång.",
+      "welcome": "Välkommen till Spacecraft",
+      "welcome_with_name": "Välkommen till Spacecraft, {name}",
+      "intro": "Vad kul att du vill testa Spacecraft. Nu kan du enkelt hantera dina projekt. Skapa ett projekt för att komma igång.",
       "start": "Ta en produktrundtur",
       "skip": "Nej tack, jag utforskar på egen hand",
       "sidebar_title": "Nu sätter vi igång",
-      "sidebar_subtitle": "Få ut mer av Plane.",
+      "sidebar_subtitle": "Få ut mer av Spacecraft.",
       "work_items": {
         "title": "Planera med arbetsuppgifter",
-        "description": "Arbetsuppgiften är byggstenen i Plane. De flesta begrepp i Plane är kopplade till arbetsuppgifter eller deras egenskaper."
+        "description": "Arbetsuppgiften är byggstenen i Spacecraft. De flesta begrepp i Spacecraft är kopplade till arbetsuppgifter eller deras egenskaper."
       },
       "cycles": {
         "title": "Kom framåt med cykler",
@@ -34,7 +34,7 @@
       "not_right_now": "Inte just nu",
       "create_project": {
         "title": "Skapa ett projekt",
-        "description": "Det mesta börjar med ett projekt i Plane.",
+        "description": "Det mesta börjar med ett projekt i Spacecraft.",
         "cta": "Kom igång"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Konfigurera arbetsytan"
       },
       "personalize_account": {
-        "title": "Gör Plane till ditt eget.",
+        "title": "Gör Spacecraft till ditt eget.",
         "description": "Välj bild, färger och mer.",
         "cta": "Anpassa nu"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Nytt i Plane"
+      "title": "Nytt i Spacecraft"
     },
     "quick_tutorial": {
       "title": "Snabbguide"
@@ -88,7 +88,6 @@
       "reordering_failed": "Ett fel uppstod när ordningen på widgeten skulle ändras."
     },
     "manage_widgets": "Hantera widgetar",
-    "title": "Start",
-    "star_us_on_github": "Ge oss en stjärna på GitHub"
+    "title": "Start"
   }
 }

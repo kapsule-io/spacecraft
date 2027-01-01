@@ -2,7 +2,7 @@
   "workspace_settings": {
     "page_label": "{workspace} - Allmänna inställningar",
     "key_created": "Nyckel skapad",
-    "copy_key": "Kopiera och spara den här hemliga nyckeln i Sidor i Plane. Du kan inte se nyckeln igen efter att du klickar på Stäng. En CSV-fil med nyckeln har laddats ner.",
+    "copy_key": "Kopiera och spara den här hemliga nyckeln i Sidor i Spacecraft. Du kan inte se nyckeln igen efter att du klickar på Stäng. En CSV-fil med nyckeln har laddats ner.",
     "token_copied": "Token har kopierats till urklipp.",
     "settings": {
       "general": {
@@ -62,11 +62,6 @@
         "leave_input_label": "Skriv arbetsytans namn för att fortsätta.",
         "description": "Hantera åtkomst till den här arbetsytan.",
         "leave_title": "Lämna arbetsyta?"
-      },
-      "billing_and_plans": {
-        "heading": "Fakturering och planer",
-        "description": "Välj din plan, hantera prenumerationer och uppgradera enkelt i takt med att dina behov växer.",
-        "title": "Fakturering och planer"
       },
       "exports": {
         "heading": "Exporter",
@@ -140,7 +135,7 @@
         "generating": "Genererar",
         "delete": {
           "title": "Ta bort åtkomsttoken",
-          "description": "Alla applikationer som använder den här token förlorar åtkomsten till data i Plane. Den här åtgärden kan inte ångras.",
+          "description": "Alla applikationer som använder den här token förlorar åtkomsten till data i Spacecraft. Den här åtgärden kan inte ångras.",
           "success": {
             "title": "Klart",
             "message": "Token har tagits bort"
