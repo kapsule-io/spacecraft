@@ -6,7 +6,7 @@
 
 import { Link } from "react-router";
 // helpers
-import { SUPPORT_EMAIL, WEB_BASE_URL } from "@plane/constants";
+import { WEB_BASE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 
 export enum EPageTypes {
@@ -186,7 +186,7 @@ const errorCodeMessages: {
   },
   [EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED]: {
     title: `User account deactivated`,
-    message: () => `User account deactivated. Please contact ${SUPPORT_EMAIL ? SUPPORT_EMAIL : "administrator"}.`,
+    message: () => "User account deactivated. Please contact your administrator.",
   },
 
   [EAuthenticationErrorCodes.USER_DOES_NOT_EXIST]: {

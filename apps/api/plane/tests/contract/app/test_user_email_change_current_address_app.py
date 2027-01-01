@@ -505,7 +505,7 @@ class TestCodeMail:
         (message,) = outbox.outbox
         assert message.to == [NEW_EMAIL]
         assert message.subject == "Verify your new email address"
-        assert "Your login code for Plane" in message.alternatives[0][0]
+        assert "Your login code for Spacecraft" in message.alternatives[0][0]
 
 
 @pytest.mark.contract

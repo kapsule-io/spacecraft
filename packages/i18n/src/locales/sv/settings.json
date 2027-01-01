@@ -111,7 +111,7 @@
     "empty_state": {
       "activity": {
         "title": "Ingen aktivitet ännu",
-        "description": "Kom igång genom att skapa en ny arbetsuppgift. Lägg till detaljer och egenskaper och utforska mer i Plane för att se din aktivitet."
+        "description": "Kom igång genom att skapa en ny arbetsuppgift. Lägg till detaljer och egenskaper och utforska mer i Spacecraft för att se din aktivitet."
       },
       "assigned": {
         "title": "Inga arbetsuppgifter är tilldelade till dig",

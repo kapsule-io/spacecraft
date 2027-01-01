@@ -131,12 +131,12 @@
       "description": "Konfigurera automatiserade åtgärder för att effektivisera ditt projektarbetsflöde och minska manuellt arbete.",
       "auto-archive": {
         "title": "Arkivera stängda arbetsuppgifter automatiskt",
-        "description": "Plane arkiverar automatiskt arbetsuppgifter som har slutförts eller avbrutits.",
+        "description": "Spacecraft arkiverar automatiskt arbetsuppgifter som har slutförts eller avbrutits.",
         "duration": "Arkivera automatiskt arbetsuppgifter som har varit stängda i"
       },
       "auto-close": {
         "title": "Stäng arbetsuppgifter automatiskt",
-        "description": "Plane stänger automatiskt arbetsuppgifter som inte har slutförts eller avbrutits.",
+        "description": "Spacecraft stänger automatiskt arbetsuppgifter som inte har slutförts eller avbrutits.",
         "duration": "Stäng automatiskt arbetsuppgifter som har varit inaktiva i",
         "auto_close_status": "Status för automatisk stängning"
       }

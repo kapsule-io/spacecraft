@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Vitajte v Plane",
-      "welcome_with_name": "Vitajte v Plane, {name}",
-      "intro": "Teší nás, že ste sa rozhodli vyskúšať Plane. Teraz môžete jednoducho spravovať svoje projekty. Začnite vytvorením projektu.",
+      "welcome": "Vitajte v Spacecraft",
+      "welcome_with_name": "Vitajte v Spacecraft, {name}",
+      "intro": "Teší nás, že ste sa rozhodli vyskúšať Spacecraft. Teraz môžete jednoducho spravovať svoje projekty. Začnite vytvorením projektu.",
       "start": "Spustiť prehliadku produktu",
       "skip": "Nie, ďakujem, prejdem si to bez sprievodcu",
       "sidebar_title": "Začíname",
-      "sidebar_subtitle": "Využite možnosti Plane naplno.",
+      "sidebar_subtitle": "Využite možnosti Spacecraft naplno.",
       "work_items": {
         "title": "Plánovanie pomocou pracovných položiek",
-        "description": "Pracovná položka je základným stavebným prvkom Plane. Väčšina pojmov v Plane súvisí s pracovnými položkami alebo ich vlastnosťami."
+        "description": "Pracovná položka je základným stavebným prvkom Spacecraft. Väčšina pojmov v Spacecraft súvisí s pracovnými položkami alebo ich vlastnosťami."
       },
       "cycles": {
         "title": "Rýchlejší postup vďaka cyklom",
@@ -34,7 +34,7 @@
       "not_right_now": "Teraz nie",
       "create_project": {
         "title": "Vytvoriť projekt",
-        "description": "Väčšina vecí začína projektom v Plane.",
+        "description": "Väčšina vecí začína projektom v Spacecraft.",
         "cta": "Začať"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Konfigurovať tento priestor"
       },
       "personalize_account": {
-        "title": "Prispôsobte si Plane.",
+        "title": "Prispôsobte si Spacecraft.",
         "description": "Vyberte si obrázok, farby a ďalšie.",
         "cta": "Prispôsobiť teraz"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Novinky v Plane"
+      "title": "Novinky v Spacecraft"
     },
     "quick_tutorial": {
       "title": "Rýchly tutoriál"
@@ -88,7 +88,6 @@
       "reordering_failed": "Pri presúvaní widgetu došlo k chybe."
     },
     "manage_widgets": "Spravovať widgety",
-    "title": "Domov",
-    "star_us_on_github": "Ohodnoťte nás na GitHube"
+    "title": "Domov"
   }
 }

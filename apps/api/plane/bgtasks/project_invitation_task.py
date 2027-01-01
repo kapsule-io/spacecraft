@@ -31,7 +31,7 @@ def project_invitation(email, project_id, token, current_site, invitor):
         abs_url = current_site + relativelink
 
         inviter_name = get_name_for_email(user)
-        subject = f"{inviter_name} invited you to join {project.name} on Plane"
+        subject = f"{inviter_name} invited you to join {project.name} on Spacecraft"
 
         context = {
             "email": email,

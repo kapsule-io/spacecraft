@@ -15,13 +15,13 @@ import { useInstance } from "@/hooks/store/use-instance";
 
 const authContentMap = {
   [EAuthModes.SIGN_IN]: {
-    pageTitle: "Sign up",
+    pageTitle: "Sign in",
     text: "auth.common.new_to_plane",
     linkText: "Sign up",
     linkHref: "/sign-up",
   },
   [EAuthModes.SIGN_UP]: {
-    pageTitle: "Sign in",
+    pageTitle: "Sign up",
     text: "auth.common.already_have_an_account",
     linkText: "Sign in",
     linkHref: "/sign-in",
@@ -68,11 +68,11 @@ export function AuthHeaderBase(props: TAuthHeaderBase) {
   const { pageTitle, additionalAction } = props;
   return (
     <>
-      <PageHead title={pageTitle + " - Plane"} />
+      <PageHead title={pageTitle + " - Spacecraft"} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
         {/* i18n-ignore: product name, matches the logo text */}
-        <Link href="/" aria-label="Plane">
-          <PlaneLockup height={20} width={95} className="text-primary" />
+        <Link href="/" aria-label="Spacecraft">
+          <PlaneLockup height={20} width={128} className="text-primary" />
         </Link>
         {additionalAction}
       </div>

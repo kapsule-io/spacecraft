@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Boas-vindas ao Plane",
-      "welcome_with_name": "Boas-vindas ao Plane, {name}",
-      "intro": "Que bom que você decidiu experimentar o Plane. Agora você pode gerenciar seus projetos com facilidade. Crie um projeto para começar.",
+      "welcome": "Boas-vindas ao Spacecraft",
+      "welcome_with_name": "Boas-vindas ao Spacecraft, {name}",
+      "intro": "Que bom que você decidiu experimentar o Spacecraft. Agora você pode gerenciar seus projetos com facilidade. Crie um projeto para começar.",
       "start": "Fazer um tour guiado",
       "skip": "Agradeço, mas prefiro explorar por conta própria",
       "sidebar_title": "Vamos começar",
-      "sidebar_subtitle": "Aproveite mais o Plane.",
+      "sidebar_subtitle": "Aproveite mais o Spacecraft.",
       "work_items": {
         "title": "Planeje com itens de trabalho",
-        "description": "Os itens de trabalho são a base do Plane. A maioria dos conceitos do Plane está relacionada aos itens de trabalho ou às suas propriedades."
+        "description": "Os itens de trabalho são a base do Spacecraft. A maioria dos conceitos do Spacecraft está relacionada aos itens de trabalho ou às suas propriedades."
       },
       "cycles": {
         "title": "Avance com os ciclos",
@@ -34,7 +34,7 @@
       "not_right_now": "Agora não",
       "create_project": {
         "title": "Criar um projeto",
-        "description": "A maioria das coisas começa com um projeto no Plane.",
+        "description": "A maioria das coisas começa com um projeto no Spacecraft.",
         "cta": "Começar"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Configurar este espaço de trabalho"
       },
       "personalize_account": {
-        "title": "Personalize o Plane.",
+        "title": "Personalize o Spacecraft.",
         "description": "Escolha sua foto, cores e muito mais.",
         "cta": "Personalizar agora"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Novidades no Plane"
+      "title": "Novidades no Spacecraft"
     },
     "quick_tutorial": {
       "title": "Tutorial rápido"
@@ -88,7 +88,6 @@
       "reordering_failed": "Ocorreu um erro ao reordenar o widget."
     },
     "manage_widgets": "Gerenciar widgets",
-    "title": "Página inicial",
-    "star_us_on_github": "Nos dê uma estrela no GitHub"
+    "title": "Página inicial"
   }
 }

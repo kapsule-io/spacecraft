@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Witamy w Plane",
-      "welcome_with_name": "Witamy w Plane, {name}",
-      "intro": "Dziękujemy za wypróbowanie Plane. Teraz można łatwo zarządzać projektami. Na początek wystarczy utworzyć projekt.",
+      "welcome": "Witamy w Spacecraft",
+      "welcome_with_name": "Witamy w Spacecraft, {name}",
+      "intro": "Dziękujemy za wypróbowanie Spacecraft. Teraz można łatwo zarządzać projektami. Na początek wystarczy utworzyć projekt.",
       "start": "Rozpocznij prezentację",
       "skip": "Nie, dziękuję, wolę poznać produkt samodzielnie",
       "sidebar_title": "Zaczynamy",
-      "sidebar_subtitle": "Odkryj więcej możliwości Plane.",
+      "sidebar_subtitle": "Odkryj więcej możliwości Spacecraft.",
       "work_items": {
         "title": "Planowanie z użyciem elementów pracy",
-        "description": "Element pracy to podstawowy składnik Plane. Większość pojęć w Plane wiąże się z elementami pracy lub ich właściwościami."
+        "description": "Element pracy to podstawowy składnik Spacecraft. Większość pojęć w Spacecraft wiąże się z elementami pracy lub ich właściwościami."
       },
       "cycles": {
         "title": "Szybsze postępy dzięki cyklom",
@@ -34,7 +34,7 @@
       "not_right_now": "Nie teraz",
       "create_project": {
         "title": "Utwórz projekt",
-        "description": "Większość rzeczy zaczyna się od projektu w Plane.",
+        "description": "Większość rzeczy zaczyna się od projektu w Spacecraft.",
         "cta": "Zacznij"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Skonfiguruj tę przestrzeń"
       },
       "personalize_account": {
-        "title": "Spersonalizuj Plane.",
+        "title": "Spersonalizuj Spacecraft.",
         "description": "Wybierz zdjęcie, kolory i inne.",
         "cta": "Dostosuj teraz"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Co nowego w Plane"
+      "title": "Co nowego w Spacecraft"
     },
     "quick_tutorial": {
       "title": "Szybki samouczek"
@@ -88,7 +88,6 @@
       "reordering_failed": "Wystąpił błąd podczas przenoszenia widżetu."
     },
     "manage_widgets": "Zarządzaj widżetami",
-    "title": "Strona główna",
-    "star_us_on_github": "Oceń nas na GitHubie"
+    "title": "Strona główna"
   }
 }

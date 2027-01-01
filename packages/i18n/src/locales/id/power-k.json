@@ -136,9 +136,7 @@
     },
     "help_actions": {
       "open_keyboard_shortcuts": "Buka pintasan keyboard",
-      "open_plane_documentation": "Buka dokumentasi Plane",
-      "join_forum": "Gabung dengan Forum kami",
-      "report_bug": "Laporkan bug"
+      "open_plane_documentation": "Buka dokumentasi Spacecraft"
     },
     "page_placeholders": {
       "default": "Ketik perintah atau cari",

@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Welcome to Plane",
-      "welcome_with_name": "Welcome to Plane, {name}",
-      "intro": "We're glad you decided to try Plane. You can now manage your projects with ease. Create a project to get started.",
+      "welcome": "Welcome to Spacecraft",
+      "welcome_with_name": "Welcome to Spacecraft, {name}",
+      "intro": "We're glad you decided to try Spacecraft. You can now manage your projects with ease. Create a project to get started.",
       "start": "Take a product tour",
       "skip": "No thanks, I'll explore on my own",
       "sidebar_title": "Let's get started",
-      "sidebar_subtitle": "Get more out of Plane.",
+      "sidebar_subtitle": "Get more out of Spacecraft.",
       "work_items": {
         "title": "Plan with work items",
-        "description": "The work item is the building block of Plane. Most concepts in Plane are associated with work items or their properties."
+        "description": "The work item is the building block of Spacecraft. Most concepts in Spacecraft are associated with work items or their properties."
       },
       "cycles": {
         "title": "Move with cycles",
@@ -34,7 +34,7 @@
       "not_right_now": "Not right now",
       "create_project": {
         "title": "Create a project",
-        "description": "Most things start with a project in Plane.",
+        "description": "Most things start with a project in Spacecraft.",
         "cta": "Get started"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Configure this workspace"
       },
       "personalize_account": {
-        "title": "Make Plane yours.",
+        "title": "Make Spacecraft yours.",
         "description": "Choose your picture, colors, and more.",
         "cta": "Personalize now"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "New at Plane"
+      "title": "New at Spacecraft"
     },
     "quick_tutorial": {
       "title": "Quick tutorial"
@@ -88,7 +88,6 @@
       "reordering_failed": "Error occurred while reordering widget."
     },
     "manage_widgets": "Manage widgets",
-    "title": "Home",
-    "star_us_on_github": "Star us on GitHub"
+    "title": "Home"
   }
 }

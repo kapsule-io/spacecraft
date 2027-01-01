@@ -136,9 +136,7 @@
     },
     "help_actions": {
       "open_keyboard_shortcuts": "Otwórz skróty klawiszowe",
-      "open_plane_documentation": "Otwórz dokumentację Plane",
-      "join_forum": "Dołącz do naszego forum",
-      "report_bug": "Zgłoś błąd"
+      "open_plane_documentation": "Otwórz dokumentację Spacecraft"
     },
     "page_placeholders": {
       "default": "Wpisz polecenie lub szukaj",

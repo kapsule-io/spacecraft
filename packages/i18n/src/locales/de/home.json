@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Willkommen bei Plane",
-      "welcome_with_name": "Willkommen bei Plane, {name}",
-      "intro": "Schön, dass Sie Plane ausprobieren. Jetzt können Sie Ihre Projekte ganz einfach verwalten. Erstellen Sie zum Einstieg ein Projekt.",
+      "welcome": "Willkommen bei Spacecraft",
+      "welcome_with_name": "Willkommen bei Spacecraft, {name}",
+      "intro": "Schön, dass Sie Spacecraft ausprobieren. Jetzt können Sie Ihre Projekte ganz einfach verwalten. Erstellen Sie zum Einstieg ein Projekt.",
       "start": "Produkttour starten",
       "skip": "Nein danke, ich sehe mich selbst um",
       "sidebar_title": "Los geht’s",
-      "sidebar_subtitle": "Holen Sie mehr aus Plane heraus.",
+      "sidebar_subtitle": "Holen Sie mehr aus Spacecraft heraus.",
       "work_items": {
         "title": "Mit Arbeitselementen planen",
-        "description": "Arbeitselemente bilden die Grundlage von Plane. Die meisten Konzepte in Plane hängen mit Arbeitselementen oder deren Eigenschaften zusammen."
+        "description": "Arbeitselemente bilden die Grundlage von Spacecraft. Die meisten Konzepte in Spacecraft hängen mit Arbeitselementen oder deren Eigenschaften zusammen."
       },
       "cycles": {
         "title": "Mit Zyklen vorankommen",
@@ -34,7 +34,7 @@
       "not_right_now": "Jetzt nicht",
       "create_project": {
         "title": "Projekt erstellen",
-        "description": "Die meisten Dinge beginnen mit einem Projekt in Plane.",
+        "description": "Die meisten Dinge beginnen mit einem Projekt in Spacecraft.",
         "cta": "Los geht's"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Diesen Bereich konfigurieren"
       },
       "personalize_account": {
-        "title": "Personalisieren Sie Plane.",
+        "title": "Personalisieren Sie Spacecraft.",
         "description": "Wählen Sie ein Profilbild, Farben und mehr.",
         "cta": "Jetzt personalisieren"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Neu in Plane"
+      "title": "Neu in Spacecraft"
     },
     "quick_tutorial": {
       "title": "Schnelles Tutorial"
@@ -88,7 +88,6 @@
       "reordering_failed": "Beim Verschieben des Widgets ist ein Fehler aufgetreten."
     },
     "manage_widgets": "Widgets verwalten",
-    "title": "Startseite",
-    "star_us_on_github": "Geben Sie uns einen Stern auf GitHub"
+    "title": "Startseite"
   }
 }

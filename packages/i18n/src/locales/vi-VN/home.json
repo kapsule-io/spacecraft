@@ -1,16 +1,16 @@
 {
   "home": {
     "tour": {
-      "welcome": "Chào mừng bạn đến với Plane",
-      "welcome_with_name": "Chào mừng {name} đến với Plane",
-      "intro": "Chúng tôi rất vui vì bạn đã chọn dùng thử Plane. Giờ đây, bạn có thể dễ dàng quản lý các dự án của mình. Hãy tạo một dự án để bắt đầu.",
+      "welcome": "Chào mừng bạn đến với Spacecraft",
+      "welcome_with_name": "Chào mừng {name} đến với Spacecraft",
+      "intro": "Chúng tôi rất vui vì bạn đã chọn dùng thử Spacecraft. Giờ đây, bạn có thể dễ dàng quản lý các dự án của mình. Hãy tạo một dự án để bắt đầu.",
       "start": "Xem giới thiệu sản phẩm",
       "skip": "Không, cảm ơn. Tôi muốn tự khám phá",
       "sidebar_title": "Cùng bắt đầu",
-      "sidebar_subtitle": "Tận dụng tối đa Plane.",
+      "sidebar_subtitle": "Tận dụng tối đa Spacecraft.",
       "work_items": {
         "title": "Lập kế hoạch với các mục công việc",
-        "description": "Mục công việc là đơn vị cơ bản của Plane. Hầu hết các khái niệm trong Plane đều liên quan đến mục công việc hoặc các thuộc tính của mục đó."
+        "description": "Mục công việc là đơn vị cơ bản của Spacecraft. Hầu hết các khái niệm trong Spacecraft đều liên quan đến mục công việc hoặc các thuộc tính của mục đó."
       },
       "cycles": {
         "title": "Đẩy nhanh tiến độ với chu kỳ",
@@ -34,7 +34,7 @@
       "not_right_now": "Không phải bây giờ",
       "create_project": {
         "title": "Tạo dự án",
-        "description": "Trong Plane, hầu hết mọi thứ đều bắt đầu từ dự án.",
+        "description": "Trong Spacecraft, hầu hết mọi thứ đều bắt đầu từ dự án.",
         "cta": "Bắt đầu"
       },
       "invite_team": {
@@ -48,7 +48,7 @@
         "cta": "Cấu hình không gian làm việc này"
       },
       "personalize_account": {
-        "title": "Cá nhân hóa Plane cho bạn",
+        "title": "Cá nhân hóa Spacecraft cho bạn",
         "description": "Chọn ảnh đại diện, màu sắc và nhiều hơn nữa.",
         "cta": "Cá nhân hóa ngay"
       },
@@ -78,7 +78,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Tính năng mới của Plane"
+      "title": "Tính năng mới của Spacecraft"
     },
     "quick_tutorial": {
       "title": "Hướng dẫn nhanh"
@@ -88,7 +88,6 @@
       "reordering_failed": "Đã xảy ra lỗi khi sắp xếp lại tiện ích."
     },
     "manage_widgets": "Quản lý tiện ích",
-    "title": "Trang chủ",
-    "star_us_on_github": "Gắn sao cho chúng tôi trên GitHub"
+    "title": "Trang chủ"
   }
 }
