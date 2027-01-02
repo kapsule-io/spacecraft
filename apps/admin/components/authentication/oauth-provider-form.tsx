@@ -25,15 +25,26 @@ type Props<T extends FieldValues> = {
   providerName: string;
   control: Control<T>;
   formFields: TControllerInputFormField<T>[];
-  switchField: TControllerSwitchFormField<T>;
+  switchField?: TControllerSwitchFormField<T>;
   onSave: (e?: BaseSyntheticEvent) => Promise<void>;
   serviceDetails: TCopyField[];
   // providers with web-only callback URLs list them separately under a "Web" heading
   webServiceDetails?: TCopyField[];
+  /** Page the "Go back" button returns to. `null` when the form is its section's only page. */
+  backHref?: string | null;
 };
 
 export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
-  const { providerName, control, formFields, switchField, onSave, serviceDetails, webServiceDetails } = props;
+  const {
+    providerName,
+    control,
+    formFields,
+    switchField,
+    onSave,
+    serviceDetails,
+    webServiceDetails,
+    backHref = "/authentication",
+  } = props;
   // form state
   const { isDirty, isSubmitting } = useFormState({ control });
   // states
@@ -48,11 +59,13 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
 
   return (
     <>
-      <ConfirmDiscardModal
-        isOpen={isDiscardChangesModalOpen}
-        onDiscardHref="/authentication"
-        handleClose={() => setIsDiscardChangesModalOpen(false)}
-      />
+      {backHref && (
+        <ConfirmDiscardModal
+          isOpen={isDiscardChangesModalOpen}
+          onDiscardHref={backHref}
+          handleClose={() => setIsDiscardChangesModalOpen(false)}
+        />
+      )}
       <div className="flex flex-col gap-8">
         <div className="grid w-full grid-cols-2 gap-x-8 gap-y-8">
           <div className="col-span-2 flex flex-col gap-y-4 pt-1 md:col-span-1">
@@ -70,7 +83,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                 required={field.required}
               />
             ))}
-            <ControllerSwitch control={control} field={switchField} />
+            {switchField && <ControllerSwitch control={control} field={switchField} />}
             <div className="flex flex-col gap-1 pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -82,14 +95,16 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                   disabled={!isDirty}
                   label={isSubmitting ? "Saving" : "Save changes"}
                 />
-                <Button
-                  variant="secondary"
-                  size="md"
-                  stretch="auto"
-                  nativeButton={false}
-                  render={<Link href="/authentication" onClick={handleGoBack} />}
-                  label="Go back"
-                />
+                {backHref && (
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    stretch="auto"
+                    nativeButton={false}
+                    render={<Link href={backHref} onClick={handleGoBack} />}
+                    label="Go back"
+                  />
+                )}
               </div>
             </div>
           </div>

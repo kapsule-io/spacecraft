@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Entegrasyonlar"
+    "integrations": "Entegrasyonlar",
+    "connections": "Bağlantılar",
+    "description": "Bu çalışma alanını ekibinizin kullandığı diğer araçlara bağlayın.",
+    "configure": "Yapılandır",
+    "connected": "Bağlı",
+    "connect": "Bağla",
+    "connect_title": "{provider} bağla",
+    "connect_description": "Hesabı {provider} üzerinde seçer, ardından buraya dönersiniz.",
+    "manage": "{provider} üzerinde yönet",
+    "disconnect": "Bağlantıyı kes",
+    "disconnecting": "Bağlantı kesiliyor",
+    "disconnect_title": "{provider} bağlantısı kesilsin mi?",
+    "disconnect_description": "{account} artık bu çalışma alanına bağlı olmayacak. Uygulama {provider} üzerinde yüklü kalır; oradan kaldırabilirsiniz.",
+    "disconnect_error": "Hesabın bağlantısı kesilemedi. Lütfen tekrar deneyin.",
+    "back": "Entegrasyonlara dön",
+    "load_error": "Yüklenemedi. Lütfen sayfayı yenileyin.",
+    "github": {
+      "description": "Bir GitHub kuruluşunu bu çalışma alanına bağlayın."
+    },
+    "errors": {
+      "access_denied": "{provider} üzerinde erişimi reddettiniz. Hiçbir şey bağlanmadı.",
+      "account_already_connected": "Bu {provider} hesabı zaten başka bir çalışma alanına bağlı.",
+      "already_connected": "Bu çalışma alanı zaten {provider} ile bağlı.",
+      "installation_not_found": "{provider} üzerindeki bu kuruluma erişiminiz yok.",
+      "installation_pending_approval": "Kuruluşun bir sahibi uygulamayı {provider} üzerinde onaylamalıdır. Onaylandıktan sonra yeniden bağlanın.",
+      "not_allowed": "Bu çalışma alanını bağlamak için yöneticisi olmanız gerekir.",
+      "not_configured": "Önce bir sunucu yöneticisinin bu entegrasyonu yapılandırması gerekir.",
+      "provider_unavailable": "{provider} yanıt vermedi. Lütfen birkaç dakika sonra tekrar deneyin.",
+      "unknown": "{provider} bağlantısı başarısız oldu. Lütfen tekrar deneyin."
+    },
+    "admin": {
+      "description": "Çalışma alanlarının bağlanabileceği uygulamaları yapılandırın.",
+      "app_name": "Uygulama adı",
+      "app_name_hint": "Uygulamanın herkese açık adresinin github.com/apps/ sonrasındaki kısmı.",
+      "client_id": "İstemci kimliği",
+      "client_id_hint": "GitHub App ayarlarınızda gösterilir.",
+      "client_secret": "İstemci gizli anahtarı",
+      "client_secret_hint": "GitHub App ayarlarınızda oluşturun.",
+      "callback_url": "Geri çağırma URL'si ve kurulum URL'si",
+      "callback_url_hint": "Bu adresi GitHub App içindeki iki alana da yapıştırın.",
+      "saved": "GitHub entegrasyonu yapılandırıldı. Artık bir çalışma alanı bağlayabilirsiniz."
+    }
   }
 }

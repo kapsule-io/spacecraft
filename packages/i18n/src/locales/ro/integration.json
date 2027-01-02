@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrări"
+    "integrations": "Integrări",
+    "connections": "Conexiuni",
+    "description": "Conectați acest spațiu de lucru la celelalte instrumente ale echipei dumneavoastră.",
+    "configure": "Configurează",
+    "connected": "Conectat",
+    "connect": "Conectează",
+    "connect_title": "Conectează {provider}",
+    "connect_description": "Alegeți contul pe {provider}, apoi reveniți aici.",
+    "manage": "Gestionează pe {provider}",
+    "disconnect": "Deconectează",
+    "disconnecting": "Se deconectează",
+    "disconnect_title": "Deconectați {provider}?",
+    "disconnect_description": "{account} nu va mai fi asociat cu acest spațiu de lucru. Aplicația rămâne instalată pe {provider}, de unde o puteți elimina.",
+    "disconnect_error": "Contul nu a putut fi deconectat. Încercați din nou.",
+    "back": "Înapoi la integrări",
+    "load_error": "Încărcarea a eșuat. Reîmprospătați pagina.",
+    "github": {
+      "description": "Asociați o organizație GitHub cu acest spațiu de lucru."
+    },
+    "errors": {
+      "access_denied": "Ați refuzat accesul pe {provider}. Nu s-a conectat nimic.",
+      "account_already_connected": "Acest cont {provider} este deja conectat la alt spațiu de lucru.",
+      "already_connected": "Acest spațiu de lucru este deja conectat la {provider}.",
+      "installation_not_found": "Nu aveți acces la această instalare pe {provider}.",
+      "installation_pending_approval": "Un proprietar al organizației trebuie să aprobe aplicația pe {provider}. Conectați din nou după aprobare.",
+      "not_allowed": "Trebuie să fiți administrator al acestui spațiu de lucru pentru a-l conecta.",
+      "not_configured": "Un administrator al instanței trebuie să configureze mai întâi această integrare.",
+      "provider_unavailable": "{provider} nu a răspuns. Încercați din nou peste câteva minute.",
+      "unknown": "Conexiunea la {provider} a eșuat. Încercați din nou."
+    },
+    "admin": {
+      "description": "Configurați aplicațiile la care se pot conecta spațiile de lucru.",
+      "app_name": "Numele aplicației",
+      "app_name_hint": "Finalul adresei publice a aplicației, după github.com/apps/.",
+      "client_id": "ID client",
+      "client_id_hint": "Apare în setările aplicației dumneavoastră GitHub App.",
+      "client_secret": "Secret client",
+      "client_secret_hint": "Generați-l în setările aplicației dumneavoastră GitHub App.",
+      "callback_url": "URL de callback și URL de configurare",
+      "callback_url_hint": "Lipiți această adresă în ambele câmpuri din GitHub App.",
+      "saved": "Integrarea GitHub este configurată. Acum puteți conecta un spațiu de lucru."
+    }
   }
 }

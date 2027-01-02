@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrácie"
+    "integrations": "Integrácie",
+    "connections": "Pripojenia",
+    "description": "Prepojte tento pracovný priestor s ďalšími nástrojmi svojho tímu.",
+    "configure": "Konfigurovať",
+    "connected": "Pripojené",
+    "connect": "Pripojiť",
+    "connect_title": "Pripojiť {provider}",
+    "connect_description": "Na {provider} vyberiete účet a potom sa vrátite sem.",
+    "manage": "Spravovať na {provider}",
+    "disconnect": "Odpojiť",
+    "disconnecting": "Odpájanie",
+    "disconnect_title": "Odpojiť {provider}?",
+    "disconnect_description": "{account} už nebude prepojený s týmto pracovným priestorom. Aplikácia zostane nainštalovaná na {provider}, kde ju môžete odstrániť.",
+    "disconnect_error": "Účet sa nepodarilo odpojiť. Skúste to prosím znova.",
+    "back": "Späť na integrácie",
+    "load_error": "Načítanie zlyhalo. Obnovte prosím stránku.",
+    "github": {
+      "description": "Prepojte organizáciu GitHub s týmto pracovným priestorom."
+    },
+    "errors": {
+      "access_denied": "Odmietli ste prístup na {provider}. Nič nebolo pripojené.",
+      "account_already_connected": "Tento účet {provider} je už pripojený k inému pracovnému priestoru.",
+      "already_connected": "Tento pracovný priestor je už pripojený k {provider}.",
+      "installation_not_found": "K tejto inštalácii na {provider} nemáte prístup.",
+      "installation_pending_approval": "Aplikáciu musí na {provider} schváliť vlastník organizácie. Po schválení sa pripojte znova.",
+      "not_allowed": "Pracovný priestor môže pripojiť iba jeho správca.",
+      "not_configured": "Túto integráciu musí najprv nakonfigurovať správca inštancie.",
+      "provider_unavailable": "{provider} neodpovedá. Skúste to prosím znova o niekoľko minút.",
+      "unknown": "Pripojenie k {provider} zlyhalo. Skúste to prosím znova."
+    },
+    "admin": {
+      "description": "Nakonfigurujte aplikácie, ku ktorým sa môžu pracovné priestory pripojiť.",
+      "app_name": "Názov aplikácie",
+      "app_name_hint": "Koniec verejnej adresy aplikácie za github.com/apps/.",
+      "client_id": "ID klienta",
+      "client_id_hint": "Zobrazuje sa v nastaveniach vašej GitHub App.",
+      "client_secret": "Tajný kľúč klienta",
+      "client_secret_hint": "Vygenerujte ho v nastaveniach svojej GitHub App.",
+      "callback_url": "Adresa URL spätného volania a adresa URL nastavenia",
+      "callback_url_hint": "Vložte túto adresu do oboch polí svojej GitHub App.",
+      "saved": "Integrácia GitHub je nakonfigurovaná. Teraz môžete pripojiť pracovný priestor."
+    }
   }
 }

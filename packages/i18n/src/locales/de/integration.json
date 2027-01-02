@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrationen"
+    "integrations": "Integrationen",
+    "connections": "Verbindungen",
+    "description": "Diesen Arbeitsbereich mit den anderen Tools Ihres Teams verbinden.",
+    "configure": "Konfigurieren",
+    "connected": "Verbunden",
+    "connect": "Verbinden",
+    "connect_title": "{provider} verbinden",
+    "connect_description": "Sie wählen das Konto auf {provider} aus und kehren dann hierher zurück.",
+    "manage": "Auf {provider} verwalten",
+    "disconnect": "Trennen",
+    "disconnecting": "Wird getrennt",
+    "disconnect_title": "{provider} trennen?",
+    "disconnect_description": "{account} ist dann nicht mehr mit diesem Arbeitsbereich verknüpft. Die App bleibt auf {provider} installiert und kann dort entfernt werden.",
+    "disconnect_error": "Das Konto konnte nicht getrennt werden. Bitte versuchen Sie es erneut.",
+    "back": "Zurück zu den Integrationen",
+    "load_error": "Das Laden ist fehlgeschlagen. Bitte aktualisieren Sie die Seite.",
+    "github": {
+      "description": "Eine GitHub-Organisation mit diesem Arbeitsbereich verknüpfen."
+    },
+    "errors": {
+      "access_denied": "Sie haben den Zugriff auf {provider} abgelehnt. Es wurde nichts verbunden.",
+      "account_already_connected": "Dieses {provider}-Konto ist bereits mit einem anderen Arbeitsbereich verbunden.",
+      "already_connected": "Dieser Arbeitsbereich ist bereits mit {provider} verbunden.",
+      "installation_not_found": "Sie haben keinen Zugriff auf diese Installation auf {provider}.",
+      "installation_pending_approval": "Ein Inhaber der Organisation muss die App auf {provider} genehmigen. Stellen Sie die Verbindung nach der Genehmigung erneut her.",
+      "not_allowed": "Nur Admins dieses Arbeitsbereichs können ihn verbinden.",
+      "not_configured": "Ein Instanzadministrator muss diese Integration zuerst konfigurieren.",
+      "provider_unavailable": "{provider} hat nicht geantwortet. Bitte versuchen Sie es in einigen Minuten erneut.",
+      "unknown": "Die Verbindung zu {provider} ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "admin": {
+      "description": "Die Apps konfigurieren, mit denen sich Arbeitsbereiche verbinden können.",
+      "app_name": "App-Name",
+      "app_name_hint": "Das Ende der öffentlichen Adresse der App nach github.com/apps/.",
+      "client_id": "Client-ID",
+      "client_id_hint": "Wird in den Einstellungen Ihrer GitHub App angezeigt.",
+      "client_secret": "Client-Secret",
+      "client_secret_hint": "In den Einstellungen Ihrer GitHub App generieren.",
+      "callback_url": "Callback-URL und Setup-URL",
+      "callback_url_hint": "Diese Adresse in beide Felder Ihrer GitHub App einfügen.",
+      "saved": "Die GitHub-Integration ist konfiguriert. Sie können jetzt einen Arbeitsbereich verbinden."
+    }
   }
 }

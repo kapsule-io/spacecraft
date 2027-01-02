@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "インテグレーション"
+    "integrations": "インテグレーション",
+    "connections": "接続",
+    "description": "このワークスペースを、チームが使用している他のツールに接続します。",
+    "configure": "設定",
+    "connected": "接続済み",
+    "connect": "接続",
+    "connect_title": "{provider}に接続",
+    "connect_description": "{provider}でアカウントを選択した後、ここに戻ります。",
+    "manage": "{provider}で管理",
+    "disconnect": "接続を解除",
+    "disconnecting": "接続を解除しています",
+    "disconnect_title": "{provider}との接続を解除しますか？",
+    "disconnect_description": "{account}とこのワークスペースとの連携が解除されます。アプリは{provider}にインストールされたままです。{provider}で削除できます。",
+    "disconnect_error": "アカウントの接続を解除できませんでした。もう一度お試しください。",
+    "back": "インテグレーションに戻る",
+    "load_error": "読み込めませんでした。ページを更新してください。",
+    "github": {
+      "description": "GitHubの組織をこのワークスペースに連携します。"
+    },
+    "errors": {
+      "access_denied": "{provider}でアクセスが拒否されました。何も接続されていません。",
+      "account_already_connected": "この{provider}アカウントは、すでに別のワークスペースに接続されています。",
+      "already_connected": "このワークスペースは、すでに{provider}に接続されています。",
+      "installation_not_found": "{provider}のこのインストールにアクセスする権限がありません。",
+      "installation_pending_approval": "組織のオーナーが{provider}でアプリを承認する必要があります。承認後にもう一度接続してください。",
+      "not_allowed": "接続するには、このワークスペースの管理者である必要があります。",
+      "not_configured": "先にインスタンス管理者がこのインテグレーションを設定する必要があります。",
+      "provider_unavailable": "{provider}から応答がありません。数分後にもう一度お試しください。",
+      "unknown": "{provider}への接続に失敗しました。もう一度お試しください。"
+    },
+    "admin": {
+      "description": "ワークスペースが接続できるアプリを設定します。",
+      "app_name": "アプリ名",
+      "app_name_hint": "アプリの公開アドレスのうち、github.com/apps/より後の部分です。",
+      "client_id": "クライアントID",
+      "client_id_hint": "GitHub Appの設定に表示されます。",
+      "client_secret": "クライアントシークレット",
+      "client_secret_hint": "GitHub Appの設定で生成してください。",
+      "callback_url": "コールバックURLとセットアップURL",
+      "callback_url_hint": "このアドレスをGitHub Appの両方の欄に貼り付けてください。",
+      "saved": "GitHubインテグレーションを設定しました。ワークスペースを接続できます。"
+    }
   }
 }

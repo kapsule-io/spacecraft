@@ -97,6 +97,8 @@ from .api import APITokenSerializer, APITokenReadSerializer
 
 from .importer import ImporterSerializer
 
+from .integration import WorkspaceIntegrationSerializer
+
 from .page import (
     PageSerializer,
     PageDetailSerializer,

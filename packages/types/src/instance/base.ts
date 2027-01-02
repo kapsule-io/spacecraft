@@ -9,6 +9,7 @@ import type {
   TInstanceAIConfigurationKeys,
   TInstanceEmailConfigurationKeys,
   TInstanceImageConfigurationKeys,
+  TInstanceIntegrationConfigurationKeys,
   TInstanceAuthenticationKeys,
   TInstanceWorkspaceConfigurationKeys,
   TCoreLoginMediums,
@@ -82,6 +83,7 @@ export type TInstanceConfigurationKeys =
   | TInstanceAIConfigurationKeys
   | TInstanceEmailConfigurationKeys
   | TInstanceImageConfigurationKeys
+  | TInstanceIntegrationConfigurationKeys
   | TInstanceAuthenticationKeys
   | TInstanceWorkspaceConfigurationKeys;
 

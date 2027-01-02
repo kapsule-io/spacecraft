@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrations"
+    "integrations": "Integrations",
+    "connections": "Connections",
+    "description": "Connect this workspace to the other tools your team uses.",
+    "configure": "Configure",
+    "connected": "Connected",
+    "connect": "Connect",
+    "connect_title": "Connect {provider}",
+    "connect_description": "You go to {provider} to choose the account, then come back here.",
+    "manage": "Manage on {provider}",
+    "disconnect": "Disconnect",
+    "disconnecting": "Disconnecting",
+    "disconnect_title": "Disconnect {provider}?",
+    "disconnect_description": "{account} will no longer be linked to this workspace. The app stays installed on {provider}, where you can remove it.",
+    "disconnect_error": "The account could not be disconnected. Please try again.",
+    "back": "Back to integrations",
+    "load_error": "This could not be loaded. Please refresh the page.",
+    "github": {
+      "description": "Link a GitHub organization to this workspace."
+    },
+    "errors": {
+      "access_denied": "You declined the access on {provider}. Nothing was connected.",
+      "account_already_connected": "This {provider} account is already connected to another workspace.",
+      "already_connected": "This workspace is already connected to {provider}.",
+      "installation_not_found": "You do not have access to this installation on {provider}.",
+      "installation_pending_approval": "An owner of the organization has to approve the app on {provider}. Connect again once it is approved.",
+      "not_allowed": "You have to be an admin of this workspace to connect it.",
+      "not_configured": "An instance administrator has to configure this integration first.",
+      "provider_unavailable": "{provider} did not answer. Please try again in a few minutes.",
+      "unknown": "The connection to {provider} failed. Please try again."
+    },
+    "admin": {
+      "description": "Configure the apps that workspaces can connect to.",
+      "app_name": "App name",
+      "app_name_hint": "The end of the app's public address, after github.com/apps/.",
+      "client_id": "Client ID",
+      "client_id_hint": "Shown in the settings of your GitHub App.",
+      "client_secret": "Client secret",
+      "client_secret_hint": "Generate it in the settings of your GitHub App.",
+      "callback_url": "Callback URL and setup URL",
+      "callback_url_hint": "Paste this address into both fields of your GitHub App.",
+      "saved": "The GitHub integration is configured. You can now connect a workspace."
+    }
   }
 }

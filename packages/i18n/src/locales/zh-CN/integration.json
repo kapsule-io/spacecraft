@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "集成"
+    "integrations": "集成",
+    "connections": "连接",
+    "description": "将此工作区连接到您的团队使用的其他工具。",
+    "configure": "配置",
+    "connected": "已连接",
+    "connect": "连接",
+    "connect_title": "连接 {provider}",
+    "connect_description": "您将前往 {provider} 选择账号，然后返回此处。",
+    "manage": "在 {provider} 上管理",
+    "disconnect": "断开连接",
+    "disconnecting": "正在断开连接",
+    "disconnect_title": "断开与 {provider} 的连接？",
+    "disconnect_description": "{account} 将不再与此工作区关联。应用仍安装在 {provider} 上，您可以在那里将其移除。",
+    "disconnect_error": "无法断开账号连接。请重试。",
+    "back": "返回集成",
+    "load_error": "加载失败。请刷新页面。",
+    "github": {
+      "description": "将 GitHub 组织关联到此工作区。"
+    },
+    "errors": {
+      "access_denied": "您在 {provider} 上拒绝了访问。未建立任何连接。",
+      "account_already_connected": "此 {provider} 账号已连接到其他工作区。",
+      "already_connected": "此工作区已连接到 {provider}。",
+      "installation_not_found": "您无权访问 {provider} 上的此安装。",
+      "installation_pending_approval": "组织所有者需要在 {provider} 上批准该应用。批准后请重新连接。",
+      "not_allowed": "您必须是此工作区的管理员才能进行连接。",
+      "not_configured": "实例管理员需要先配置此集成。",
+      "provider_unavailable": "{provider} 没有响应。请几分钟后重试。",
+      "unknown": "连接 {provider} 失败。请重试。"
+    },
+    "admin": {
+      "description": "配置工作区可以连接的应用。",
+      "app_name": "应用名称",
+      "app_name_hint": "应用公开地址中 github.com/apps/ 之后的部分。",
+      "client_id": "客户端 ID",
+      "client_id_hint": "显示在您的 GitHub App 设置中。",
+      "client_secret": "客户端密钥",
+      "client_secret_hint": "请在您的 GitHub App 设置中生成。",
+      "callback_url": "回调 URL 和设置 URL",
+      "callback_url_hint": "将此地址粘贴到您的 GitHub App 的两个字段中。",
+      "saved": "GitHub 集成已配置。您现在可以连接工作区。"
+    }
   }
 }
