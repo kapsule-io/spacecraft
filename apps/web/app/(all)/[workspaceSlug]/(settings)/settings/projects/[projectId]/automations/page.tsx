@@ -6,7 +6,7 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
+import { EUserPermissions, EUserPermissionsLevel, PROJECT_SETTINGS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
@@ -14,13 +14,14 @@ import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view
 import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsPageHeader } from "@/components/settings/page-header";
+import { PROJECT_SETTINGS_ICONS } from "@/components/settings/project/sidebar/item-icon";
 import { SettingsHeading } from "@/components/settings/heading";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 // local imports
 import type { Route } from "./+types/page";
-import { AutomationsProjectSettingsHeader } from "./header";
 
 function AutomationSettingsPage({ params }: Route.ComponentProps) {
   // router
@@ -56,7 +57,15 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
   }
 
   return (
-    <SettingsContentWrapper header={<AutomationsProjectSettingsHeader />} hugging>
+    <SettingsContentWrapper
+      header={
+        <SettingsPageHeader
+          i18nLabel={PROJECT_SETTINGS.automations.i18n_label}
+          icon={PROJECT_SETTINGS_ICONS.automations}
+        />
+      }
+      hugging
+    >
       <PageHead title={pageTitle} />
       <section className={`w-full ${canPerformProjectAdminActions ? "" : "opacity-60"}`}>
         <SettingsHeading

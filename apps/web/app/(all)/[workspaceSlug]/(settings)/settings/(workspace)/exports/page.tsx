@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
-import { EUserPermissions, EUserPermissionsLevel, SETTINGS_DOCS_URLS } from "@plane/constants";
+import { EUserPermissions, EUserPermissionsLevel, SETTINGS_DOCS_URLS, WORKSPACE_SETTINGS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { cn } from "@plane/utils";
@@ -15,12 +15,12 @@ import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view
 import { PageHead } from "@/components/core/page-title";
 import { ExportGuide } from "@/components/exporter/guide";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsPageHeader } from "@/components/settings/page-header";
+import { WORKSPACE_SETTINGS_ICONS } from "@/components/settings/workspace/sidebar/item-icon";
 import { SettingsHeading } from "@/components/settings/heading";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
-// local imports
-import { ExportsWorkspaceSettingsHeader } from "./header";
 
 function ExportsPage() {
   // states
@@ -45,7 +45,12 @@ function ExportsPage() {
   }
 
   return (
-    <SettingsContentWrapper header={<ExportsWorkspaceSettingsHeader />} hugging>
+    <SettingsContentWrapper
+      header={
+        <SettingsPageHeader i18nLabel={WORKSPACE_SETTINGS.export.i18n_label} icon={WORKSPACE_SETTINGS_ICONS.export} />
+      }
+      hugging
+    >
       <PageHead title={pageTitle} />
       <div
         className={cn("flex w-full flex-col gap-y-6", {
