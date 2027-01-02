@@ -90,7 +90,7 @@ class IntegrationCallbackEndpoint(View):
 
         slug = connection["workspace_slug"]
         app_url = base_host(request=request, is_app=True).rstrip("/")
-        settings_url = f"{app_url}/{slug}/settings/integrations/{provider_key}/"
+        settings_url = f"{app_url}/{slug}/settings/integrations/{provider.key}/"
         try:
             # The user may have signed out or lost the role while on the provider's pages
             if not self._is_workspace_admin(request.user, slug):
