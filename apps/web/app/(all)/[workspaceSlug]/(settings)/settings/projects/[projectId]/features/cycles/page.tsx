@@ -8,17 +8,18 @@ import { observer } from "mobx-react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 // components
-import { EUserPermissions, EUserPermissionsLevel, SETTINGS_DOCS_URLS } from "@plane/constants";
+import { EUserPermissions, EUserPermissionsLevel, SETTINGS_DOCS_URLS, PROJECT_SETTINGS } from "@plane/constants";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { PageHead } from "@/components/core/page-title";
 import { ProjectSettingsFeatureControlItem } from "@/components/settings/project/content/feature-control-item";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsPageHeader } from "@/components/settings/page-header";
+import { PROJECT_SETTINGS_ICONS } from "@/components/settings/project/sidebar/item-icon";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 // local imports
 import type { Route } from "./+types/page";
-import { FeaturesCyclesProjectSettingsHeader } from "./header";
 import { SettingsHeading } from "@/components/settings/heading";
 
 function FeaturesCyclesSettingsPage({ params }: Route.ComponentProps) {
@@ -39,7 +40,14 @@ function FeaturesCyclesSettingsPage({ params }: Route.ComponentProps) {
   }
 
   return (
-    <SettingsContentWrapper header={<FeaturesCyclesProjectSettingsHeader />}>
+    <SettingsContentWrapper
+      header={
+        <SettingsPageHeader
+          i18nLabel={PROJECT_SETTINGS.features_cycles.i18n_label}
+          icon={PROJECT_SETTINGS_ICONS.features_cycles}
+        />
+      }
+    >
       <PageHead title={pageTitle} />
       <section className="w-full">
         <SettingsHeading

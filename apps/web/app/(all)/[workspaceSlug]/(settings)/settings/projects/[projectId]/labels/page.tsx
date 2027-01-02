@@ -9,16 +9,16 @@ import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
 import { observer } from "mobx-react";
 // components
-import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
+import { EUserPermissions, EUserPermissionsLevel, PROJECT_SETTINGS } from "@plane/constants";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { PageHead } from "@/components/core/page-title";
 import { ProjectSettingsLabelList } from "@/components/labels";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsPageHeader } from "@/components/settings/page-header";
+import { PROJECT_SETTINGS_ICONS } from "@/components/settings/project/sidebar/item-icon";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
-// local imports
-import { LabelsProjectSettingsHeader } from "./header";
 
 function LabelsSettingsPage() {
   // store hooks
@@ -53,7 +53,11 @@ function LabelsSettingsPage() {
   }
 
   return (
-    <SettingsContentWrapper header={<LabelsProjectSettingsHeader />}>
+    <SettingsContentWrapper
+      header={
+        <SettingsPageHeader i18nLabel={PROJECT_SETTINGS.labels.i18n_label} icon={PROJECT_SETTINGS_ICONS.labels} />
+      }
+    >
       <PageHead title={pageTitle} />
       <div ref={scrollableContainerRef} className="size-full">
         <ProjectSettingsLabelList />

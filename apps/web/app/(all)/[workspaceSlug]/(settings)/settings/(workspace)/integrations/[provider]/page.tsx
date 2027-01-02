@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation";
 import { Banner } from "@makeplane/propel/components/banner";
 import { Icon } from "@makeplane/propel/components/icon";
 import { ChevronLeftOutline } from "@makeplane/propel/icons";
+import { WORKSPACE_SETTINGS } from "@plane/constants";
 import { Skeleton } from "@plane/blocks/skeleton";
 import { useTranslation } from "@plane/i18n";
 import type { TWorkspaceIntegration } from "@plane/types";
@@ -23,11 +24,12 @@ import {
   ProviderLogo,
 } from "@/components/integrations";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsPageHeader } from "@/components/settings/page-header";
+import { WORKSPACE_SETTINGS_ICONS } from "@/components/settings/workspace/sidebar/item-icon";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useIntegrations } from "@/hooks/use-integrations";
 // local imports
-import { IntegrationsWorkspaceSettingsHeader } from "../header";
 import type { Route } from "./+types/page";
 
 function IntegrationDetailsPage({ params }: Route.ComponentProps) {
@@ -42,7 +44,14 @@ function IntegrationDetailsPage({ params }: Route.ComponentProps) {
   const isMissing = hasError || (!!integrations && !integration);
 
   return (
-    <SettingsContentWrapper header={<IntegrationsWorkspaceSettingsHeader />}>
+    <SettingsContentWrapper
+      header={
+        <SettingsPageHeader
+          i18nLabel={WORKSPACE_SETTINGS.integrations.i18n_label}
+          icon={WORKSPACE_SETTINGS_ICONS.integrations}
+        />
+      }
+    >
       <div className="flex w-full flex-col gap-6">
         <Link
           href={`/${workspaceSlug}/settings/integrations`}
