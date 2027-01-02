@@ -15,6 +15,10 @@
     "cycles": "Siklus",
     "modules": "Modul",
     "intake": "Intake",
-    "drafts": "Draft"
+    "drafts": "Draft",
+    "app_rail": {
+      "icon_only": "Hanya ikon",
+      "icon_with_name": "Ikon dengan nama"
+    }
   }
 }

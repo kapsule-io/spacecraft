@@ -15,6 +15,10 @@
     "cycles": "サイクル",
     "modules": "モジュール",
     "intake": "インテーク",
-    "drafts": "下書き"
+    "drafts": "下書き",
+    "app_rail": {
+      "icon_only": "アイコンのみ",
+      "icon_with_name": "アイコンと名前"
+    }
   }
 }

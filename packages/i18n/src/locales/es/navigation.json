@@ -15,6 +15,10 @@
     "cycles": "Ciclos",
     "modules": "Módulos",
     "intake": "Entrada",
-    "drafts": "Borradores"
+    "drafts": "Borradores",
+    "app_rail": {
+      "icon_only": "Solo icono",
+      "icon_with_name": "Icono con nombre"
+    }
   }
 }

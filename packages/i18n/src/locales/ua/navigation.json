@@ -15,6 +15,10 @@
     "cycles": "Цикли",
     "modules": "Модулі",
     "intake": "Надходження",
-    "drafts": "Чернетки"
+    "drafts": "Чернетки",
+    "app_rail": {
+      "icon_only": "Лише значок",
+      "icon_with_name": "Значок із назвою"
+    }
   }
 }

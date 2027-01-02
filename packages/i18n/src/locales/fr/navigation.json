@@ -15,6 +15,10 @@
     "cycles": "Cycles",
     "modules": "Modules",
     "intake": "Intake",
-    "drafts": "Brouillons"
+    "drafts": "Brouillons",
+    "app_rail": {
+      "icon_only": "Icône seule",
+      "icon_with_name": "Icône avec nom"
+    }
   }
 }

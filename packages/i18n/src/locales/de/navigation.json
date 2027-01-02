@@ -15,6 +15,10 @@
     "cycles": "Zyklen",
     "modules": "Module",
     "intake": "Eingang",
-    "drafts": "Entwürfe"
+    "drafts": "Entwürfe",
+    "app_rail": {
+      "icon_only": "Nur Symbol",
+      "icon_with_name": "Symbol mit Name"
+    }
   }
 }

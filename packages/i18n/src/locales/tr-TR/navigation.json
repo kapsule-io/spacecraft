@@ -15,6 +15,10 @@
     "cycles": "Döngüler",
     "modules": "Modüller",
     "intake": "Talep",
-    "drafts": "Taslaklar"
+    "drafts": "Taslaklar",
+    "app_rail": {
+      "icon_only": "Yalnızca simge",
+      "icon_with_name": "Simge ve ad"
+    }
   }
 }

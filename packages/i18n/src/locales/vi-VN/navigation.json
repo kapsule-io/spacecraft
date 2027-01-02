@@ -15,6 +15,10 @@
     "cycles": "Chu kỳ",
     "modules": "Mô-đun",
     "intake": "Thu thập",
-    "drafts": "Bản nháp"
+    "drafts": "Bản nháp",
+    "app_rail": {
+      "icon_only": "Chỉ biểu tượng",
+      "icon_with_name": "Biểu tượng kèm tên"
+    }
   }
 }

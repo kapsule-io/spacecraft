@@ -15,6 +15,10 @@
     "cycles": "Cykly",
     "modules": "Moduly",
     "intake": "Príjem",
-    "drafts": "Koncepty"
+    "drafts": "Koncepty",
+    "app_rail": {
+      "icon_only": "Iba ikona",
+      "icon_with_name": "Ikona s názvom"
+    }
   }
 }

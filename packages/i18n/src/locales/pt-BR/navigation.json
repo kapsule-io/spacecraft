@@ -15,6 +15,10 @@
     "cycles": "Ciclos",
     "modules": "Módulos",
     "intake": "Intake",
-    "drafts": "Rascunhos"
+    "drafts": "Rascunhos",
+    "app_rail": {
+      "icon_only": "Somente ícone",
+      "icon_with_name": "Ícone com nome"
+    }
   }
 }

@@ -15,6 +15,10 @@
     "cycles": "Cycli",
     "modules": "Modules",
     "intake": "Intake",
-    "drafts": "Concepten"
+    "drafts": "Concepten",
+    "app_rail": {
+      "icon_only": "Alleen pictogram",
+      "icon_with_name": "Pictogram met naam"
+    }
   }
 }
