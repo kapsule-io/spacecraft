@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrações"
+    "integrations": "Integrações",
+    "connections": "Conexões",
+    "description": "Conecte este espaço de trabalho às outras ferramentas da sua equipe.",
+    "configure": "Configurar",
+    "connected": "Conectado",
+    "connect": "Conectar",
+    "connect_title": "Conectar {provider}",
+    "connect_description": "Você escolhe a conta no {provider} e depois volta para cá.",
+    "manage": "Gerenciar no {provider}",
+    "disconnect": "Desconectar",
+    "disconnecting": "Desconectando",
+    "disconnect_title": "Desconectar {provider}?",
+    "disconnect_description": "{account} deixará de estar vinculada a este espaço de trabalho. O aplicativo continua instalado no {provider}, onde você pode removê-lo.",
+    "disconnect_error": "Não foi possível desconectar a conta. Tente novamente.",
+    "back": "Voltar às integrações",
+    "load_error": "Não foi possível carregar. Atualize a página.",
+    "github": {
+      "description": "Vincule uma organização do GitHub a este espaço de trabalho."
+    },
+    "errors": {
+      "access_denied": "Você recusou o acesso no {provider}. Nada foi conectado.",
+      "account_already_connected": "Esta conta do {provider} já está conectada a outro espaço de trabalho.",
+      "already_connected": "Este espaço de trabalho já está conectado ao {provider}.",
+      "installation_not_found": "Você não tem acesso a esta instalação no {provider}.",
+      "installation_pending_approval": "Um proprietário da organização precisa aprovar o aplicativo no {provider}. Conecte novamente após a aprovação.",
+      "not_allowed": "Você precisa ser administrador deste espaço de trabalho para conectá-lo.",
+      "not_configured": "Um administrador da instância precisa configurar esta integração primeiro.",
+      "provider_unavailable": "O {provider} não respondeu. Tente novamente em alguns minutos.",
+      "unknown": "A conexão com o {provider} falhou. Tente novamente."
+    },
+    "admin": {
+      "description": "Configure os aplicativos aos quais os espaços de trabalho podem se conectar.",
+      "app_name": "Nome do aplicativo",
+      "app_name_hint": "O final do endereço público do aplicativo, depois de github.com/apps/.",
+      "client_id": "ID do cliente",
+      "client_id_hint": "Exibido nas configurações do seu GitHub App.",
+      "client_secret": "Segredo do cliente",
+      "client_secret_hint": "Gere-o nas configurações do seu GitHub App.",
+      "callback_url": "URL de callback e URL de configuração",
+      "callback_url_hint": "Cole este endereço nos dois campos do seu GitHub App.",
+      "saved": "A integração com o GitHub está configurada. Agora você pode conectar um espaço de trabalho."
+    }
   }
 }

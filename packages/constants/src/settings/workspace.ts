@@ -11,18 +11,21 @@ import { EUserWorkspaceRoles } from "@plane/types";
 export enum WORKSPACE_SETTINGS_CATEGORY {
   ADMINISTRATION = "administration",
   FEATURES = "features",
+  CONNECTIONS = "connections",
   DEVELOPER = "developer",
 }
 
 export const WORKSPACE_SETTINGS_CATEGORIES: WORKSPACE_SETTINGS_CATEGORY[] = [
   WORKSPACE_SETTINGS_CATEGORY.ADMINISTRATION,
   WORKSPACE_SETTINGS_CATEGORY.FEATURES,
+  WORKSPACE_SETTINGS_CATEGORY.CONNECTIONS,
   WORKSPACE_SETTINGS_CATEGORY.DEVELOPER,
 ];
 
 export const WORKSPACE_SETTINGS_CATEGORY_LABELS: Record<WORKSPACE_SETTINGS_CATEGORY, string> = {
   [WORKSPACE_SETTINGS_CATEGORY.ADMINISTRATION]: "common.administration",
   [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: "common.features",
+  [WORKSPACE_SETTINGS_CATEGORY.CONNECTIONS]: "integrations.connections",
   [WORKSPACE_SETTINGS_CATEGORY.DEVELOPER]: "common.developer",
 };
 
@@ -48,6 +51,13 @@ export const WORKSPACE_SETTINGS: Record<TWorkspaceSettingsTabs, TWorkspaceSettin
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/exports/`,
   },
+  integrations: {
+    key: "integrations",
+    i18n_label: "integrations.integrations",
+    href: `/settings/integrations`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/settings/integrations/`),
+  },
   webhooks: {
     key: "webhooks",
     i18n_label: "workspace_settings.settings.webhooks.title",
@@ -68,5 +78,6 @@ export const GROUPED_WORKSPACE_SETTINGS: Record<WORKSPACE_SETTINGS_CATEGORY, TWo
     WORKSPACE_SETTINGS["export"],
   ],
   [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [],
+  [WORKSPACE_SETTINGS_CATEGORY.CONNECTIONS]: [WORKSPACE_SETTINGS["integrations"]],
   [WORKSPACE_SETTINGS_CATEGORY.DEVELOPER]: [WORKSPACE_SETTINGS["webhooks"]],
 };

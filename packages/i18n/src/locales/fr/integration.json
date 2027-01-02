@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Intégrations"
+    "integrations": "Intégrations",
+    "connections": "Connexions",
+    "description": "Connectez cet espace de travail aux autres outils de votre équipe.",
+    "configure": "Configurer",
+    "connected": "Connecté",
+    "connect": "Connecter",
+    "connect_title": "Connecter {provider}",
+    "connect_description": "Vous choisissez le compte sur {provider}, puis vous revenez ici.",
+    "manage": "Gérer sur {provider}",
+    "disconnect": "Déconnecter",
+    "disconnecting": "Déconnexion",
+    "disconnect_title": "Déconnecter {provider} ?",
+    "disconnect_description": "{account} ne sera plus lié à cet espace de travail. L’application reste installée sur {provider}, où vous pouvez la retirer.",
+    "disconnect_error": "Le compte n’a pas pu être déconnecté. Veuillez réessayer.",
+    "back": "Retour aux intégrations",
+    "load_error": "Le chargement a échoué. Veuillez actualiser la page.",
+    "github": {
+      "description": "Liez une organisation GitHub à cet espace de travail."
+    },
+    "errors": {
+      "access_denied": "Vous avez refusé l’accès sur {provider}. Rien n’a été connecté.",
+      "account_already_connected": "Ce compte {provider} est déjà connecté à un autre espace de travail.",
+      "already_connected": "Cet espace de travail est déjà connecté à {provider}.",
+      "installation_not_found": "Vous n’avez pas accès à cette installation sur {provider}.",
+      "installation_pending_approval": "Un propriétaire de l’organisation doit approuver l’application sur {provider}. Reconnectez-vous une fois qu’elle est approuvée.",
+      "not_allowed": "Vous devez être administrateur de cet espace de travail pour le connecter.",
+      "not_configured": "Un administrateur de l’instance doit d’abord configurer cette intégration.",
+      "provider_unavailable": "{provider} n’a pas répondu. Veuillez réessayer dans quelques minutes.",
+      "unknown": "La connexion à {provider} a échoué. Veuillez réessayer."
+    },
+    "admin": {
+      "description": "Configurez les applications auxquelles les espaces de travail peuvent se connecter.",
+      "app_name": "Nom de l’application",
+      "app_name_hint": "La fin de l’adresse publique de l’application, après github.com/apps/.",
+      "client_id": "ID client",
+      "client_id_hint": "Affiché dans les paramètres de votre GitHub App.",
+      "client_secret": "Secret client",
+      "client_secret_hint": "À générer dans les paramètres de votre GitHub App.",
+      "callback_url": "URL de rappel et URL de configuration",
+      "callback_url_hint": "Collez cette adresse dans les deux champs de votre GitHub App.",
+      "saved": "L’intégration GitHub est configurée. Vous pouvez maintenant connecter un espace de travail."
+    }
   }
 }

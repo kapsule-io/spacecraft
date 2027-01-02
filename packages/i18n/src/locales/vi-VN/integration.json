@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Tích hợp"
+    "integrations": "Tích hợp",
+    "connections": "Kết nối",
+    "description": "Kết nối không gian làm việc này với các công cụ khác mà nhóm của bạn sử dụng.",
+    "configure": "Cấu hình",
+    "connected": "Đã kết nối",
+    "connect": "Kết nối",
+    "connect_title": "Kết nối {provider}",
+    "connect_description": "Bạn chọn tài khoản trên {provider}, sau đó quay lại đây.",
+    "manage": "Quản lý trên {provider}",
+    "disconnect": "Ngắt kết nối",
+    "disconnecting": "Đang ngắt kết nối",
+    "disconnect_title": "Ngắt kết nối {provider}?",
+    "disconnect_description": "{account} sẽ không còn được liên kết với không gian làm việc này. Ứng dụng vẫn được cài đặt trên {provider} và bạn có thể gỡ bỏ tại đó.",
+    "disconnect_error": "Không thể ngắt kết nối tài khoản. Vui lòng thử lại.",
+    "back": "Quay lại phần tích hợp",
+    "load_error": "Không thể tải nội dung. Vui lòng làm mới trang.",
+    "github": {
+      "description": "Liên kết một tổ chức GitHub với không gian làm việc này."
+    },
+    "errors": {
+      "access_denied": "Bạn đã từ chối quyền truy cập trên {provider}. Chưa có gì được kết nối.",
+      "account_already_connected": "Tài khoản {provider} này đã được kết nối với một không gian làm việc khác.",
+      "already_connected": "Không gian làm việc này đã được kết nối với {provider}.",
+      "installation_not_found": "Bạn không có quyền truy cập bản cài đặt này trên {provider}.",
+      "installation_pending_approval": "Chủ sở hữu tổ chức phải phê duyệt ứng dụng trên {provider}. Hãy kết nối lại sau khi được phê duyệt.",
+      "not_allowed": "Bạn phải là quản trị viên của không gian làm việc này để kết nối.",
+      "not_configured": "Quản trị viên phiên bản phải cấu hình tích hợp này trước.",
+      "provider_unavailable": "{provider} không phản hồi. Vui lòng thử lại sau vài phút.",
+      "unknown": "Kết nối với {provider} không thành công. Vui lòng thử lại."
+    },
+    "admin": {
+      "description": "Cấu hình các ứng dụng mà không gian làm việc có thể kết nối.",
+      "app_name": "Tên ứng dụng",
+      "app_name_hint": "Phần cuối của địa chỉ công khai của ứng dụng, sau github.com/apps/.",
+      "client_id": "ID ứng dụng khách",
+      "client_id_hint": "Hiển thị trong phần cài đặt GitHub App của bạn.",
+      "client_secret": "Mã bí mật ứng dụng khách",
+      "client_secret_hint": "Tạo mã này trong phần cài đặt GitHub App của bạn.",
+      "callback_url": "URL gọi lại và URL thiết lập",
+      "callback_url_hint": "Dán địa chỉ này vào cả hai trường trong GitHub App của bạn.",
+      "saved": "Đã cấu hình tích hợp GitHub. Giờ đây bạn có thể kết nối một không gian làm việc."
+    }
   }
 }

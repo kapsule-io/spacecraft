@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integrationer"
+    "integrations": "Integrationer",
+    "connections": "Anslutningar",
+    "description": "Anslut den här arbetsytan till teamets andra verktyg.",
+    "configure": "Konfigurera",
+    "connected": "Ansluten",
+    "connect": "Anslut",
+    "connect_title": "Anslut {provider}",
+    "connect_description": "Du väljer kontot på {provider} och kommer sedan tillbaka hit.",
+    "manage": "Hantera på {provider}",
+    "disconnect": "Koppla från",
+    "disconnecting": "Kopplar från",
+    "disconnect_title": "Koppla från {provider}?",
+    "disconnect_description": "{account} är då inte längre länkat till den här arbetsytan. Appen är fortfarande installerad på {provider}, där du kan ta bort den.",
+    "disconnect_error": "Det gick inte att koppla från kontot. Försök igen.",
+    "back": "Tillbaka till integrationer",
+    "load_error": "Det gick inte att läsa in innehållet. Uppdatera sidan.",
+    "github": {
+      "description": "Länka en GitHub-organisation till den här arbetsytan."
+    },
+    "errors": {
+      "access_denied": "Du nekade åtkomsten på {provider}. Inget anslöts.",
+      "account_already_connected": "Det här {provider}-kontot är redan anslutet till en annan arbetsyta.",
+      "already_connected": "Den här arbetsytan är redan ansluten till {provider}.",
+      "installation_not_found": "Du har inte åtkomst till den här installationen på {provider}.",
+      "installation_pending_approval": "En ägare av organisationen måste godkänna appen på {provider}. Anslut igen när den är godkänd.",
+      "not_allowed": "Du måste vara administratör för arbetsytan för att ansluta den.",
+      "not_configured": "En instansadministratör måste konfigurera integrationen först.",
+      "provider_unavailable": "{provider} svarade inte. Försök igen om några minuter.",
+      "unknown": "Anslutningen till {provider} misslyckades. Försök igen."
+    },
+    "admin": {
+      "description": "Konfigurera apparna som arbetsytor kan ansluta till.",
+      "app_name": "Appnamn",
+      "app_name_hint": "Slutet av appens offentliga adress, efter github.com/apps/.",
+      "client_id": "Klient-ID",
+      "client_id_hint": "Visas i inställningarna för din GitHub App.",
+      "client_secret": "Klienthemlighet",
+      "client_secret_hint": "Generera den i inställningarna för din GitHub App.",
+      "callback_url": "Callback-URL och setup-URL",
+      "callback_url_hint": "Klistra in adressen i båda fälten i din GitHub App.",
+      "saved": "GitHub-integrationen är konfigurerad. Nu kan du ansluta en arbetsyta."
+    }
   }
 }

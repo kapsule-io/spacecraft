@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integraties"
+    "integrations": "Integraties",
+    "connections": "Verbindingen",
+    "description": "Verbind deze werkruimte met de andere tools van uw team.",
+    "configure": "Configureren",
+    "connected": "Verbonden",
+    "connect": "Verbinden",
+    "connect_title": "{provider} verbinden",
+    "connect_description": "U kiest het account op {provider} en keert daarna hier terug.",
+    "manage": "Beheren op {provider}",
+    "disconnect": "Verbinding verbreken",
+    "disconnecting": "Verbinding wordt verbroken",
+    "disconnect_title": "Verbinding met {provider} verbreken?",
+    "disconnect_description": "{account} is dan niet meer aan deze werkruimte gekoppeld. De app blijft geïnstalleerd op {provider}, waar u deze kunt verwijderen.",
+    "disconnect_error": "De verbinding met het account kon niet worden verbroken. Probeer het opnieuw.",
+    "back": "Terug naar integraties",
+    "load_error": "Het laden is mislukt. Vernieuw de pagina.",
+    "github": {
+      "description": "Koppel een GitHub-organisatie aan deze werkruimte."
+    },
+    "errors": {
+      "access_denied": "U hebt de toegang op {provider} geweigerd. Er is niets verbonden.",
+      "account_already_connected": "Dit {provider}-account is al verbonden met een andere werkruimte.",
+      "already_connected": "Deze werkruimte is al verbonden met {provider}.",
+      "installation_not_found": "U hebt geen toegang tot deze installatie op {provider}.",
+      "installation_pending_approval": "Een eigenaar van de organisatie moet de app goedkeuren op {provider}. Maak daarna opnieuw verbinding.",
+      "not_allowed": "U moet beheerder van deze werkruimte zijn om deze te verbinden.",
+      "not_configured": "Een beheerder van de instantie moet deze integratie eerst configureren.",
+      "provider_unavailable": "{provider} heeft niet gereageerd. Probeer het over enkele minuten opnieuw.",
+      "unknown": "De verbinding met {provider} is mislukt. Probeer het opnieuw."
+    },
+    "admin": {
+      "description": "Configureer de apps waarmee werkruimten verbinding kunnen maken.",
+      "app_name": "App-naam",
+      "app_name_hint": "Het einde van het openbare adres van de app, na github.com/apps/.",
+      "client_id": "Client-ID",
+      "client_id_hint": "Staat in de instellingen van uw GitHub App.",
+      "client_secret": "Clientgeheim",
+      "client_secret_hint": "Genereer dit in de instellingen van uw GitHub App.",
+      "callback_url": "Callback-URL en setup-URL",
+      "callback_url_hint": "Plak dit adres in beide velden van uw GitHub App.",
+      "saved": "De GitHub-integratie is geconfigureerd. U kunt nu een werkruimte verbinden."
+    }
   }
 }

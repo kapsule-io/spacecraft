@@ -231,6 +231,12 @@ from .notification.base import (
 from .exporter.base import ExportIssuesEndpoint
 
 
+from .integration.base import (
+    IntegrationCallbackEndpoint,
+    IntegrationConnectionEndpoint,
+    IntegrationsEndpoint,
+)
+
 from .webhook.base import (
     WebhookEndpoint,
     WebhookLogsEndpoint,

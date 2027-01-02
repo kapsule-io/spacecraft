@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "整合"
+    "integrations": "整合",
+    "connections": "連線",
+    "description": "將此工作區連接到您的團隊使用的其他工具。",
+    "configure": "設定",
+    "connected": "已連線",
+    "connect": "連接",
+    "connect_title": "連接 {provider}",
+    "connect_description": "您將前往 {provider} 選擇帳號，然後返回此處。",
+    "manage": "在 {provider} 上管理",
+    "disconnect": "中斷連線",
+    "disconnecting": "正在中斷連線",
+    "disconnect_title": "要中斷與 {provider} 的連線嗎？",
+    "disconnect_description": "{account} 將不再與此工作區連結。應用程式仍安裝在 {provider} 上，您可以在那裡將其移除。",
+    "disconnect_error": "無法中斷帳號連線。請再試一次。",
+    "back": "返回整合",
+    "load_error": "載入失敗。請重新整理頁面。",
+    "github": {
+      "description": "將 GitHub 組織連結到此工作區。"
+    },
+    "errors": {
+      "access_denied": "您在 {provider} 上拒絕了存取。未建立任何連線。",
+      "account_already_connected": "此 {provider} 帳號已連接到其他工作區。",
+      "already_connected": "此工作區已連接到 {provider}。",
+      "installation_not_found": "您無權存取 {provider} 上的此安裝。",
+      "installation_pending_approval": "組織擁有者必須在 {provider} 上核准該應用程式。核准後請重新連接。",
+      "not_allowed": "您必須是此工作區的管理員才能進行連接。",
+      "not_configured": "執行個體管理員必須先設定此整合。",
+      "provider_unavailable": "{provider} 沒有回應。請在幾分鐘後再試一次。",
+      "unknown": "連接 {provider} 失敗。請再試一次。"
+    },
+    "admin": {
+      "description": "設定工作區可以連接的應用程式。",
+      "app_name": "應用程式名稱",
+      "app_name_hint": "應用程式公開網址中 github.com/apps/ 之後的部分。",
+      "client_id": "用戶端 ID",
+      "client_id_hint": "顯示在您的 GitHub App 設定中。",
+      "client_secret": "用戶端密鑰",
+      "client_secret_hint": "請在您的 GitHub App 設定中產生。",
+      "callback_url": "回呼 URL 和設定 URL",
+      "callback_url_hint": "將此網址貼到您的 GitHub App 的兩個欄位中。",
+      "saved": "GitHub 整合已設定完成。您現在可以連接工作區。"
+    }
   }
 }

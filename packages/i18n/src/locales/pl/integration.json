@@ -1,5 +1,46 @@
 {
   "integrations": {
-    "integrations": "Integracje"
+    "integrations": "Integracje",
+    "connections": "Połączenia",
+    "description": "Połączenie tej przestrzeni roboczej z innymi narzędziami zespołu.",
+    "configure": "Konfiguruj",
+    "connected": "Połączono",
+    "connect": "Połącz",
+    "connect_title": "Połącz z {provider}",
+    "connect_description": "Konto wybiera się na {provider}, po czym następuje powrót tutaj.",
+    "manage": "Zarządzaj na {provider}",
+    "disconnect": "Rozłącz",
+    "disconnecting": "Rozłączanie",
+    "disconnect_title": "Rozłączyć {provider}?",
+    "disconnect_description": "{account} nie będzie już powiązane z tą przestrzenią roboczą. Aplikacja pozostaje zainstalowana na {provider}, gdzie można ją usunąć.",
+    "disconnect_error": "Nie udało się rozłączyć konta. Proszę spróbować ponownie.",
+    "back": "Powrót do integracji",
+    "load_error": "Nie udało się wczytać danych. Proszę odświeżyć stronę.",
+    "github": {
+      "description": "Powiązanie organizacji GitHub z tą przestrzenią roboczą."
+    },
+    "errors": {
+      "access_denied": "Odmówiono dostępu na {provider}. Nic nie zostało połączone.",
+      "account_already_connected": "To konto {provider} jest już połączone z inną przestrzenią roboczą.",
+      "already_connected": "Ta przestrzeń robocza jest już połączona z {provider}.",
+      "installation_not_found": "Brak dostępu do tej instalacji na {provider}.",
+      "installation_pending_approval": "Właściciel organizacji musi zatwierdzić aplikację na {provider}. Po zatwierdzeniu proszę połączyć ponownie.",
+      "not_allowed": "Tylko administrator tej przestrzeni roboczej może ją połączyć.",
+      "not_configured": "Administrator instancji musi najpierw skonfigurować tę integrację.",
+      "provider_unavailable": "{provider} nie odpowiada. Proszę spróbować ponownie za kilka minut.",
+      "unknown": "Połączenie z {provider} nie powiodło się. Proszę spróbować ponownie."
+    },
+    "admin": {
+      "description": "Konfiguracja aplikacji, z którymi mogą łączyć się przestrzenie robocze.",
+      "app_name": "Nazwa aplikacji",
+      "app_name_hint": "Końcówka publicznego adresu aplikacji, po github.com/apps/.",
+      "client_id": "Identyfikator klienta",
+      "client_id_hint": "Widoczny w ustawieniach GitHub App.",
+      "client_secret": "Klucz tajny klienta",
+      "client_secret_hint": "Można go wygenerować w ustawieniach GitHub App.",
+      "callback_url": "Adres URL wywołania zwrotnego i adres URL konfiguracji",
+      "callback_url_hint": "Ten adres należy wkleić w oba pola GitHub App.",
+      "saved": "Integracja z GitHub jest skonfigurowana. Można teraz połączyć przestrzeń roboczą."
+    }
   }
 }

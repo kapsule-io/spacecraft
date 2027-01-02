@@ -43,7 +43,12 @@ class WorkspaceIntegration(BaseModel):
     # Bot user
     actor = models.ForeignKey("db.User", related_name="integrations", on_delete=models.CASCADE)
     integration = models.ForeignKey("db.Integration", related_name="integrated_workspaces", on_delete=models.CASCADE)
-    api_token = models.ForeignKey("db.APIToken", related_name="integrations", on_delete=models.CASCADE)
+    # Only for a provider that calls Plane's own API
+    api_token = models.ForeignKey(
+        "db.APIToken", related_name="integrations", on_delete=models.CASCADE, null=True, blank=True
+    )
+    # The account on the provider's side, e.g. a GitHub App installation id
+    external_id = models.CharField(max_length=255, null=True, blank=True)
     metadata = models.JSONField(default=dict)
 
     config = models.JSONField(default=dict)
@@ -53,7 +58,20 @@ class WorkspaceIntegration(BaseModel):
         return f"{self.workspace.name} <{self.integration.provider}>"
 
     class Meta:
-        unique_together = ["workspace", "integration"]
+        constraints = [
+            # Only live rows count: a workspace can connect again after it disconnected
+            models.UniqueConstraint(
+                fields=["workspace", "integration"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="workspace_integration_unique_when_deleted_at_null",
+            ),
+            # An external account feeds one workspace
+            models.UniqueConstraint(
+                fields=["integration", "external_id"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="workspace_integration_unique_external_id_when_deleted_at_null",
+            ),
+        ]
         verbose_name = "Workspace Integration"
         verbose_name_plural = "Workspace Integrations"
         db_table = "workspace_integrations"
