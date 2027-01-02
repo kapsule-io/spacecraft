@@ -16,6 +16,7 @@ const getDisplayContent = (type: string): { assetKey: CompactAssetType; text: st
         text: "home.recents.empty.project",
       };
     case "page":
+    case "workspace_page":
       return {
         assetKey: "note",
         text: "home.recents.empty.page",

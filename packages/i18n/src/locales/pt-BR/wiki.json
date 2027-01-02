@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Biblioteca",
+    "trash": "Lixeira",
+    "collection": "Coleção",
+    "collections": "Coleções",
+    "new_collection": "Nova coleção",
+    "edit_collection": "Editar coleção",
+    "delete_collection": "Excluir coleção",
+    "delete_collection_description": "{name} será excluída. Suas páginas serão movidas para {target}.",
+    "collection_name": "Nome da coleção",
+    "collection_name_too_long": "O nome pode ter no máximo {max} caracteres.",
+    "new_page": "Nova página",
+    "new_private_page": "Nova página privada",
+    "new_sub_page": "Nova subpágina",
+    "move_to_collection": "Mover para uma coleção",
+    "delete_page_description": "{name} será movida para a lixeira. Você poderá restaurá-la de lá.",
+    "page_create_error": "Não foi possível criar a página. Tente novamente.",
+    "page_restored": "Página restaurada.",
+    "recent": "Recentes",
+    "owner": "Proprietário",
+    "access": "Acesso",
+    "page_count": "Número de páginas",
+    "last_activity": "Última atividade",
+    "sort_by": "Ordenar por",
+    "deleted": "Excluída",
+    "trash_description": "As páginas excluídas podem ser restauradas aqui até serem removidas permanentemente.",
+    "expand": "Expandir {name}",
+    "collapse": "Recolher {name}",
+    "empty": {
+      "private": "Nenhuma página privada",
+      "archived": "Nenhuma página arquivada",
+      "collection": "Nenhuma página nesta coleção",
+      "collections": "Nenhuma coleção encontrada",
+      "pages": "Nenhuma página encontrada",
+      "trash": "A lixeira está vazia"
+    }
+  }
+}

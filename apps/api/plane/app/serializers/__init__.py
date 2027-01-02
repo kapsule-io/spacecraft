@@ -100,6 +100,9 @@ from .importer import ImporterSerializer
 from .page import (
     PageSerializer,
     PageDetailSerializer,
+    WorkspacePageSerializer,
+    WorkspacePageDetailSerializer,
+    PageCollectionSerializer,
     PageVersionSerializer,
     PageBinaryUpdateSerializer,
     PageVersionDetailSerializer,

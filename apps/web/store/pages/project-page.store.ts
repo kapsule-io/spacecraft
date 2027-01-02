@@ -4,27 +4,23 @@
  * See the LICENSE file for details.
  */
 
-import { unset, set } from "lodash-es";
-import { makeObservable, observable, runInAction, action, reaction, computed } from "mobx";
+import { unset } from "lodash-es";
+import { makeObservable, runInAction, action, reaction, computed } from "mobx";
 import { computedFn } from "mobx-utils";
 // types
 import { EUserPermissions } from "@plane/constants";
-import type { TPage, TPageFilters, TPageNavigationTabs } from "@plane/types";
+import type { TPage, TPageNavigationTabs } from "@plane/types";
 import { EUserProjectRoles } from "@plane/types";
 // helpers
 import { filterPagesByPageType, getPageName, orderPages, shouldFilterPage } from "@plane/utils";
-// plane web constants
-// plane web store
 // services
 import { ProjectPageService } from "@/services/page";
 // store
 import type { CoreRootStore } from "../root.store";
+import type { IBasePageStore } from "./base-page.store";
+import { BasePageStore } from "./base-page.store";
 import type { TProjectPage } from "./project-page";
 import { ProjectPage } from "./project-page";
-
-type TLoader = "init-loader" | "mutation-loader" | undefined;
-
-type TError = { title: string; description: string };
 
 export const ROLE_PERMISSIONS_TO_CREATE_PAGE = [
   EUserPermissions.ADMIN,
@@ -33,76 +29,28 @@ export const ROLE_PERMISSIONS_TO_CREATE_PAGE = [
   EUserProjectRoles.MEMBER,
 ];
 
-export interface IProjectPageStore {
-  // observables
-  loader: TLoader;
-  data: Record<string, TProjectPage>; // pageId => Page
-  error: TError | undefined;
-  filters: TPageFilters;
-  // computed
-  isAnyPageAvailable: boolean;
-  canCurrentUserCreatePage: boolean;
+export interface IProjectPageStore extends IBasePageStore<TProjectPage> {
   // helper actions
   getCurrentProjectPageIdsByTab: (pageType: TPageNavigationTabs) => string[] | undefined;
   getCurrentProjectPageIds: (projectId: string) => string[];
   getCurrentProjectFilteredPageIdsByTab: (pageType: TPageNavigationTabs, untitledLabel: string) => string[] | undefined;
-  getPageById: (pageId: string) => TProjectPage | undefined;
-  updateFilters: <T extends keyof TPageFilters>(filterKey: T, filterValue: TPageFilters[T]) => void;
-  clearAllFilters: () => void;
   // actions
-  fetchPagesList: (
-    workspaceSlug: string,
-    projectId: string,
-    pageType?: TPageNavigationTabs
-  ) => Promise<TPage[] | undefined>;
-  fetchPageDetails: (
-    workspaceSlug: string,
-    projectId: string,
-    pageId: string,
-    options?: { trackVisit?: boolean }
-  ) => Promise<TPage | undefined>;
-  createPage: (pageData: Partial<TPage>) => Promise<TPage | undefined>;
-  removePage: (params: { pageId: string; shouldSync?: boolean }) => Promise<void>;
   movePage: (workspaceSlug: string, projectId: string, pageId: string, newProjectId: string) => Promise<void>;
 }
 
-export class ProjectPageStore implements IProjectPageStore {
-  // observables
-  loader: TLoader = "init-loader";
-  data: Record<string, TProjectPage> = {}; // pageId => Page
-  error: TError | undefined = undefined;
-  filters: TPageFilters = {
-    searchQuery: "",
-    sortKey: "updated_at",
-    sortBy: "desc",
-  };
+export class ProjectPageStore extends BasePageStore<TPage, TProjectPage> implements IProjectPageStore {
+  readonly hasTrash = false;
   // service
-  service: ProjectPageService;
-  rootStore: CoreRootStore;
+  protected readonly service = new ProjectPageService();
 
   constructor(private store: CoreRootStore) {
+    super(store);
     makeObservable(this, {
-      // observables
-      loader: observable.ref,
-      data: observable,
-      error: observable,
-      filters: observable,
       // computed
-      isAnyPageAvailable: computed,
       canCurrentUserCreatePage: computed,
-      // helper actions
-      updateFilters: action,
-      clearAllFilters: action,
       // actions
-      fetchPagesList: action,
-      fetchPageDetails: action,
-      createPage: action,
-      removePage: action,
       movePage: action,
     });
-    this.rootStore = store;
-    // service
-    this.service = new ProjectPageService();
     // initialize display filters of the current project
     reaction(
       () => this.store.router.projectId,
@@ -113,12 +61,17 @@ export class ProjectPageStore implements IProjectPageStore {
     );
   }
 
-  /**
-   * @description check if any page is available
-   */
-  get isAnyPageAvailable() {
-    if (this.loader) return true;
-    return Object.keys(this.data).length > 0;
+  protected get currentScope() {
+    const { workspaceSlug, projectId } = this.store.router;
+    return workspaceSlug && projectId ? { workspaceSlug, projectId } : undefined;
+  }
+
+  protected hasPages(pageType: TPageNavigationTabs) {
+    return !!this.getCurrentProjectPageIdsByTab(pageType)?.length;
+  }
+
+  protected createInstance(page: TPage) {
+    return new ProjectPage(this.store, page);
   }
 
   /**
@@ -182,173 +135,6 @@ export class ProjectPageStore implements IProjectPageStore {
 
     return pages ?? undefined;
   });
-
-  /**
-   * @description get the page store by id
-   * @param {string} pageId
-   */
-  getPageById = computedFn((pageId: string) => this.data?.[pageId] || undefined);
-
-  updateFilters = <T extends keyof TPageFilters>(filterKey: T, filterValue: TPageFilters[T]) => {
-    runInAction(() => {
-      set(this.filters, [filterKey], filterValue);
-    });
-  };
-
-  /**
-   * @description clear all the filters
-   */
-  clearAllFilters = () =>
-    runInAction(() => {
-      set(this.filters, ["filters"], {});
-    });
-
-  /**
-   * @description fetch all the pages
-   */
-  fetchPagesList = async (workspaceSlug: string, projectId: string, pageType?: TPageNavigationTabs) => {
-    try {
-      if (!workspaceSlug || !projectId) return undefined;
-
-      const currentPageIds = pageType ? this.getCurrentProjectPageIdsByTab(pageType) : undefined;
-      runInAction(() => {
-        this.loader = currentPageIds && currentPageIds.length > 0 ? `mutation-loader` : `init-loader`;
-        this.error = undefined;
-      });
-
-      const pages = await this.service.fetchAll(workspaceSlug, projectId);
-      runInAction(() => {
-        for (const page of pages) {
-          if (page?.id) {
-            const existingPage = this.getPageById(page.id);
-            if (existingPage) {
-              // If page already exists, update all fields except name
-
-              const { name, ...otherFields } = page;
-              existingPage.mutateProperties(otherFields, false);
-            } else {
-              // If new page, create a new instance with all data
-              set(this.data, [page.id], new ProjectPage(this.store, page));
-            }
-          }
-        }
-        this.loader = undefined;
-      });
-
-      return pages;
-    } catch (error) {
-      runInAction(() => {
-        this.loader = undefined;
-        this.error = {
-          title: "Failed",
-          description: "Failed to fetch the pages, Please try again later.",
-        };
-      });
-      throw error;
-    }
-  };
-
-  /**
-   * @description fetch the details of a page
-   * @param {string} pageId
-   */
-  fetchPageDetails = async (...args: Parameters<IProjectPageStore["fetchPageDetails"]>) => {
-    const [workspaceSlug, projectId, pageId, options] = args;
-    const { trackVisit } = options || {};
-    try {
-      if (!workspaceSlug || !projectId || !pageId) return undefined;
-
-      const currentPageId = this.getPageById(pageId);
-      runInAction(() => {
-        this.loader = currentPageId ? `mutation-loader` : `init-loader`;
-        this.error = undefined;
-      });
-
-      const page = await this.service.fetchById(workspaceSlug, projectId, pageId, trackVisit ?? true);
-
-      runInAction(() => {
-        if (page?.id) {
-          const pageInstance = this.getPageById(page.id);
-          if (pageInstance) {
-            pageInstance.mutateProperties(page, false);
-          } else {
-            set(this.data, [page.id], new ProjectPage(this.store, page));
-          }
-        }
-        this.loader = undefined;
-      });
-
-      return page;
-    } catch (error) {
-      runInAction(() => {
-        this.loader = undefined;
-        this.error = {
-          title: "Failed",
-          description: "Failed to fetch the page, Please try again later.",
-        };
-      });
-      throw error;
-    }
-  };
-
-  /**
-   * @description create a page
-   * @param {Partial<TPage>} pageData
-   */
-  createPage = async (pageData: Partial<TPage>) => {
-    try {
-      const { workspaceSlug, projectId } = this.store.router;
-      if (!workspaceSlug || !projectId) return undefined;
-
-      runInAction(() => {
-        this.loader = "mutation-loader";
-        this.error = undefined;
-      });
-
-      const page = await this.service.create(workspaceSlug, projectId, pageData);
-      runInAction(() => {
-        if (page?.id) set(this.data, [page.id], new ProjectPage(this.store, page));
-        this.loader = undefined;
-      });
-
-      return page;
-    } catch (error) {
-      runInAction(() => {
-        this.loader = undefined;
-        this.error = {
-          title: "Failed",
-          description: "Failed to create a page, Please try again later.",
-        };
-      });
-      throw error;
-    }
-  };
-
-  /**
-   * @description delete a page
-   * @param {string} pageId
-   */
-  removePage = async ({ pageId, shouldSync: _shouldSync = true }: { pageId: string; shouldSync?: boolean }) => {
-    try {
-      const { workspaceSlug, projectId } = this.store.router;
-      if (!workspaceSlug || !projectId || !pageId) return undefined;
-
-      await this.service.remove(workspaceSlug, projectId, pageId);
-      runInAction(() => {
-        unset(this.data, [pageId]);
-        if (this.rootStore.favorite.entityMap[pageId]) this.rootStore.favorite.removeFavoriteFromStore(pageId);
-      });
-    } catch (error) {
-      runInAction(() => {
-        this.loader = undefined;
-        this.error = {
-          title: "Failed",
-          description: "Failed to delete a page, Please try again later.",
-        };
-      });
-      throw error;
-    }
-  };
 
   /**
    * @description move a page to a new project

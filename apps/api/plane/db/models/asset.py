@@ -16,6 +16,7 @@ from plane.utils.path_validator import sanitize_filename
 from .base import BaseModel
 from .page import Page, ProjectPage
 from .project import ROLE, ProjectMember
+from .workspace import WorkspaceMember
 
 
 def get_upload_path(instance, filename):
@@ -100,6 +101,9 @@ class FileAsset(BaseModel):
             self.EntityTypeContext.PAGE_DESCRIPTION,
             self.EntityTypeContext.DRAFT_ISSUE_DESCRIPTION,
         ]:
+            # The files of a wiki page have no project
+            if self.entity_type == self.EntityTypeContext.PAGE_DESCRIPTION and self.project_id is None:
+                return f"/api/assets/v2/workspaces/{self.workspace.slug}/{self.id}/"
             return f"/api/assets/v2/workspaces/{self.workspace.slug}/projects/{self.project_id}/{self.id}/"
 
         return None
@@ -122,8 +126,9 @@ class FileAsset(BaseModel):
         ``allow_permission(..., level="WORKSPACE")``). Lives on the model so the app and
         external-API asset views share one rule.
 
-        Assets bound to nothing project-owned (workspace logos, user avatars and covers,
-        workspace-level pages) are workspace-level, so this returns True for them.
+        Assets bound to nothing project-owned (workspace logos, user avatars and covers) are
+        workspace-level, so this returns True for them. So are those of wiki pages, except
+        that a workspace guest only reaches those of pages they own.
         """
         if self.draft_issue_id or self.entity_type in (
             self.EntityTypeContext.DRAFT_ISSUE_ATTACHMENT,
@@ -162,6 +167,11 @@ class FileAsset(BaseModel):
             or owner.get("page_project_id")
         )
         if project_id is None:
+            # Workspace guests only reach the wiki pages they own, as on the page endpoints
+            if self.page_id and owner.get("page__owned_by_id") != user.id:
+                return not WorkspaceMember.objects.filter(
+                    member=user, workspace_id=self.workspace_id, is_active=True, role=ROLE.GUEST.value
+                ).exists()
             return True
         # Scope the membership to the asset's workspace as well as its project.
         membership = (

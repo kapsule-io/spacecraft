@@ -30,6 +30,12 @@ export type TPage = {
   deleted_at: Date | undefined;
 } & TPageExtended;
 
+/** Where pages live: in a project, or in the workspace wiki when there is no project. */
+export type TPageScope = {
+  workspaceSlug: string;
+  projectId?: string;
+};
+
 // page filters
 export type TPageNavigationTabs = "public" | "private" | "archived";
 

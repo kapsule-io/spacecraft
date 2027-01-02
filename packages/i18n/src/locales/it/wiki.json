@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Libreria",
+    "trash": "Cestino",
+    "collection": "Raccolta",
+    "collections": "Raccolte",
+    "new_collection": "Nuova raccolta",
+    "edit_collection": "Modifica raccolta",
+    "delete_collection": "Elimina raccolta",
+    "delete_collection_description": "{name} verrà eliminata. Le sue pagine verranno spostate in {target}.",
+    "collection_name": "Nome della raccolta",
+    "collection_name_too_long": "Il nome può contenere al massimo {max} caratteri.",
+    "new_page": "Nuova pagina",
+    "new_private_page": "Nuova pagina privata",
+    "new_sub_page": "Nuova sottopagina",
+    "move_to_collection": "Sposta in una raccolta",
+    "delete_page_description": "{name} verrà spostata nel cestino. Potrà ripristinarla da lì.",
+    "page_create_error": "Impossibile creare la pagina. Riprovi.",
+    "page_restored": "Pagina ripristinata.",
+    "recent": "Recenti",
+    "owner": "Proprietario",
+    "access": "Accesso",
+    "page_count": "Numero di pagine",
+    "last_activity": "Ultima attività",
+    "sort_by": "Ordina per",
+    "deleted": "Eliminata",
+    "trash_description": "Le pagine eliminate possono essere ripristinate da qui finché non vengono rimosse definitivamente.",
+    "expand": "Espandi {name}",
+    "collapse": "Comprimi {name}",
+    "empty": {
+      "private": "Nessuna pagina privata",
+      "archived": "Nessuna pagina archiviata",
+      "collection": "Nessuna pagina in questa raccolta",
+      "collections": "Nessuna raccolta trovata",
+      "pages": "Nessuna pagina trovata",
+      "trash": "Il cestino è vuoto"
+    }
+  }
+}

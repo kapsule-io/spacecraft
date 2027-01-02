@@ -20,7 +20,7 @@ import { useModule } from "@/hooks/store/use-module";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectView } from "@/hooks/store/use-project-view";
 // plane web hooks
-import { EPageStoreType, usePage } from "@/hooks/store";
+import { getPageStoreType, usePage } from "@/hooks/store";
 import { useAdditionalFavoriteItemDetails } from "@/hooks/use-additional-favorite-item-details";
 
 export const useFavoriteItemDetails = (workspaceSlug: string, favorite: IFavorite) => {
@@ -42,7 +42,7 @@ export const useFavoriteItemDetails = (workspaceSlug: string, favorite: IFavorit
   // derived values
   const pageDetail = usePage({
     pageId: favoriteItemId ?? "",
-    storeType: EPageStoreType.PROJECT,
+    storeType: getPageStoreType(favorite.project_id),
   });
   const viewDetails = getViewById(favoriteItemId ?? "");
   const cycleDetail = getCycleById(favoriteItemId ?? "");

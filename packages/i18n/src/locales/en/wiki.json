@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Library",
+    "trash": "Trash",
+    "collection": "Collection",
+    "collections": "Collections",
+    "new_collection": "New collection",
+    "edit_collection": "Edit collection",
+    "delete_collection": "Delete collection",
+    "delete_collection_description": "{name} will be deleted. Its pages will move to {target}.",
+    "collection_name": "Collection name",
+    "collection_name_too_long": "The name can have at most {max} characters.",
+    "new_page": "New page",
+    "new_private_page": "New private page",
+    "new_sub_page": "New sub-page",
+    "move_to_collection": "Move to collection",
+    "delete_page_description": "{name} will move to the trash. You can restore it from there.",
+    "page_create_error": "The page could not be created. Please try again.",
+    "page_restored": "Page restored.",
+    "recent": "Recent",
+    "owner": "Owner",
+    "access": "Access",
+    "page_count": "Page count",
+    "last_activity": "Last activity",
+    "sort_by": "Sort by",
+    "deleted": "Deleted",
+    "trash_description": "Deleted pages can be restored from here until they are permanently removed.",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "empty": {
+      "private": "No private pages",
+      "archived": "No archived pages",
+      "collection": "No pages in this collection",
+      "collections": "No collections found",
+      "pages": "No pages found",
+      "trash": "The trash is empty"
+    }
+  }
+}

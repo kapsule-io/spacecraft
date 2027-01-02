@@ -9,7 +9,7 @@ import { useParams } from "next/navigation";
 import { useTranslation } from "@plane/i18n";
 import { getPageName } from "@plane/utils";
 // hooks
-import { EPageStoreType, usePageStore } from "@/hooks/store";
+import { getPageStoreType, usePageStore } from "@/hooks/store";
 import { useCycle } from "@/hooks/store/use-cycle";
 import { useModule } from "@/hooks/store/use-module";
 // local imports
@@ -24,11 +24,11 @@ export const useContextIndicator = (args: TArgs): string | null => {
   // plane hooks
   const { t } = useTranslation();
   // navigation
-  const { workItem: workItemIdentifier, cycleId, moduleId, pageId } = useParams();
+  const { workItem: workItemIdentifier, cycleId, moduleId, pageId, projectId } = useParams();
   // store hooks
   const { getCycleById } = useCycle();
   const { getModuleById } = useModule();
-  const { getPageById } = usePageStore(EPageStoreType.PROJECT);
+  const { getPageById } = usePageStore(getPageStoreType(projectId?.toString()));
   let indicator: string | undefined | null = null;
 
   switch (activeContext) {

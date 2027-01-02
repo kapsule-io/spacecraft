@@ -74,8 +74,11 @@ def get_favorite_entities(entity_type, user_id, project_id):
     and guests without guest_view_all_features only see the pages and views they own.
     Workspace views (no project) follow the workspace view list instead: active
     workspace members see their own and public views, workspace guests only their own.
+    Pages without a project are the pages of the workspace wiki, and follow the same rule.
     """
     entity_model, _ = get_entity_model_and_serializer(entity_type)
+    if entity_type == "page" and project_id is None:
+        return Page.wiki_pages_visible_to(user_id)
     if entity_type == "view" and project_id is None:
         member = WorkspaceMember.objects.filter(
             workspace_id=OuterRef("workspace_id"), member_id=user_id, is_active=True

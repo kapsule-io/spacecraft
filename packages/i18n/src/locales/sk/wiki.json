@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Knižnica",
+    "trash": "Kôš",
+    "collection": "Kolekcia",
+    "collections": "Kolekcie",
+    "new_collection": "Nová kolekcia",
+    "edit_collection": "Upraviť kolekciu",
+    "delete_collection": "Odstrániť kolekciu",
+    "delete_collection_description": "Kolekcia {name} bude odstránená. Jej stránky sa presunú do {target}.",
+    "collection_name": "Názov kolekcie",
+    "collection_name_too_long": "Názov môže mať najviac {max} znakov.",
+    "new_page": "Nová stránka",
+    "new_private_page": "Nová súkromná stránka",
+    "new_sub_page": "Nová podstránka",
+    "move_to_collection": "Presunúť do kolekcie",
+    "delete_page_description": "Stránka {name} bude presunutá do koša. Môžete ju odtiaľ obnoviť.",
+    "page_create_error": "Stránku sa nepodarilo vytvoriť. Skúste to prosím znova.",
+    "page_restored": "Stránka bola obnovená.",
+    "recent": "Nedávne",
+    "owner": "Vlastník",
+    "access": "Prístup",
+    "page_count": "Počet stránok",
+    "last_activity": "Posledná aktivita",
+    "sort_by": "Zoradiť podľa",
+    "deleted": "Odstránené",
+    "trash_description": "Odstránené stránky možno odtiaľto obnoviť, kým nebudú natrvalo odstránené.",
+    "expand": "Rozbaliť {name}",
+    "collapse": "Zbaliť {name}",
+    "empty": {
+      "private": "Žiadne súkromné stránky",
+      "archived": "Žiadne archivované stránky",
+      "collection": "V tejto kolekcii nie sú žiadne stránky",
+      "collections": "Nenašli sa žiadne kolekcie",
+      "pages": "Nenašli sa žiadne stránky",
+      "trash": "Kôš je prázdny"
+    }
+  }
+}

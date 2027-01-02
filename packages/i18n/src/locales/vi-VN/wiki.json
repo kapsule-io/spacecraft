@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Thư viện",
+    "trash": "Thùng rác",
+    "collection": "Bộ sưu tập",
+    "collections": "Bộ sưu tập",
+    "new_collection": "Bộ sưu tập mới",
+    "edit_collection": "Chỉnh sửa bộ sưu tập",
+    "delete_collection": "Xóa bộ sưu tập",
+    "delete_collection_description": "{name} sẽ bị xóa. Các trang trong đó sẽ được chuyển đến {target}.",
+    "collection_name": "Tên bộ sưu tập",
+    "collection_name_too_long": "Tên chỉ được có tối đa {max} ký tự.",
+    "new_page": "Trang mới",
+    "new_private_page": "Trang riêng tư mới",
+    "new_sub_page": "Trang con mới",
+    "move_to_collection": "Chuyển đến bộ sưu tập",
+    "delete_page_description": "{name} sẽ được chuyển vào thùng rác. Bạn có thể khôi phục từ đó.",
+    "page_create_error": "Không thể tạo trang. Vui lòng thử lại.",
+    "page_restored": "Đã khôi phục trang.",
+    "recent": "Gần đây",
+    "owner": "Chủ sở hữu",
+    "access": "Quyền truy cập",
+    "page_count": "Số trang",
+    "last_activity": "Hoạt động gần nhất",
+    "sort_by": "Sắp xếp theo",
+    "deleted": "Đã xóa",
+    "trash_description": "Bạn có thể khôi phục các trang đã xóa tại đây cho đến khi chúng bị xóa vĩnh viễn.",
+    "expand": "Mở rộng {name}",
+    "collapse": "Thu gọn {name}",
+    "empty": {
+      "private": "Không có trang riêng tư",
+      "archived": "Không có trang được lưu trữ",
+      "collection": "Không có trang nào trong bộ sưu tập này",
+      "collections": "Không tìm thấy bộ sưu tập nào",
+      "pages": "Không tìm thấy trang nào",
+      "trash": "Thùng rác trống"
+    }
+  }
+}

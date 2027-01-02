@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Bibliotek",
+    "trash": "Papperskorg",
+    "collection": "Samling",
+    "collections": "Samlingar",
+    "new_collection": "Ny samling",
+    "edit_collection": "Redigera samling",
+    "delete_collection": "Ta bort samling",
+    "delete_collection_description": "{name} tas bort. Sidorna flyttas till {target}.",
+    "collection_name": "Samlingens namn",
+    "collection_name_too_long": "Namnet får innehålla högst {max} tecken.",
+    "new_page": "Ny sida",
+    "new_private_page": "Ny privat sida",
+    "new_sub_page": "Ny undersida",
+    "move_to_collection": "Flytta till samling",
+    "delete_page_description": "{name} flyttas till papperskorgen. Du kan återställa sidan därifrån.",
+    "page_create_error": "Sidan kunde inte skapas. Försök igen.",
+    "page_restored": "Sidan har återställts.",
+    "recent": "Senaste",
+    "owner": "Ägare",
+    "access": "Åtkomst",
+    "page_count": "Antal sidor",
+    "last_activity": "Senaste aktivitet",
+    "sort_by": "Sortera efter",
+    "deleted": "Borttagen",
+    "trash_description": "Borttagna sidor kan återställas härifrån tills de tas bort permanent.",
+    "expand": "Expandera {name}",
+    "collapse": "Fäll ihop {name}",
+    "empty": {
+      "private": "Inga privata sidor",
+      "archived": "Inga arkiverade sidor",
+      "collection": "Inga sidor i den här samlingen",
+      "collections": "Inga samlingar hittades",
+      "pages": "Inga sidor hittades",
+      "trash": "Papperskorgen är tom"
+    }
+  }
+}

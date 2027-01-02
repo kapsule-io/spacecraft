@@ -32,4 +32,8 @@ export const FAVORITE_ITEM_LINKS: {
     itemLevel: "project",
     getLink: (favorite) => `pages/${favorite.entity_identifier}`,
   },
+  workspace_page: {
+    itemLevel: "workspace",
+    getLink: (favorite) => `wiki/${favorite.entity_identifier}`,
+  },
 };

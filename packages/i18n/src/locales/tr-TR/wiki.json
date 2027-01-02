@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Kitaplık",
+    "trash": "Çöp kutusu",
+    "collection": "Koleksiyon",
+    "collections": "Koleksiyonlar",
+    "new_collection": "Yeni koleksiyon",
+    "edit_collection": "Koleksiyonu düzenle",
+    "delete_collection": "Koleksiyonu sil",
+    "delete_collection_description": "{name} silinecek. Sayfaları şuraya taşınacak: {target}.",
+    "collection_name": "Koleksiyon adı",
+    "collection_name_too_long": "Ad en fazla {max} karakter olabilir.",
+    "new_page": "Yeni sayfa",
+    "new_private_page": "Yeni özel sayfa",
+    "new_sub_page": "Yeni alt sayfa",
+    "move_to_collection": "Koleksiyona taşı",
+    "delete_page_description": "{name} çöp kutusuna taşınacak. Sayfayı oradan geri yükleyebilirsiniz.",
+    "page_create_error": "Sayfa oluşturulamadı. Lütfen tekrar deneyin.",
+    "page_restored": "Sayfa geri yüklendi.",
+    "recent": "Son kullanılanlar",
+    "owner": "Sahip",
+    "access": "Erişim",
+    "page_count": "Sayfa sayısı",
+    "last_activity": "Son etkinlik",
+    "sort_by": "Sıralama ölçütü",
+    "deleted": "Silinme",
+    "trash_description": "Silinen sayfalar kalıcı olarak kaldırılana kadar buradan geri yüklenebilir.",
+    "expand": "Genişlet: {name}",
+    "collapse": "Daralt: {name}",
+    "empty": {
+      "private": "Özel sayfa yok",
+      "archived": "Arşivlenmiş sayfa yok",
+      "collection": "Bu koleksiyonda sayfa yok",
+      "collections": "Koleksiyon bulunamadı",
+      "pages": "Sayfa bulunamadı",
+      "trash": "Çöp kutusu boş"
+    }
+  }
+}

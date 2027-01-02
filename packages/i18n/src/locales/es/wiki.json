@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Biblioteca",
+    "trash": "Papelera",
+    "collection": "Colección",
+    "collections": "Colecciones",
+    "new_collection": "Nueva colección",
+    "edit_collection": "Editar colección",
+    "delete_collection": "Eliminar colección",
+    "delete_collection_description": "{name} se eliminará. Sus páginas se moverán a {target}.",
+    "collection_name": "Nombre de la colección",
+    "collection_name_too_long": "El nombre puede tener como máximo {max} caracteres.",
+    "new_page": "Nueva página",
+    "new_private_page": "Nueva página privada",
+    "new_sub_page": "Nueva subpágina",
+    "move_to_collection": "Mover a una colección",
+    "delete_page_description": "{name} se moverá a la papelera. Podrás restaurarla desde allí.",
+    "page_create_error": "No se pudo crear la página. Inténtalo de nuevo.",
+    "page_restored": "Página restaurada.",
+    "recent": "Recientes",
+    "owner": "Propietario",
+    "access": "Acceso",
+    "page_count": "Número de páginas",
+    "last_activity": "Última actividad",
+    "sort_by": "Ordenar por",
+    "deleted": "Eliminada",
+    "trash_description": "Las páginas eliminadas se pueden restaurar desde aquí hasta que se borren definitivamente.",
+    "expand": "Expandir {name}",
+    "collapse": "Contraer {name}",
+    "empty": {
+      "private": "No hay páginas privadas",
+      "archived": "No hay páginas archivadas",
+      "collection": "No hay páginas en esta colección",
+      "collections": "No se encontraron colecciones",
+      "pages": "No se encontraron páginas",
+      "trash": "La papelera está vacía"
+    }
+  }
+}

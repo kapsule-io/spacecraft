@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Bibliotecă",
+    "trash": "Coș de gunoi",
+    "collection": "Colecție",
+    "collections": "Colecții",
+    "new_collection": "Colecție nouă",
+    "edit_collection": "Editează colecția",
+    "delete_collection": "Șterge colecția",
+    "delete_collection_description": "{name} va fi ștearsă. Paginile sale vor fi mutate în {target}.",
+    "collection_name": "Numele colecției",
+    "collection_name_too_long": "Numele poate avea cel mult {max} de caractere.",
+    "new_page": "Pagină nouă",
+    "new_private_page": "Pagină privată nouă",
+    "new_sub_page": "Subpagină nouă",
+    "move_to_collection": "Mută într-o colecție",
+    "delete_page_description": "{name} va fi mutată în coșul de gunoi. O puteți restaura de acolo.",
+    "page_create_error": "Pagina nu a putut fi creată. Încercați din nou.",
+    "page_restored": "Pagina a fost restaurată.",
+    "recent": "Recente",
+    "owner": "Proprietar",
+    "access": "Acces",
+    "page_count": "Număr de pagini",
+    "last_activity": "Ultima activitate",
+    "sort_by": "Sortează după",
+    "deleted": "Ștearsă",
+    "trash_description": "Paginile șterse pot fi restaurate de aici până când sunt eliminate definitiv.",
+    "expand": "Extinde {name}",
+    "collapse": "Restrânge {name}",
+    "empty": {
+      "private": "Nicio pagină privată",
+      "archived": "Nicio pagină arhivată",
+      "collection": "Nicio pagină în această colecție",
+      "collections": "Nu s-a găsit nicio colecție",
+      "pages": "Nu s-a găsit nicio pagină",
+      "trash": "Coșul de gunoi este gol"
+    }
+  }
+}

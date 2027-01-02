@@ -11,7 +11,7 @@ import { PagesOutline } from "@makeplane/propel/icons";
 // plane import
 import { useTranslation } from "@plane/i18n";
 import type { TActivityEntityData, TPageEntityData } from "@plane/types";
-import { calculateTimeAgo, getFileURL, getPageName } from "@plane/utils";
+import { calculateTimeAgo, getFileURL, getPageLink, getPageName } from "@plane/utils";
 import { ListItem } from "@/components/core/list";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
@@ -36,9 +36,7 @@ export function RecentPage(props: BlockProps) {
   if (!pageDetails) return <></>;
 
   const ownerDetails = getUserDetails(pageDetails?.owned_by);
-  const pageLink = pageDetails.project_id
-    ? `/${workspaceSlug}/projects/${pageDetails.project_id}/pages/${pageDetails.id}`
-    : `/${workspaceSlug}/pages/${pageDetails.id}`;
+  const pageLink = getPageLink({ workspaceSlug, projectId: pageDetails.project_id }, pageDetails.id);
 
   return (
     <ListItem

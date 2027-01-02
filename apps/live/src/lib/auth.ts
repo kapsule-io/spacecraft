@@ -15,7 +15,7 @@ import { UserService } from "@/services/user.service";
 import type { HocusPocusServerContext, TDocumentTypes } from "@/types";
 
 // Only user document types may open a socket; any other type is set in-process, never by a client.
-const USER_DOCUMENT_TYPES: ReadonlySet<string> = new Set<TDocumentTypes>(["project_page"]);
+const USER_DOCUMENT_TYPES: ReadonlySet<string> = new Set<TDocumentTypes>(["project_page", "workspace_page"]);
 
 /**
  * Authenticate the user
@@ -86,7 +86,7 @@ export const onAuthenticate = async ({
 
   // Hocuspocus loads a document once and hands it to every later connection without fetching it again, so the
   // first loader's fetch checks no one else: every connection must prove its own access to the page. The project
-  // comes from the checked page, never from the socket.
+  // and the document type come from the checked page, never from the socket.
   context.accessCheckedAt = Date.now();
   const access = await authorizePage(context, documentName);
   context.canEdit = !access.read_only;
@@ -107,7 +107,7 @@ export const authorizePage = async (
   context: HocusPocusServerContext,
   pageId: string
 ): Promise<{ read_only: boolean; frozen: boolean }> => {
-  let access: { project_id: string; read_only?: boolean; frozen?: boolean };
+  let access: { project_id: string | null; read_only?: boolean; frozen?: boolean };
   try {
     access = await new UserService().getPageAccess(context.cookie, context.workspaceSlug ?? "", pageId, "view");
   } catch (error) {
@@ -124,6 +124,9 @@ export const authorizePage = async (
     throw new AppError("Page access unknown", { code: "AUTH_PAGE_ACCESS_UNKNOWN" });
   }
   context.projectId = access.project_id;
+  // One connection's context saves everyone's changes, so a client that names the wrong type must not send them to the
+  // wrong route.
+  context.documentType = access.project_id ? "project_page" : "workspace_page";
   return { read_only: access.read_only, frozen: access.frozen === true };
 };
 

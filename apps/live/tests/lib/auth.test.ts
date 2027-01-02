@@ -62,7 +62,7 @@ describe("onAuthenticate page authorization", () => {
     await expect(connect().result).rejects.toMatchObject({ code: "AUTH_PAGE_ACCESS_UNKNOWN" });
   });
 
-  it.each(["server_agent", "ai_agent", "sync_agent", "workspace_page", "bogus", null])(
+  it.each(["server_agent", "ai_agent", "sync_agent", "bogus", null])(
     "rejects documentType %s before any check",
     async (type) => {
       await expect(connect(PAGE_ID, type).result).rejects.toMatchObject({ code: "AUTH_INVALID_DOCUMENT_TYPE" });
@@ -78,6 +78,21 @@ describe("onAuthenticate page authorization", () => {
     expect(context.projectId).toBe("real-project");
     expect(connectionConfig.readOnly).toBe(true);
   });
+
+  it.each(["project_page", "workspace_page"])(
+    "takes the document type from the checked page, not from a socket that says %s",
+    async (type) => {
+      getPageAccess.mockResolvedValue({ project_id: null, read_only: false });
+      const wiki = connect(PAGE_ID, type);
+      await wiki.result;
+      expect(wiki.context).toMatchObject({ projectId: null, documentType: "workspace_page" });
+
+      getPageAccess.mockResolvedValue({ project_id: "real-project", read_only: false });
+      const project = connect(PAGE_ID, type);
+      await project.result;
+      expect(project.context).toMatchObject({ projectId: "real-project", documentType: "project_page" });
+    }
+  );
 
   it("marks the socket authenticated only after the page check passes", async () => {
     const markAuthenticated = vi.fn();

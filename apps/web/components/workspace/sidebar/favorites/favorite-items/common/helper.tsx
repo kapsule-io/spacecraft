@@ -8,7 +8,9 @@ import { FAVORITE_ITEM_LINKS } from "@plane/constants";
 import type { IFavorite } from "@plane/types";
 
 export const generateFavoriteItemLink = (workspaceSlug: string, favorite: IFavorite) => {
-  const entityLinkDetails = FAVORITE_ITEM_LINKS[favorite.entity_type];
+  // a page outside any project is a wiki page
+  const isWikiPage = favorite.entity_type === "page" && !favorite.project_id;
+  const entityLinkDetails = FAVORITE_ITEM_LINKS[isWikiPage ? "workspace_page" : favorite.entity_type];
 
   if (!entityLinkDetails) {
     console.error(`Unrecognized favorite entity type: ${favorite.entity_type}`);

@@ -126,8 +126,23 @@ def soft_delete_related_objects(app_label, model_name, instance_pk, using=None, 
 
 
 # @shared_task
-def restore_related_objects(app_label, model_name, instance_pk, using=None):
-    pass
+def restore_related_objects(instance, deleted_since):
+    """
+    Restore what soft_delete_related_objects deleted along with the instance
+
+    Rows deleted before ``deleted_since``, when the instance itself was deleted, stay deleted. Relations that deletion
+    only detached (SET_NULL) are not attached again.
+    """
+    for relation in instance._meta.related_objects:
+        related_model = relation.related_model
+        if relation.on_delete is not models.CASCADE or not hasattr(related_model, "deleted_at"):
+            continue
+        related = related_model.all_objects.filter(
+            **{relation.field.name: instance, "deleted_at__gte": deleted_since}
+        )
+        for related_obj in list(related):
+            related_model.all_objects.filter(pk=related_obj.pk).update(deleted_at=None)
+            restore_related_objects(related_obj, deleted_since)
 
 
 def _purge_with_work_items(model, cutoff, *lookups, batch_size=1):

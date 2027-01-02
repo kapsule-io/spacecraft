@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Biblioteka",
+    "trash": "Kosz",
+    "collection": "Kolekcja",
+    "collections": "Kolekcje",
+    "new_collection": "Nowa kolekcja",
+    "edit_collection": "Edytuj kolekcję",
+    "delete_collection": "Usuń kolekcję",
+    "delete_collection_description": "Kolekcja {name} zostanie usunięta. Jej strony zostaną przeniesione do {target}.",
+    "collection_name": "Nazwa kolekcji",
+    "collection_name_too_long": "Nazwa może mieć maksymalnie {max} znaków.",
+    "new_page": "Nowa strona",
+    "new_private_page": "Nowa strona prywatna",
+    "new_sub_page": "Nowa podstrona",
+    "move_to_collection": "Przenieś do kolekcji",
+    "delete_page_description": "Strona {name} zostanie przeniesiona do kosza. Możesz ją stamtąd przywrócić.",
+    "page_create_error": "Nie udało się utworzyć strony. Spróbuj ponownie.",
+    "page_restored": "Strona została przywrócona.",
+    "recent": "Ostatnie",
+    "owner": "Właściciel",
+    "access": "Dostęp",
+    "page_count": "Liczba stron",
+    "last_activity": "Ostatnia aktywność",
+    "sort_by": "Sortuj według",
+    "deleted": "Usunięto",
+    "trash_description": "Usunięte strony można stąd przywrócić, dopóki nie zostaną trwale usunięte.",
+    "expand": "Rozwiń {name}",
+    "collapse": "Zwiń {name}",
+    "empty": {
+      "private": "Brak stron prywatnych",
+      "archived": "Brak zarchiwizowanych stron",
+      "collection": "Brak stron w tej kolekcji",
+      "collections": "Nie znaleziono kolekcji",
+      "pages": "Nie znaleziono stron",
+      "trash": "Kosz jest pusty"
+    }
+  }
+}

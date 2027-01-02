@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "資料庫",
+    "trash": "垃圾桶",
+    "collection": "合集",
+    "collections": "合集",
+    "new_collection": "新增合集",
+    "edit_collection": "編輯合集",
+    "delete_collection": "刪除合集",
+    "delete_collection_description": "「{name}」將被刪除，其中的頁面會移至「{target}」。",
+    "collection_name": "合集名稱",
+    "collection_name_too_long": "名稱最多可包含 {max} 個字元。",
+    "new_page": "新頁面",
+    "new_private_page": "新增私人頁面",
+    "new_sub_page": "新增子頁面",
+    "move_to_collection": "移至合集",
+    "delete_page_description": "「{name}」將移至垃圾桶，您可以從那裡還原。",
+    "page_create_error": "無法建立頁面，請重試。",
+    "page_restored": "頁面已還原。",
+    "recent": "最近",
+    "owner": "擁有者",
+    "access": "存取權限",
+    "page_count": "頁面數",
+    "last_activity": "最近活動",
+    "sort_by": "排序方式",
+    "deleted": "已刪除",
+    "trash_description": "已刪除的頁面在永久移除之前可以從這裡還原。",
+    "expand": "展開「{name}」",
+    "collapse": "收合「{name}」",
+    "empty": {
+      "private": "沒有私人頁面",
+      "archived": "沒有已封存頁面",
+      "collection": "此合集中沒有頁面",
+      "collections": "找不到合集",
+      "pages": "找不到頁面",
+      "trash": "垃圾桶是空的"
+    }
+  }
+}
