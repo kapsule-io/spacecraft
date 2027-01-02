@@ -12,12 +12,31 @@
     "disconnect": "Ngắt kết nối",
     "disconnecting": "Đang ngắt kết nối",
     "disconnect_title": "Ngắt kết nối {provider}?",
-    "disconnect_description": "{account} sẽ không còn được liên kết với không gian làm việc này. Ứng dụng vẫn được cài đặt trên {provider} và bạn có thể gỡ bỏ tại đó.",
+    "disconnect_description": "{account} sẽ không còn được liên kết với không gian làm việc này. Các trạng thái đã chọn cho pull request sẽ bị xóa. Ứng dụng vẫn được cài đặt trên {provider} và bạn có thể gỡ bỏ tại đó.",
     "disconnect_error": "Không thể ngắt kết nối tài khoản. Vui lòng thử lại.",
     "back": "Quay lại phần tích hợp",
     "load_error": "Không thể tải nội dung. Vui lòng làm mới trang.",
     "github": {
       "description": "Liên kết một tổ chức GitHub với không gian làm việc này."
+    },
+    "state_mappings": {
+      "title": "Trạng thái của pull request",
+      "description": "Pull request sẽ chuyển các mục công việc được nêu trong tiêu đề hoặc nhánh của nó, chẳng hạn như {example}.",
+      "add": "Thêm dự án",
+      "select_project": "Chọn một dự án",
+      "empty_title": "Chưa có dự án nào",
+      "empty_description": "Pull request được liên kết với các mục công việc mà nó nêu, nhưng trạng thái không thay đổi.",
+      "no_change": "Không thay đổi",
+      "events": {
+        "draft": "Bản nháp",
+        "opened": "Đã mở",
+        "review_requested": "Đã yêu cầu đánh giá",
+        "merged": "Đã hợp nhất",
+        "closed": "Đã đóng mà không hợp nhất"
+      },
+      "delete_title": "Ngừng chuyển các mục công việc của {project}?",
+      "delete_description": "Pull request vẫn sẽ được liên kết với các mục này.",
+      "save_error": "Không thể lưu các trạng thái. Vui lòng thử lại."
     },
     "errors": {
       "access_denied": "Bạn đã từ chối quyền truy cập trên {provider}. Chưa có gì được kết nối.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Tạo mã này trong phần cài đặt GitHub App của bạn.",
       "callback_url": "URL gọi lại và URL thiết lập",
       "callback_url_hint": "Dán địa chỉ này vào cả hai trường trong GitHub App của bạn.",
+      "webhook_url": "URL webhook",
+      "webhook_url_hint": "Kích hoạt webhook của GitHub App của bạn và dán địa chỉ này vào đó.",
+      "webhook_secret": "Mã bí mật webhook",
+      "webhook_secret_hint": "Chọn một giá trị ngẫu nhiên dài và nhập giá trị đó vào cả GitHub App của bạn.",
       "saved": "Đã cấu hình tích hợp GitHub. Giờ đây bạn có thể kết nối một không gian làm việc."
     }
   }

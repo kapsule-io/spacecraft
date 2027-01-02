@@ -417,6 +417,7 @@ CELERY_IMPORTS = (
     # background tasks
     "plane.bgtasks.logger_task",
     "plane.bgtasks.webhook_task",
+    "plane.bgtasks.integration_task",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
@@ -530,6 +531,10 @@ API_ACTIVITY_LOG_RETENTION_DAYS = _retention_days("API_ACTIVITY_LOG_RETENTION_DA
 # Webhook delivery logs are retained on their own window, independent of the
 # generic HARD_DELETE_AFTER_DAYS.
 WEBHOOK_LOG_RETENTION_DAYS = _retention_days("WEBHOOK_LOG_RETENTION_DAYS", 14)
+
+# What the integrations received. It has to outlive the days a provider can send an
+# event again (3 for GitHub), or a repeated event would be applied twice.
+INTEGRATION_DELIVERY_RETENTION_DAYS = _retention_days("INTEGRATION_DELIVERY_RETENTION_DAYS", 14)
 
 # Email notification logs are retained on their own window.
 EMAIL_LOG_RETENTION_DAYS = _retention_days("EMAIL_LOG_RETENTION_DAYS", 7)

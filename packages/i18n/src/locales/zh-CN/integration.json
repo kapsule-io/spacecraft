@@ -12,12 +12,31 @@
     "disconnect": "断开连接",
     "disconnecting": "正在断开连接",
     "disconnect_title": "断开与 {provider} 的连接？",
-    "disconnect_description": "{account} 将不再与此工作区关联。应用仍安装在 {provider} 上，您可以在那里将其移除。",
+    "disconnect_description": "{account} 将不再与此工作区关联。为拉取请求选择的状态将被删除。应用仍安装在 {provider} 上，您可以在那里将其移除。",
     "disconnect_error": "无法断开账号连接。请重试。",
     "back": "返回集成",
     "load_error": "加载失败。请刷新页面。",
     "github": {
       "description": "将 GitHub 组织关联到此工作区。"
+    },
+    "state_mappings": {
+      "title": "拉取请求状态",
+      "description": "拉取请求会更改其标题或分支中提到的工作项的状态，例如 {example}。",
+      "add": "添加项目",
+      "select_project": "选择项目",
+      "empty_title": "暂无项目",
+      "empty_description": "拉取请求会关联到其提到的工作项，但状态不会改变。",
+      "no_change": "不更改",
+      "events": {
+        "draft": "草稿",
+        "opened": "已打开",
+        "review_requested": "已请求审查",
+        "merged": "已合并",
+        "closed": "未合并即关闭"
+      },
+      "delete_title": "停止更改 {project} 的工作项状态？",
+      "delete_description": "拉取请求仍会关联到这些工作项。",
+      "save_error": "无法保存状态。请重试。"
     },
     "errors": {
       "access_denied": "您在 {provider} 上拒绝了访问。未建立任何连接。",
@@ -40,6 +59,10 @@
       "client_secret_hint": "请在您的 GitHub App 设置中生成。",
       "callback_url": "回调 URL 和设置 URL",
       "callback_url_hint": "将此地址粘贴到您的 GitHub App 的两个字段中。",
+      "webhook_url": "Webhook URL",
+      "webhook_url_hint": "启用您的 GitHub App 的 Webhook，并将此地址粘贴到其中。",
+      "webhook_secret": "Webhook 密钥",
+      "webhook_secret_hint": "选择一个较长的随机值，并在您的 GitHub App 中也填入该值。",
       "saved": "GitHub 集成已配置。您现在可以连接工作区。"
     }
   }

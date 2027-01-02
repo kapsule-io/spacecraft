@@ -12,12 +12,31 @@
     "disconnect": "中斷連線",
     "disconnecting": "正在中斷連線",
     "disconnect_title": "要中斷與 {provider} 的連線嗎？",
-    "disconnect_description": "{account} 將不再與此工作區連結。應用程式仍安裝在 {provider} 上，您可以在那裡將其移除。",
+    "disconnect_description": "{account} 將不再與此工作區連結。為提取要求選擇的狀態將被刪除。應用程式仍安裝在 {provider} 上，您可以在那裡將其移除。",
     "disconnect_error": "無法中斷帳號連線。請再試一次。",
     "back": "返回整合",
     "load_error": "載入失敗。請重新整理頁面。",
     "github": {
       "description": "將 GitHub 組織連結到此工作區。"
+    },
+    "state_mappings": {
+      "title": "提取要求狀態",
+      "description": "提取要求會變更其標題或分支中提到的工作事項的狀態，例如 {example}。",
+      "add": "新增專案",
+      "select_project": "選擇專案",
+      "empty_title": "尚無專案",
+      "empty_description": "提取要求會連結到其提到的工作事項，但狀態不會改變。",
+      "no_change": "不變更",
+      "events": {
+        "draft": "草稿",
+        "opened": "已開啟",
+        "review_requested": "已要求審查",
+        "merged": "已合併",
+        "closed": "未合併即關閉"
+      },
+      "delete_title": "要停止變更 {project} 的工作事項狀態嗎？",
+      "delete_description": "提取要求仍會連結到這些工作事項。",
+      "save_error": "無法儲存狀態。請再試一次。"
     },
     "errors": {
       "access_denied": "您在 {provider} 上拒絕了存取。未建立任何連線。",
@@ -40,6 +59,10 @@
       "client_secret_hint": "請在您的 GitHub App 設定中產生。",
       "callback_url": "回呼 URL 和設定 URL",
       "callback_url_hint": "將此網址貼到您的 GitHub App 的兩個欄位中。",
+      "webhook_url": "Webhook URL",
+      "webhook_url_hint": "啟用您的 GitHub App 的 Webhook，並將此網址貼到其中。",
+      "webhook_secret": "Webhook 密鑰",
+      "webhook_secret_hint": "選擇一個較長的隨機值，並在您的 GitHub App 中也填入該值。",
       "saved": "GitHub 整合已設定完成。您現在可以連接工作區。"
     }
   }

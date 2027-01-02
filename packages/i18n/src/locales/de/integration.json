@@ -12,12 +12,31 @@
     "disconnect": "Trennen",
     "disconnecting": "Wird getrennt",
     "disconnect_title": "{provider} trennen?",
-    "disconnect_description": "{account} ist dann nicht mehr mit diesem Arbeitsbereich verknüpft. Die App bleibt auf {provider} installiert und kann dort entfernt werden.",
+    "disconnect_description": "{account} ist dann nicht mehr mit diesem Arbeitsbereich verknüpft. Die für Pull Requests gewählten Status werden gelöscht. Die App bleibt auf {provider} installiert und kann dort entfernt werden.",
     "disconnect_error": "Das Konto konnte nicht getrennt werden. Bitte versuchen Sie es erneut.",
     "back": "Zurück zu den Integrationen",
     "load_error": "Das Laden ist fehlgeschlagen. Bitte aktualisieren Sie die Seite.",
     "github": {
       "description": "Eine GitHub-Organisation mit diesem Arbeitsbereich verknüpfen."
+    },
+    "state_mappings": {
+      "title": "Status der Pull Requests",
+      "description": "Ein Pull Request verschiebt die Arbeitselemente, die in seinem Titel oder Branch genannt werden, zum Beispiel {example}.",
+      "add": "Projekt hinzufügen",
+      "select_project": "Projekt auswählen",
+      "empty_title": "Noch kein Projekt",
+      "empty_description": "Pull Requests werden mit den genannten Arbeitselementen verknüpft, aber die Status ändern sich nicht.",
+      "no_change": "Keine Änderung",
+      "events": {
+        "draft": "Entwurf",
+        "opened": "Geöffnet",
+        "review_requested": "Review angefordert",
+        "merged": "Gemergt",
+        "closed": "Ohne Merge geschlossen"
+      },
+      "delete_title": "Arbeitselemente von {project} nicht mehr verschieben?",
+      "delete_description": "Pull Requests werden weiterhin mit ihnen verknüpft.",
+      "save_error": "Die Status konnten nicht gespeichert werden. Bitte versuchen Sie es erneut."
     },
     "errors": {
       "access_denied": "Sie haben den Zugriff auf {provider} abgelehnt. Es wurde nichts verbunden.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "In den Einstellungen Ihrer GitHub App generieren.",
       "callback_url": "Callback-URL und Setup-URL",
       "callback_url_hint": "Diese Adresse in beide Felder Ihrer GitHub App einfügen.",
+      "webhook_url": "Webhook-URL",
+      "webhook_url_hint": "Den Webhook Ihrer GitHub App aktivieren und diese Adresse dort einfügen.",
+      "webhook_secret": "Webhook-Secret",
+      "webhook_secret_hint": "Einen langen Zufallswert wählen und auch in Ihrer GitHub App eintragen.",
       "saved": "Die GitHub-Integration ist konfiguriert. Sie können jetzt einen Arbeitsbereich verbinden."
     }
   }

@@ -12,12 +12,31 @@
     "disconnect": "Disconnetti",
     "disconnecting": "Disconnessione in corso",
     "disconnect_title": "Disconnettere {provider}?",
-    "disconnect_description": "{account} non sarà più collegato a questo spazio di lavoro. L'app resta installata su {provider}, dove può rimuoverla.",
+    "disconnect_description": "{account} non sarà più collegato a questo spazio di lavoro. Gli stati scelti per le pull request vengono eliminati. L'app resta installata su {provider}, dove può rimuoverla.",
     "disconnect_error": "Non è stato possibile disconnettere l'account. Riprovi.",
     "back": "Torna alle integrazioni",
     "load_error": "Caricamento non riuscito. Aggiorni la pagina.",
     "github": {
       "description": "Colleghi un'organizzazione GitHub a questo spazio di lavoro."
+    },
+    "state_mappings": {
+      "title": "Stati delle pull request",
+      "description": "Una pull request sposta gli elementi di lavoro citati nel suo titolo o nel suo branch, come {example}.",
+      "add": "Aggiungi un progetto",
+      "select_project": "Scelga un progetto",
+      "empty_title": "Ancora nessun progetto",
+      "empty_description": "Le pull request sono collegate agli elementi di lavoro che citano, ma gli stati non cambiano.",
+      "no_change": "Nessuna modifica",
+      "events": {
+        "draft": "Bozza",
+        "opened": "Aperta",
+        "review_requested": "Revisione richiesta",
+        "merged": "Unita",
+        "closed": "Chiusa senza unione"
+      },
+      "delete_title": "Non spostare più gli elementi di lavoro di {project}?",
+      "delete_description": "Le pull request resteranno collegate a essi.",
+      "save_error": "Non è stato possibile salvare gli stati. Riprovi."
     },
     "errors": {
       "access_denied": "Ha negato l'accesso su {provider}. Non è stato connesso nulla.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Lo generi nelle impostazioni della Sua GitHub App.",
       "callback_url": "URL di callback e URL di configurazione",
       "callback_url_hint": "Incolli questo indirizzo in entrambi i campi della Sua GitHub App.",
+      "webhook_url": "URL del webhook",
+      "webhook_url_hint": "Attivi il webhook della Sua GitHub App e vi incolli questo indirizzo.",
+      "webhook_secret": "Segreto del webhook",
+      "webhook_secret_hint": "Scelga un valore casuale lungo e lo inserisca anche nella Sua GitHub App.",
       "saved": "L'integrazione con GitHub è configurata. Ora può connettere uno spazio di lavoro."
     }
   }

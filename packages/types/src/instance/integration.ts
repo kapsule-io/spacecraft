@@ -7,6 +7,7 @@
 export type TInstanceGithubAppConfigurationKeys =
   | "GITHUB_APP_NAME"
   | "GITHUB_APP_CLIENT_ID"
-  | "GITHUB_APP_CLIENT_SECRET";
+  | "GITHUB_APP_CLIENT_SECRET"
+  | "GITHUB_APP_WEBHOOK_SECRET";
 
 export type TInstanceIntegrationConfigurationKeys = TInstanceGithubAppConfigurationKeys;

@@ -12,21 +12,25 @@ from django.views import View
 
 # Third party imports
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 # Module imports
 from plane.app.permissions import ROLE, allow_permission
 from plane.app.serializers import WorkspaceIntegrationSerializer
+from plane.bgtasks.integration_task import process_integration_delivery
 from plane.db.models import Workspace, WorkspaceMember
 from plane.integrations.exceptions import IntegrationError
 from plane.integrations.provider import Redirection
 from plane.integrations.registry import get_provider, get_providers
-from plane.integrations.services.connections import connect_workspace, get_connections
+from plane.integrations.services.connections import connect_workspace, disconnect, get_connections
+from plane.integrations.services.deliveries import record_delivery
 from plane.integrations.services.pending_connection import (
     new_state,
     pop_pending_connection,
     store_pending_connection,
 )
+from plane.throttles.integration import IntegrationWebhookRateThrottle
 from plane.utils.host import base_host
 from ..base import BaseAPIView
 
@@ -74,7 +78,7 @@ class IntegrationConnectionEndpoint(BaseAPIView):
     @allow_permission(allowed_roles=[ROLE.ADMIN], level="WORKSPACE")
     def delete(self, request, slug, provider_key):
         """Forget the account. The provider's side is left to its owner."""
-        get_connections(slug).get(integration__provider=provider_key).delete()
+        disconnect(get_connections(slug).get(integration__provider=provider_key))
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -117,3 +121,40 @@ class IntegrationCallbackEndpoint(View):
                 member=user, workspace__slug=slug, role=ROLE.ADMIN.value, is_active=True
             ).exists()
         )
+
+
+class IntegrationWebhookEndpoint(BaseAPIView):
+    """Where the provider sends its events. The signature is what authenticates it.
+
+    It answers before the event is applied: GitHub waits 10 seconds at most.
+    """
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [IntegrationWebhookRateThrottle]
+
+    ERROR_STATUSES = {
+        "invalid_signature": status.HTTP_401_UNAUTHORIZED,
+        "invalid_payload": status.HTTP_400_BAD_REQUEST,
+        "not_configured": status.HTTP_503_SERVICE_UNAVAILABLE,
+    }
+
+    def post(self, request, provider_key):
+        provider = get_provider(provider_key)
+        if provider is None:
+            return Response({"error": "unknown_provider"}, status=status.HTTP_404_NOT_FOUND)
+        try:
+            # The raw body: request.data would parse it before its signature is checked
+            event = provider.read_event(request.headers, request.body)
+        except IntegrationError as error:
+            return Response({"error": error.code}, status=self.ERROR_STATUSES[error.code])
+
+        delivery = record_delivery(provider, event.delivery_id, event.name)
+        # One that failed, or that a stopped worker never took, goes back in the queue
+        if not delivery.is_done:
+            process_integration_delivery.apply_async(
+                args=[provider.key, str(delivery.id), event.payload],
+                # The worker logs its arguments: keep the payload out of them
+                argsrepr=repr((provider.key, str(delivery.id))),
+            )
+        return Response(status=status.HTTP_202_ACCEPTED)

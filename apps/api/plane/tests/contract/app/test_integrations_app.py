@@ -63,6 +63,7 @@ def github_app(monkeypatch, settings):
     monkeypatch.setenv("GITHUB_APP_NAME", "spacecraft-app")
     monkeypatch.setenv("GITHUB_APP_CLIENT_ID", "client-id")
     monkeypatch.setenv("GITHUB_APP_CLIENT_SECRET", "client-secret")
+    monkeypatch.setenv("GITHUB_APP_WEBHOOK_SECRET", "webhook-secret")
 
 
 @pytest.fixture
@@ -249,8 +250,9 @@ class TestConnect:
 
         assert response.status_code == status.HTTP_409_CONFLICT
 
-    def test_refuses_without_credentials(self, browser, workspace, monkeypatch):
-        monkeypatch.setenv("GITHUB_APP_CLIENT_SECRET", "")
+    @pytest.mark.parametrize("key", ["GITHUB_APP_CLIENT_SECRET", "GITHUB_APP_WEBHOOK_SECRET"])
+    def test_refuses_without_credentials(self, browser, workspace, monkeypatch, key):
+        monkeypatch.setenv(key, "")
 
         response = browser.post(_connection_url(workspace))
 

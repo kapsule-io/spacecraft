@@ -12,12 +12,31 @@
     "disconnect": "Koppla från",
     "disconnecting": "Kopplar från",
     "disconnect_title": "Koppla från {provider}?",
-    "disconnect_description": "{account} är då inte längre länkat till den här arbetsytan. Appen är fortfarande installerad på {provider}, där du kan ta bort den.",
+    "disconnect_description": "{account} är då inte längre länkat till den här arbetsytan. Statusarna som valts för pull requests tas bort. Appen är fortfarande installerad på {provider}, där du kan ta bort den.",
     "disconnect_error": "Det gick inte att koppla från kontot. Försök igen.",
     "back": "Tillbaka till integrationer",
     "load_error": "Det gick inte att läsa in innehållet. Uppdatera sidan.",
     "github": {
       "description": "Länka en GitHub-organisation till den här arbetsytan."
+    },
+    "state_mappings": {
+      "title": "Statusar för pull requests",
+      "description": "En pull request flyttar de arbetsuppgifter som nämns i dess titel eller gren, till exempel {example}.",
+      "add": "Lägg till ett projekt",
+      "select_project": "Välj ett projekt",
+      "empty_title": "Inget projekt ännu",
+      "empty_description": "Pull requests länkas till de arbetsuppgifter de nämner, men statusarna ändras inte.",
+      "no_change": "Ingen ändring",
+      "events": {
+        "draft": "Utkast",
+        "opened": "Öppnad",
+        "review_requested": "Granskning begärd",
+        "merged": "Sammanslagen",
+        "closed": "Stängd utan sammanslagning"
+      },
+      "delete_title": "Sluta flytta arbetsuppgifterna i {project}?",
+      "delete_description": "Pull requests länkas fortfarande till dem.",
+      "save_error": "Det gick inte att spara statusarna. Försök igen."
     },
     "errors": {
       "access_denied": "Du nekade åtkomsten på {provider}. Inget anslöts.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Generera den i inställningarna för din GitHub App.",
       "callback_url": "Callback-URL och setup-URL",
       "callback_url_hint": "Klistra in adressen i båda fälten i din GitHub App.",
+      "webhook_url": "Webhook-URL",
+      "webhook_url_hint": "Aktivera webhooken i din GitHub App och klistra in adressen där.",
+      "webhook_secret": "Webhook-hemlighet",
+      "webhook_secret_hint": "Välj ett långt slumpmässigt värde och ange det även i din GitHub App.",
       "saved": "GitHub-integrationen är konfigurerad. Nu kan du ansluta en arbetsyta."
     }
   }

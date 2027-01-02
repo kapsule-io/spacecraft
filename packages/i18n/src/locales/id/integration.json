@@ -12,12 +12,31 @@
     "disconnect": "Putuskan koneksi",
     "disconnecting": "Memutuskan koneksi",
     "disconnect_title": "Putuskan koneksi {provider}?",
-    "disconnect_description": "{account} tidak lagi tertaut ke ruang kerja ini. Aplikasi tetap terpasang di {provider}, tempat Anda dapat menghapusnya.",
+    "disconnect_description": "{account} tidak lagi tertaut ke ruang kerja ini. Status yang dipilih untuk pull request akan dihapus. Aplikasi tetap terpasang di {provider}, tempat Anda dapat menghapusnya.",
     "disconnect_error": "Koneksi akun tidak dapat diputuskan. Silakan coba lagi.",
     "back": "Kembali ke integrasi",
     "load_error": "Gagal memuat. Silakan segarkan halaman.",
     "github": {
       "description": "Tautkan organisasi GitHub ke ruang kerja ini."
+    },
+    "state_mappings": {
+      "title": "Status pull request",
+      "description": "Pull request memindahkan item kerja yang disebut dalam judul atau branch-nya, misalnya {example}.",
+      "add": "Tambahkan proyek",
+      "select_project": "Pilih proyek",
+      "empty_title": "Belum ada proyek",
+      "empty_description": "Pull request ditautkan ke item kerja yang disebutnya, tetapi statusnya tidak berubah.",
+      "no_change": "Tidak ada perubahan",
+      "events": {
+        "draft": "Draf",
+        "opened": "Dibuka",
+        "review_requested": "Peninjauan diminta",
+        "merged": "Digabungkan",
+        "closed": "Ditutup tanpa digabungkan"
+      },
+      "delete_title": "Berhenti memindahkan item kerja {project}?",
+      "delete_description": "Pull request akan tetap ditautkan ke item tersebut.",
+      "save_error": "Status tidak dapat disimpan. Silakan coba lagi."
     },
     "errors": {
       "access_denied": "Anda menolak akses di {provider}. Tidak ada yang terhubung.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Buat di pengaturan GitHub App Anda.",
       "callback_url": "URL callback dan URL penyiapan",
       "callback_url_hint": "Tempelkan alamat ini ke kedua kolom di GitHub App Anda.",
+      "webhook_url": "URL webhook",
+      "webhook_url_hint": "Aktifkan webhook di GitHub App Anda dan tempelkan alamat ini di sana.",
+      "webhook_secret": "Rahasia webhook",
+      "webhook_secret_hint": "Pilih nilai acak yang panjang dan masukkan juga di GitHub App Anda.",
       "saved": "Integrasi GitHub telah dikonfigurasi. Sekarang Anda dapat menghubungkan ruang kerja."
     }
   }

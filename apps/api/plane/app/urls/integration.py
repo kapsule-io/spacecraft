@@ -8,6 +8,8 @@ from plane.app.views import (
     IntegrationCallbackEndpoint,
     IntegrationConnectionEndpoint,
     IntegrationsEndpoint,
+    IntegrationStateMappingsEndpoint,
+    IntegrationWebhookEndpoint,
 )
 
 
@@ -19,8 +21,23 @@ urlpatterns = [
         name="integration-connection",
     ),
     path(
+        "workspaces/<str:slug>/integrations/<str:provider_key>/state-mappings/",
+        IntegrationStateMappingsEndpoint.as_view(http_method_names=["get"]),
+        name="integration-state-mappings",
+    ),
+    path(
+        "workspaces/<str:slug>/integrations/<str:provider_key>/state-mappings/<uuid:project_id>/",
+        IntegrationStateMappingsEndpoint.as_view(http_method_names=["put", "delete"]),
+        name="integration-project-state-mapping",
+    ),
+    path(
         "integrations/<str:provider_key>/callback/",
         IntegrationCallbackEndpoint.as_view(),
         name="integration-callback",
+    ),
+    path(
+        "integrations/<str:provider_key>/webhook/",
+        IntegrationWebhookEndpoint.as_view(),
+        name="integration-webhook",
     ),
 ]

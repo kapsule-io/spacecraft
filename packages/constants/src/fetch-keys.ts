@@ -114,6 +114,8 @@ export const ISSUE_DETAILS = (issueId: string) => `ISSUE_DETAILS_${issueId.toUpp
 export const APP_INTEGRATIONS = "APP_INTEGRATIONS";
 export const WORKSPACE_INTEGRATIONS = (workspaceSlug: string) =>
   `WORKSPACE_INTEGRATIONS_${workspaceSlug.toUpperCase()}`;
+export const INTEGRATION_STATE_MAPPINGS = (workspaceSlug: string, provider: string) =>
+  `INTEGRATION_STATE_MAPPINGS_${workspaceSlug.toUpperCase()}_${provider.toUpperCase()}`;
 
 export const JIRA_IMPORTER_DETAIL = (workspaceSlug: string, params: IJiraMetadata) => {
   const { api_token, cloud_hostname, email, project_key } = params;

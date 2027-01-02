@@ -12,12 +12,31 @@
     "disconnect": "연결 해제",
     "disconnecting": "연결 해제 중",
     "disconnect_title": "{provider} 연결을 해제하시겠습니까?",
-    "disconnect_description": "{account} 계정이 더 이상 이 작업 공간에 연결되지 않습니다. 앱은 {provider}에 설치된 상태로 유지되며, 그곳에서 제거할 수 있습니다.",
+    "disconnect_description": "{account} 계정이 더 이상 이 작업 공간에 연결되지 않습니다. 풀 리퀘스트에 대해 선택한 상태는 삭제됩니다. 앱은 {provider}에 설치된 상태로 유지되며, 그곳에서 제거할 수 있습니다.",
     "disconnect_error": "계정 연결을 해제하지 못했습니다. 다시 시도해 주십시오.",
     "back": "인테그레이션으로 돌아가기",
     "load_error": "불러오지 못했습니다. 페이지를 새로 고쳐 주십시오.",
     "github": {
       "description": "GitHub 조직을 이 작업 공간에 연결합니다."
+    },
+    "state_mappings": {
+      "title": "풀 리퀘스트 상태",
+      "description": "풀 리퀘스트는 제목이나 브랜치에 언급된 작업 항목(예: {example})의 상태를 변경합니다.",
+      "add": "프로젝트 추가",
+      "select_project": "프로젝트 선택",
+      "empty_title": "아직 프로젝트가 없습니다",
+      "empty_description": "풀 리퀘스트는 언급된 작업 항목에 연결되지만 상태는 변경되지 않습니다.",
+      "no_change": "변경 없음",
+      "events": {
+        "draft": "초안",
+        "opened": "열림",
+        "review_requested": "검토 요청됨",
+        "merged": "병합됨",
+        "closed": "병합하지 않고 닫힘"
+      },
+      "delete_title": "{project} 작업 항목의 상태 변경을 중지하시겠습니까?",
+      "delete_description": "풀 리퀘스트는 계속 작업 항목에 연결됩니다.",
+      "save_error": "상태를 저장하지 못했습니다. 다시 시도해 주십시오."
     },
     "errors": {
       "access_denied": "{provider}에서 액세스를 거부했습니다. 연결된 항목이 없습니다.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "GitHub App 설정에서 생성합니다.",
       "callback_url": "콜백 URL 및 설정 URL",
       "callback_url_hint": "이 주소를 GitHub App의 두 필드에 모두 붙여 넣습니다.",
+      "webhook_url": "웹훅 URL",
+      "webhook_url_hint": "GitHub App의 웹훅을 활성화하고 이 주소를 붙여 넣습니다.",
+      "webhook_secret": "웹훅 시크릿",
+      "webhook_secret_hint": "긴 임의의 값을 정하고 GitHub App에도 입력합니다.",
       "saved": "GitHub 인테그레이션이 구성되었습니다. 이제 작업 공간을 연결할 수 있습니다."
     }
   }

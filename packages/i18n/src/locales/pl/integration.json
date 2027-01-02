@@ -12,12 +12,31 @@
     "disconnect": "Rozłącz",
     "disconnecting": "Rozłączanie",
     "disconnect_title": "Rozłączyć {provider}?",
-    "disconnect_description": "{account} nie będzie już powiązane z tą przestrzenią roboczą. Aplikacja pozostaje zainstalowana na {provider}, gdzie można ją usunąć.",
+    "disconnect_description": "{account} nie będzie już powiązane z tą przestrzenią roboczą. Stany wybrane dla pull requestów zostaną usunięte. Aplikacja pozostaje zainstalowana na {provider}, gdzie można ją usunąć.",
     "disconnect_error": "Nie udało się rozłączyć konta. Proszę spróbować ponownie.",
     "back": "Powrót do integracji",
     "load_error": "Nie udało się wczytać danych. Proszę odświeżyć stronę.",
     "github": {
       "description": "Powiązanie organizacji GitHub z tą przestrzenią roboczą."
+    },
+    "state_mappings": {
+      "title": "Stany pull requestów",
+      "description": "Pull request przenosi elementy pracy wymienione w jego tytule lub gałęzi, na przykład {example}.",
+      "add": "Dodaj projekt",
+      "select_project": "Wybierz projekt",
+      "empty_title": "Nie ma jeszcze projektów",
+      "empty_description": "Pull requesty są łączone z elementami pracy, które wymieniają, ale stany się nie zmieniają.",
+      "no_change": "Bez zmian",
+      "events": {
+        "draft": "Wersja robocza",
+        "opened": "Otwarty",
+        "review_requested": "Poproszono o recenzję",
+        "merged": "Scalony",
+        "closed": "Zamknięty bez scalenia"
+      },
+      "delete_title": "Przestać przenosić elementy pracy projektu {project}?",
+      "delete_description": "Pull requesty nadal będą z nimi łączone.",
+      "save_error": "Nie udało się zapisać stanów. Proszę spróbować ponownie."
     },
     "errors": {
       "access_denied": "Odmówiono dostępu na {provider}. Nic nie zostało połączone.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Można go wygenerować w ustawieniach GitHub App.",
       "callback_url": "Adres URL wywołania zwrotnego i adres URL konfiguracji",
       "callback_url_hint": "Ten adres należy wkleić w oba pola GitHub App.",
+      "webhook_url": "Adres URL webhooka",
+      "webhook_url_hint": "Należy włączyć webhook w GitHub App i wkleić w nim ten adres.",
+      "webhook_secret": "Klucz tajny webhooka",
+      "webhook_secret_hint": "Należy wybrać długą losową wartość i wpisać ją także w GitHub App.",
       "saved": "Integracja z GitHub jest skonfigurowana. Można teraz połączyć przestrzeń roboczą."
     }
   }

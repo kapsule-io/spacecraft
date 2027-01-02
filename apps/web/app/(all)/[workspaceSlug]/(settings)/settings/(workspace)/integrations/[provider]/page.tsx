@@ -21,6 +21,7 @@ import {
   getIntegrationErrorKey,
   INTEGRATION_PROVIDER_DETAILS,
   IntegrationConnectionCard,
+  IntegrationStateMappings,
   ProviderLogo,
 } from "@/components/integrations";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
@@ -115,7 +116,19 @@ const IntegrationDetails = observer(function IntegrationDetails(props: Integrati
           title={t(getIntegrationErrorKey(connectionError), { provider: name })}
         />
       )}
+      {/* Connected before the instance had all the credentials, or since one was removed */}
+      {integration.connection && !integration.is_configured && (
+        <Banner placement="inline" variant="warning" title={t("integrations.errors.not_configured")} />
+      )}
       <IntegrationConnectionCard integration={integration} onDisconnect={onDisconnect} workspaceSlug={workspaceSlug} />
+      {integration.connection && (
+        <IntegrationStateMappings
+          // The mappings belong to the connection, not to the provider
+          key={integration.connection.id}
+          provider={integration.provider}
+          workspaceSlug={workspaceSlug}
+        />
+      )}
     </>
   );
 });
