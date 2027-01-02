@@ -12,6 +12,8 @@ import type {
   TPageFiltersSortBy,
   TPageFiltersSortKey,
   TPageNavigationTabs,
+  TPageScope,
+  TWikiPage,
 } from "@plane/types";
 // local imports
 import { getDate } from "./datetime";
@@ -48,15 +50,15 @@ export const orderPages = (
 
   if (sortByKey === "name") {
     orderedPages = sortBy(pages, [(m) => m.name?.toLowerCase()]);
-    if (sortByOrder === "desc") orderedPages = orderedPages.reverse();
+    if (sortByOrder === "desc") orderedPages = orderedPages.toReversed();
   }
   if (sortByKey === "created_at") {
     orderedPages = sortBy(pages, [(m) => m.created_at]);
-    if (sortByOrder === "desc") orderedPages = orderedPages.reverse();
+    if (sortByOrder === "desc") orderedPages = orderedPages.toReversed();
   }
   if (sortByKey === "updated_at") {
     orderedPages = sortBy(pages, [(m) => m.updated_at]);
-    if (sortByOrder === "desc") orderedPages = orderedPages.reverse();
+    if (sortByOrder === "desc") orderedPages = orderedPages.toReversed();
   }
 
   return orderedPages;
@@ -68,7 +70,10 @@ export const orderPages = (
  * @param {TPageFilterProps | undefined} filters
  * @returns {boolean}
  */
-export const shouldFilterPage = (page: TPage, filters: TPageFilterProps | undefined): boolean => {
+export const shouldFilterPage = (
+  page: Pick<TPage, "owned_by" | "is_favorite"> & { created_at: TPage["created_at"] | string },
+  filters: TPageFilterProps | undefined
+): boolean => {
   let fallsInFilters = true;
   Object.keys(filters ?? {}).forEach((key) => {
     const filterKey = key as keyof TPageFilterProps;
@@ -97,3 +102,47 @@ export const getPageName = (name: string | undefined, untitledLabel: string) => 
   if (!name || name.trim() === "") return untitledLabel;
   return name;
 };
+
+/**
+ * @description returns the path of a page, or of the page list when there is no page id
+ * @param {TPageScope} scope - A project, or the workspace wiki when it names no project
+ * @param {string | undefined} pageId
+ * @returns {string}
+ */
+export const getPageLink = ({ workspaceSlug, projectId }: TPageScope, pageId?: string): string => {
+  const listLink = projectId ? `/${workspaceSlug}/projects/${projectId}/pages` : `/${workspaceSlug}/wiki`;
+  return pageId ? `${listLink}/${pageId}` : listLink;
+};
+
+type TPageTreeNode = Pick<TWikiPage, "id" | "parent_id">;
+
+/**
+ * @description returns the pages to show at the top of a page tree. A sub-page whose parent is not in the list
+ * (archived, private, or in another collection) is one of them, so that no page is ever hidden.
+ * @param {T[]} pages
+ * @returns {T[]}
+ */
+export const getRootPages = <T extends TPageTreeNode>(pages: T[]): T[] => {
+  const pageIds = new Set(pages.map((page) => page.id));
+  return pages.filter((page) => !page.parent_id || !pageIds.has(page.parent_id));
+};
+
+/**
+ * @description returns the pages of the list right under the given page
+ * @param {T[]} pages
+ * @param {string} parentId
+ * @returns {T[]}
+ */
+export const getSubPages = <T extends TPageTreeNode>(pages: T[], parentId: string): T[] =>
+  pages.filter((page) => page.parent_id === parentId);
+
+/**
+ * @description returns a page id followed by those of every page under it
+ * @param {T[]} pages
+ * @param {string} pageId
+ * @returns {string[]}
+ */
+export const getPageTreeIds = <T extends TPageTreeNode>(pages: T[], pageId: string): string[] => [
+  pageId,
+  ...getSubPages(pages, pageId).flatMap((page) => (page.id ? getPageTreeIds(pages, page.id) : [])),
+];

@@ -34,7 +34,7 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
   // states
   const [isDeleting, setIsDeleting] = useState(false);
   // store hooks
-  const { removePage } = usePageStore(storeType);
+  const { hasTrash, removePage } = usePageStore(storeType);
 
   // derived values
   const { id: pageId, name } = page;
@@ -59,7 +59,7 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
         message: "Page deleted successfully.",
       });
 
-      if (routePageId) {
+      if (routePageId === pageId) {
         router.back();
       }
     } catch {
@@ -83,11 +83,15 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
       isOpen={isOpen}
       title="Delete page"
       content={
-        <>
-          Are you sure you want to delete page-{" "}
-          <span className="font-medium break-words break-all text-primary">{getPageName(name, t("untitled"))}</span> ?
-          The Page will be deleted permanently. This action cannot be undone.
-        </>
+        hasTrash ? (
+          t("wiki.delete_page_description", { name: getPageName(name, t("untitled")) })
+        ) : (
+          <>
+            Are you sure you want to delete page-{" "}
+            <span className="font-medium break-words break-all text-primary">{getPageName(name, t("untitled"))}</span> ?
+            The Page will be deleted permanently. This action cannot be undone.
+          </>
+        )
       }
     />
   );

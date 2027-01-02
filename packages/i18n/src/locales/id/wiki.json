@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Pustaka",
+    "trash": "Sampah",
+    "collection": "Koleksi",
+    "collections": "Koleksi",
+    "new_collection": "Koleksi baru",
+    "edit_collection": "Edit koleksi",
+    "delete_collection": "Hapus koleksi",
+    "delete_collection_description": "{name} akan dihapus. Halamannya akan dipindahkan ke {target}.",
+    "collection_name": "Nama koleksi",
+    "collection_name_too_long": "Nama boleh berisi maksimal {max} karakter.",
+    "new_page": "Halaman baru",
+    "new_private_page": "Halaman pribadi baru",
+    "new_sub_page": "Subhalaman baru",
+    "move_to_collection": "Pindahkan ke koleksi",
+    "delete_page_description": "{name} akan dipindahkan ke sampah. Anda dapat memulihkannya dari sana.",
+    "page_create_error": "Halaman tidak dapat dibuat. Silakan coba lagi.",
+    "page_restored": "Halaman dipulihkan.",
+    "recent": "Terbaru",
+    "owner": "Pemilik",
+    "access": "Akses",
+    "page_count": "Jumlah halaman",
+    "last_activity": "Aktivitas terakhir",
+    "sort_by": "Urutkan menurut",
+    "deleted": "Dihapus",
+    "trash_description": "Halaman yang dihapus dapat dipulihkan dari sini hingga dihapus secara permanen.",
+    "expand": "Bentangkan {name}",
+    "collapse": "Ciutkan {name}",
+    "empty": {
+      "private": "Tidak ada halaman pribadi",
+      "archived": "Tidak ada halaman yang diarsipkan",
+      "collection": "Tidak ada halaman dalam koleksi ini",
+      "collections": "Tidak ada koleksi yang ditemukan",
+      "pages": "Tidak ada halaman yang ditemukan",
+      "trash": "Sampah kosong"
+    }
+  }
+}

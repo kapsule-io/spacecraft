@@ -4,5 +4,8 @@
  * See the LICENSE file for details.
  */
 
-export * from "./project-page-version.service";
+export * from "./page-collection.service";
+export * from "./page-version.service";
+export * from "./page.service";
 export * from "./project-page.service";
+export * from "./wiki-page.service";

@@ -21,8 +21,6 @@ import {
   DialogMain,
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
-import { InputField } from "@makeplane/propel/components/input-field";
-import { EmojiPicker, Logo } from "@plane/blocks/emoji-icon-picker";
 import { GlobeOutline, LockOutline, PagesOutline } from "@makeplane/propel/icons";
 import type { ISvgIcons } from "@plane/blocks/icons";
 import type { TPage } from "@plane/types";
@@ -30,6 +28,7 @@ import type { TPage } from "@plane/types";
 import { getTabIndex } from "@plane/utils";
 // components
 import { AccessField } from "@/components/common/access-field";
+import { LogoNameField } from "@/components/common/logo-name-field";
 // hooks
 import { usePlatformOS } from "@/hooks/use-platform-os";
 
@@ -55,7 +54,6 @@ export function PageForm(props: Props) {
   const { isMobile } = usePlatformOS();
   const { t } = useTranslation();
   // state
-  const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const i18n_access_label = PAGE_ACCESS_SPECIFIERS.find((access) => access.key === formData.access)?.i18n_label;
@@ -84,68 +82,20 @@ export function PageForm(props: Props) {
           </DialogHeading>
         </DialogHeader>
         <DialogBody tabIndex={0}>
-          <div className="flex h-9 w-full items-start gap-2">
-            <EmojiPicker
-              isOpen={isOpen}
-              handleToggle={(val: boolean) => setIsOpen(val)}
-              className="flex-shrink0 flex items-center justify-center"
-              buttonClassName="flex items-center justify-center bg-layer-2 hover:bg-layer-2-hover rounded-md"
-              label={
-                <span className="grid h-9 w-9 place-items-center rounded-md">
-                  <>
-                    {formData?.logo_props?.in_use ? (
-                      <Logo logo={formData?.logo_props} size={18} type="lucide" />
-                    ) : (
-                      <PagesOutline className="h-4 w-4 text-tertiary" />
-                    )}
-                  </>
-                </span>
-              }
-              onChange={(val: any) => {
-                let logoValue = {};
-
-                if (val?.type === "emoji")
-                  logoValue = {
-                    value: val.value,
-                    url: undefined,
-                  };
-                else if (val?.type === "icon") logoValue = val.value;
-
-                handleFormData("logo_props", {
-                  in_use: val?.type,
-                  [val?.type]: logoValue,
-                });
-                setIsOpen(false);
-              }}
-              defaultIconColor={
-                formData?.logo_props?.in_use && formData?.logo_props?.in_use === "icon"
-                  ? formData?.logo_props?.icon?.color
-                  : undefined
-              }
-              defaultOpen={formData?.logo_props?.in_use && formData?.logo_props?.in_use === "emoji" ? "emoji" : "icon"}
-            />
-            <div className="flew-grow w-full space-y-1">
-              <InputField
-                id="name"
-                type="text"
-                size="xl"
-                orientation="vertical"
-                value={formData.name}
-                onChange={(e) => handleFormData("name", e.target.value)}
-                placeholder="Title"
-                error={
-                  isTitleLengthMoreThan255Character
-                    ? "Max length of the name should be less than 255 characters"
-                    : undefined
-                }
-                tabIndex={getIndex("name")}
-                required
-                // the title is the dialog's only field; focus it on open as the legacy form did
-                // oxlint-disable-next-line jsx_a11y/no-autofocus
-                autoFocus
-              />
-            </div>
-          </div>
+          <LogoNameField
+            DefaultIcon={PagesOutline}
+            logoProps={formData.logo_props}
+            onLogoChange={(logoProps) => handleFormData("logo_props", logoProps)}
+            name={formData.name}
+            onNameChange={(name) => handleFormData("name", name)}
+            placeholder="Title"
+            error={
+              isTitleLengthMoreThan255Character
+                ? "Max length of the name should be less than 255 characters"
+                : undefined
+            }
+            tabIndex={getIndex("name")}
+          />
         </DialogBody>
       </DialogMain>
       <DialogActions>

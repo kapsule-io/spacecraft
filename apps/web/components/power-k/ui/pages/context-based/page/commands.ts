@@ -25,13 +25,13 @@ import { copyTextToClipboard } from "@plane/utils";
 // components
 import type { TPowerKCommandConfig } from "@/components/power-k/core/types";
 // plane web imports
-import { EPageStoreType, usePageStore } from "@/hooks/store";
+import { getPageStoreType, usePageStore } from "@/hooks/store";
 
 export const usePowerKPageContextBasedActions = (): TPowerKCommandConfig[] => {
   // navigation
-  const { pageId } = useParams();
+  const { pageId, projectId } = useParams();
   // store hooks
-  const { getPageById } = usePageStore(EPageStoreType.PROJECT);
+  const { getPageById } = usePageStore(getPageStoreType(projectId?.toString()));
   // derived values
   const page = pageId ? getPageById(pageId.toString()) : null;
   const {
@@ -67,21 +67,19 @@ export const usePowerKPageContextBasedActions = (): TPowerKCommandConfig[] => {
     }
   }, [addToFavorites, removePageFromFavorites, isFavorite]);
 
-  const copyPageUrlToClipboard = useCallback(() => {
-    const url = new URL(window.location.href);
-    copyTextToClipboard(url.href)
-      .then(() => {
-        setToast({
-          type: "success",
-          title: t("power_k.contextual_actions.page.copy_url_toast_success"),
-        });
-      })
-      .catch(() => {
-        setToast({
-          type: "error",
-          title: t("power_k.contextual_actions.page.copy_url_toast_error"),
-        });
+  const copyPageUrlToClipboard = useCallback(async () => {
+    try {
+      await copyTextToClipboard(window.location.href);
+      setToast({
+        type: "success",
+        title: t("power_k.contextual_actions.page.copy_url_toast_success"),
       });
+    } catch {
+      setToast({
+        type: "error",
+        title: t("power_k.contextual_actions.page.copy_url_toast_error"),
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -9,15 +9,68 @@ from django.utils import timezone
 
 # Django imports
 from django.db import models
+from django.db.models import Exists, OuterRef, Q
 
 # Module imports
 from plane.utils.html_processor import strip_tags
 
 from .base import BaseModel
+from .workspace import WorkspaceMember
 
 
 def get_view_props():
     return {"full_width": False}
+
+
+class PageCollection(BaseModel):
+    """A named group of wiki pages in the workspace library."""
+
+    DEFAULT_NAME = "General"
+    DEFAULT_SORT_ORDER = 65535
+    SORT_ORDER_GAP = 10000
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="page_collections")
+    name = models.CharField(max_length=255)
+    logo_props = models.JSONField(default=dict, blank=True)
+    owned_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="page_collections")
+    # The collection that new pages go to, and the pages of a deleted collection
+    is_default = models.BooleanField(default=False)
+    sort_order = models.FloatField(default=DEFAULT_SORT_ORDER)
+
+    class Meta:
+        verbose_name = "Page Collection"
+        verbose_name_plural = "Page Collections"
+        db_table = "page_collections"
+        ordering = ("sort_order", "created_at")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace"],
+                condition=Q(is_default=True, deleted_at__isnull=True),
+                name="page_collection_one_default_per_workspace",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.name} <{self.workspace_id}>"
+
+    def save(self, *args, **kwargs):
+        if self._state.adding and not self.is_default:
+            last = PageCollection.objects.filter(workspace_id=self.workspace_id).aggregate(
+                last=models.Max("sort_order")
+            )["last"]
+            if last is not None:
+                self.sort_order = last + self.SORT_ORDER_GAP
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def get_default(cls, workspace):
+        """The workspace's default collection, created the first time it is needed."""
+        collection, _ = cls.objects.get_or_create(
+            workspace=workspace,
+            is_default=True,
+            defaults={"name": cls.DEFAULT_NAME, "owned_by_id": workspace.owner_id},
+        )
+        return collection
 
 
 class Page(BaseModel):
@@ -41,7 +94,13 @@ class Page(BaseModel):
     is_locked = models.BooleanField(default=False)
     view_props = models.JSONField(default=get_view_props)
     logo_props = models.JSONField(default=dict)
+    # A wiki page: it belongs to the workspace itself and is linked to no project
     is_global = models.BooleanField(default=False)
+    collection = models.ForeignKey(
+        "db.PageCollection", on_delete=models.SET_NULL, null=True, blank=True, related_name="pages"
+    )
+    # Set when the page is created and never moved to another page, so a page can never be its own ancestor
+    parent = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True, related_name="sub_pages")
     projects = models.ManyToManyField("db.Project", related_name="pages", through="db.ProjectPage")
     moved_to_page = models.UUIDField(null=True, blank=True)
     moved_to_project = models.UUIDField(null=True, blank=True)
@@ -68,6 +127,28 @@ class Page(BaseModel):
             else strip_tags(self.description_html)
         )
         super(Page, self).save(*args, **kwargs)
+
+    @classmethod
+    def wiki_pages_visible_to(cls, user_id):
+        """Wiki pages the user can see: members see their own and the public ones, guests only their own."""
+        member = WorkspaceMember.objects.filter(
+            workspace_id=OuterRef("workspace_id"), member_id=user_id, is_active=True
+        )
+        return cls.objects.filter(Exists(member), is_global=True).filter(
+            Q(owned_by_id=user_id) | (Q(access=cls.PUBLIC_ACCESS) & ~Exists(member.filter(role=5)))
+        )
+
+    def move_to_collection(self, collection):
+        """Move the page and everything under it, deleted pages included, to the collection."""
+        page_ids = {self.pk}
+        level = [self.pk]
+        while level:
+            level = list(
+                Page.all_objects.filter(parent_id__in=level).exclude(pk__in=page_ids).values_list("pk", flat=True)
+            )
+            page_ids.update(level)
+        Page.all_objects.filter(pk__in=page_ids).update(collection=collection)
+        self.collection = collection
 
 
 class PageLog(BaseModel):

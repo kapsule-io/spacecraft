@@ -78,9 +78,7 @@ export class PdfExportService extends Effect.Service<PdfExportService>()("PdfExp
     /**
      * Determines document type
      */
-    getDocumentType: (_input: PdfExportInput): TDocumentTypes => {
-      return "project_page";
-    },
+    getDocumentType: (input: PdfExportInput): TDocumentTypes => (input.projectId ? "project_page" : "workspace_page"),
 
     /**
      * Extracts image sources (uploaded asset IDs, external URLs and inline PNG or JPEG data) from document content.

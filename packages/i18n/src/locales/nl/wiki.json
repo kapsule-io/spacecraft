@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Bibliotheek",
+    "trash": "Prullenbak",
+    "collection": "Collectie",
+    "collections": "Collecties",
+    "new_collection": "Nieuwe collectie",
+    "edit_collection": "Collectie bewerken",
+    "delete_collection": "Collectie verwijderen",
+    "delete_collection_description": "{name} wordt verwijderd. De pagina's worden verplaatst naar {target}.",
+    "collection_name": "Naam van de collectie",
+    "collection_name_too_long": "De naam mag maximaal {max} tekens bevatten.",
+    "new_page": "Nieuwe pagina",
+    "new_private_page": "Nieuwe privépagina",
+    "new_sub_page": "Nieuwe subpagina",
+    "move_to_collection": "Verplaatsen naar collectie",
+    "delete_page_description": "{name} wordt naar de prullenbak verplaatst. Je kunt de pagina daar herstellen.",
+    "page_create_error": "De pagina kon niet worden gemaakt. Probeer het opnieuw.",
+    "page_restored": "Pagina hersteld.",
+    "recent": "Recent",
+    "owner": "Eigenaar",
+    "access": "Toegang",
+    "page_count": "Aantal pagina's",
+    "last_activity": "Laatste activiteit",
+    "sort_by": "Sorteren op",
+    "deleted": "Verwijderd",
+    "trash_description": "Verwijderde pagina's kunnen hier worden hersteld totdat ze definitief worden verwijderd.",
+    "expand": "{name} uitvouwen",
+    "collapse": "{name} samenvouwen",
+    "empty": {
+      "private": "Geen privépagina's",
+      "archived": "Geen gearchiveerde pagina's",
+      "collection": "Geen pagina's in deze collectie",
+      "collections": "Geen collecties gevonden",
+      "pages": "Geen pagina's gevonden",
+      "trash": "De prullenbak is leeg"
+    }
+  }
+}

@@ -17,6 +17,7 @@ import {
   LockOutline,
   LockedOutline,
   MoreHorizontalOutline,
+  MovePageOutline,
   NewTabOutline,
   RestoreOutline,
   UnlockedOutline,
@@ -32,10 +33,11 @@ import type { TContextMenuItem } from "@plane/blocks/context-menu";
 import { ContextMenu, getRenderableItems, resolveItemVariant } from "@plane/blocks/context-menu";
 // components
 import { DeletePageModal } from "@/components/pages/modals/delete-page-modal";
+import { MoveToCollectionModal } from "@/components/wiki/modals/move-to-collection-modal";
 // hooks
 import { usePageOperations } from "@/hooks/use-page-operations";
 // plane web hooks
-import type { EPageStoreType } from "@/hooks/store";
+import { EPageStoreType } from "@/hooks/store";
 import { usePageFlag } from "@/hooks/use-page-flag";
 // store types
 import type { TPageInstance } from "@/store/pages/base-page";
@@ -76,6 +78,8 @@ export const PageActions = observer(function PageActions(props: Props) {
   const { isMovePageEnabled } = usePageFlag({
     workspaceSlug: workspaceSlug?.toString() ?? "",
   });
+  // a wiki page moves between collections
+  const isWikiPage = storeType === EPageStoreType.WORKSPACE;
   // page operations
   const { pageOperations } = usePageOperations({
     page,
@@ -158,9 +162,9 @@ export const PageActions = observer(function PageActions(props: Props) {
         {
           key: "move",
           action: () => setMovePageModal(true),
-          title: "Move",
-          icon: ExportOutline,
-          shouldRender: canCurrentUserMovePage && isMovePageEnabled,
+          title: isWikiPage ? t("wiki.move_to_collection") : "Move",
+          icon: isWikiPage ? MovePageOutline : ExportOutline,
+          shouldRender: canCurrentUserMovePage && (isWikiPage ? !archived_at : isMovePageEnabled),
         },
       ];
       if (extraOptions) {
@@ -180,7 +184,9 @@ export const PageActions = observer(function PageActions(props: Props) {
       canCurrentUserDeletePage,
       canCurrentUserMovePage,
       isMovePageEnabled,
+      isWikiPage,
       pageOperations,
+      t,
     ]
   );
   // arrange options
@@ -200,6 +206,9 @@ export const PageActions = observer(function PageActions(props: Props) {
         page={page}
         storeType={storeType}
       />
+      {isWikiPage && page.id && (
+        <MoveToCollectionModal isOpen={movePageModal} onClose={() => setMovePageModal(false)} pageId={page.id} />
+      )}
       {parentRef && <ContextMenu parentRef={parentRef} items={arrangedOptions} />}
       <Menu>
         <MenuTrigger

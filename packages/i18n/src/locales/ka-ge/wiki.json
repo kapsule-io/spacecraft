@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "ბიბლიოთეკა",
+    "trash": "ნაგვის ურნა",
+    "collection": "კოლექცია",
+    "collections": "კოლექციები",
+    "new_collection": "ახალი კოლექცია",
+    "edit_collection": "კოლექციის რედაქტირება",
+    "delete_collection": "კოლექციის წაშლა",
+    "delete_collection_description": "{name} წაიშლება. მისი გვერდები გადავა აქ: {target}.",
+    "collection_name": "კოლექციის სახელი",
+    "collection_name_too_long": "სახელი შეიძლება შეიცავდეს მაქსიმუმ {max} სიმბოლოს.",
+    "new_page": "ახალი გვერდი",
+    "new_private_page": "ახალი პირადი გვერდი",
+    "new_sub_page": "ახალი ქვეგვერდი",
+    "move_to_collection": "კოლექციაში გადატანა",
+    "delete_page_description": "{name} გადავა ნაგვის ურნაში. მისი აღდგენა იქიდან შეგიძლიათ.",
+    "page_create_error": "გვერდის შექმნა ვერ მოხერხდა. გთხოვთ, სცადოთ თავიდან.",
+    "page_restored": "გვერდი აღდგენილია.",
+    "recent": "ბოლო",
+    "owner": "მფლობელი",
+    "access": "წვდომა",
+    "page_count": "გვერდების რაოდენობა",
+    "last_activity": "ბოლო აქტივობა",
+    "sort_by": "დალაგება",
+    "deleted": "წაშლილია",
+    "trash_description": "წაშლილი გვერდების აღდგენა აქედან შესაძლებელია, სანამ ისინი საბოლოოდ არ წაიშლება.",
+    "expand": "{name}: გაშლა",
+    "collapse": "{name}: აკეცვა",
+    "empty": {
+      "private": "პირადი გვერდები არ არის",
+      "archived": "არქივირებული გვერდები არ არის",
+      "collection": "ამ კოლექციაში გვერდები არ არის",
+      "collections": "კოლექციები ვერ მოიძებნა",
+      "pages": "გვერდები ვერ მოიძებნა",
+      "trash": "ნაგვის ურნა ცარიელია"
+    }
+  }
+}

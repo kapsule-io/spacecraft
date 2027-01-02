@@ -112,7 +112,8 @@ def can_bind_asset(user, workspace_id, entity_id_field, project_id=None):
     """Whether an asset may be bound to the object in entity_id_field, as returned by get_entity_id_field.
 
     An issue, comment or page must belong to the workspace and to project_id or, without
-    one, to a project the user is an active member of. A draft must be the user's own and
+    one, to a project the user is an active member of. Without one, a page may also be a
+    page of the workspace wiki that the user can see. A draft must be the user's own and
     a user asset can only be bound to the user. An empty identifier leaves the asset unbound.
     """
     field, entity_id = next(iter(entity_id_field.items()), (None, None))
@@ -137,6 +138,11 @@ def can_bind_asset(user, workspace_id, entity_id_field, project_id=None):
     )
     if field == "page_id":
         scope["project_pages__deleted_at__isnull"] = True
+        if (
+            not project_id
+            and Page.wiki_pages_visible_to(user.id).filter(pk=entity_id, workspace_id=workspace_id).exists()
+        ):
+            return True
     if not model.objects.filter(pk=entity_id, workspace_id=workspace_id, **scope).exists():
         return False
     # A restricted guest may only bind to issues they created, as on the attachment endpoints

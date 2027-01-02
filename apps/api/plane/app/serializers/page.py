@@ -14,6 +14,7 @@ from plane.utils.content_validator import (
 )
 from plane.db.models import (
     Page,
+    PageCollection,
     PageLabel,
     Label,
     ProjectPage,
@@ -69,7 +70,6 @@ class PageSerializer(BaseSerializer):
 
     def create(self, validated_data):
         labels = validated_data.pop("labels", None)
-        project_id = self.context["project_id"]
         owned_by_id = self.context["owned_by_id"]
         description_json = self.context["description_json"]
         description_binary = self.context["description_binary"]
@@ -84,9 +84,6 @@ class PageSerializer(BaseSerializer):
         if sanitized_html is not None:
             description_html = sanitized_html
 
-        # Get the workspace id from the project
-        project = Project.objects.get(pk=project_id)
-
         # Create the page
         page = Page.objects.create(
             **validated_data,
@@ -94,17 +91,10 @@ class PageSerializer(BaseSerializer):
             description_binary=description_binary,
             description_html=description_html,
             owned_by_id=owned_by_id,
-            workspace_id=project.workspace_id,
+            workspace_id=self.get_workspace_id(),
         )
 
-        # Create the project page
-        ProjectPage.objects.create(
-            workspace_id=page.workspace_id,
-            project_id=project_id,
-            page_id=page.id,
-            created_by_id=page.created_by_id,
-            updated_by_id=page.updated_by_id,
-        )
+        self.attach(page)
 
         # Create page labels
         if labels is not None:
@@ -122,6 +112,20 @@ class PageSerializer(BaseSerializer):
                 batch_size=10,
             )
         return page
+
+    def get_workspace_id(self):
+        """The workspace a new page belongs to: here, the workspace of its project."""
+        return Project.objects.values_list("workspace_id", flat=True).get(pk=self.context["project_id"])
+
+    def attach(self, page):
+        """Attach a new page to where it lives: here, the project it was created in."""
+        ProjectPage.objects.create(
+            workspace_id=page.workspace_id,
+            project_id=self.context["project_id"],
+            page_id=page.id,
+            created_by_id=page.created_by_id,
+            updated_by_id=page.updated_by_id,
+        )
 
     def update(self, instance, validated_data):
         labels = validated_data.pop("labels", None)
@@ -155,6 +159,84 @@ class PageDetailSerializer(PageSerializer):
         if not is_valid:
             raise serializers.ValidationError(error_message)
         return sanitized_html if sanitized_html is not None else value
+
+
+class WorkspacePageSerializer(PageSerializer):
+    """A wiki page: it lives in a collection of the workspace instead of a project."""
+
+    collection_id = serializers.PrimaryKeyRelatedField(
+        source="collection", queryset=PageCollection.objects.all(), required=False
+    )
+    parent_id = serializers.PrimaryKeyRelatedField(
+        source="parent", queryset=Page.objects.filter(is_global=True), required=False, allow_null=True
+    )
+
+    class Meta(PageSerializer.Meta):
+        fields = PageSerializer.Meta.fields + ["collection_id", "parent_id"]
+
+    def validate_collection_id(self, collection):
+        if collection.workspace_id != self.get_workspace_id():
+            raise serializers.ValidationError("The collection does not belong to this workspace.")
+        return collection
+
+    def validate_parent_id(self, parent):
+        # The parent is fixed when the page is created, which is what keeps a page from becoming its own ancestor
+        if self.instance is not None:
+            raise serializers.ValidationError("The parent page cannot be changed.")
+        if parent is None:
+            return None
+        visible = Page.wiki_pages_visible_to(self.context["owned_by_id"]).filter(
+            pk=parent.pk, workspace_id=self.get_workspace_id(), archived_at__isnull=True
+        )
+        if not visible.exists():
+            raise serializers.ValidationError("The parent page does not exist.")
+        return parent
+
+    def create(self, validated_data):
+        parent = validated_data.get("parent")
+        # A page under another one always lives in the same collection
+        if parent is not None and parent.collection_id:
+            validated_data["collection"] = parent.collection
+        elif "collection" not in validated_data:
+            validated_data["collection"] = PageCollection.get_default(self.context["workspace"])
+        validated_data["is_global"] = True
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        collection = validated_data.pop("collection", None)
+        instance = super().update(instance, validated_data)
+        if collection is not None and collection.pk != instance.collection_id:
+            instance.move_to_collection(collection)
+        return instance
+
+    def get_workspace_id(self):
+        return self.instance.workspace_id if self.instance is not None else self.context["workspace"].id
+
+    def attach(self, page):
+        # is_global and the collection are on the page itself
+        pass
+
+
+class WorkspacePageDetailSerializer(WorkspacePageSerializer, PageDetailSerializer):
+    class Meta(WorkspacePageSerializer.Meta):
+        fields = WorkspacePageSerializer.Meta.fields + ["description_html"]
+
+
+class PageCollectionSerializer(BaseSerializer):
+    class Meta:
+        model = PageCollection
+        fields = [
+            "id",
+            "name",
+            "logo_props",
+            "owned_by",
+            "is_default",
+            "sort_order",
+            "workspace",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["owned_by", "is_default", "workspace", "created_at", "updated_at"]
 
 
 class PageVersionSerializer(BaseSerializer):

@@ -30,19 +30,12 @@ from rest_framework.response import Response
 
 # Module imports
 from plane.app.permissions import allow_permission, ROLE
-from plane.app.serializers import (
-    PageSerializer,
-    PageDetailSerializer,
-    PageBinaryUpdateSerializer,
-)
+from plane.app.serializers import PageBinaryUpdateSerializer
 from plane.app.serializers.favorite import get_favorite_entities
 from plane.db.models import (
     Page,
     PageLog,
     UserFavorite,
-    ProjectMember,
-    ProjectPage,
-    Project,
     UserRecentVisit,
 )
 from plane.utils.error_codes import ERROR_CODES
@@ -55,13 +48,11 @@ from plane.bgtasks.page_transaction_task import page_transaction
 from plane.bgtasks.page_version_task import track_page_version
 from plane.bgtasks.recent_visited_task import recent_visited_task
 from plane.bgtasks.copy_s3_object import copy_s3_objects_of_description_and_assets
-from plane.app.permissions import ProjectPagePermission
+from .scope import ProjectPageScopeMixin, WorkspacePageScopeMixin
 
 
-class PageViewSet(BaseViewSet):
-    serializer_class = PageSerializer
+class PageViewSet(ProjectPageScopeMixin, BaseViewSet):
     model = Page
-    permission_classes = [ProjectPagePermission]
     search_fields = ["name"]
 
     def get_queryset(self):
@@ -72,15 +63,7 @@ class PageViewSet(BaseViewSet):
             workspace__slug=self.kwargs.get("slug"),
         )
         return self.filter_queryset(
-            super()
-            .get_queryset()
-            .filter(workspace__slug=self.kwargs.get("slug"))
-            .filter(
-                projects__project_projectmember__member=self.request.user,
-                projects__project_projectmember__is_active=True,
-                projects__archived_at__isnull=True,
-            )
-            .filter(Q(owned_by=self.request.user) | Q(access=0))
+            self.scope.visible_pages()
             .prefetch_related("projects")
             .select_related("workspace")
             .select_related("owned_by")
@@ -103,11 +86,6 @@ class PageViewSet(BaseViewSet):
                 "id",
             )
             .annotate(
-                project=Exists(
-                    ProjectPage.objects.filter(page_id=OuterRef("id"), project_id=self.kwargs.get("project_id"))
-                )
-            )
-            .annotate(
                 label_ids=Coalesce(
                     ArrayAgg(
                         "page_labels__label_id",
@@ -117,19 +95,18 @@ class PageViewSet(BaseViewSet):
                     Value([], output_field=ArrayField(UUIDField())),
                 ),
                 project_ids=Coalesce(
-                    ArrayAgg("projects__id", distinct=True, filter=~Q(projects__id=True)),
+                    ArrayAgg("projects__id", distinct=True, filter=Q(projects__id__isnull=False)),
                     Value([], output_field=ArrayField(UUIDField())),
                 ),
             )
-            .filter(project=True)
             .distinct()
         )
 
-    def create(self, request, slug, project_id):
-        serializer = PageSerializer(
+    def create(self, request, slug, project_id=None):
+        serializer = self.serializer_class(
             data=request.data,
             context={
-                "project_id": project_id,
+                **self.scope.serializer_context,
                 "owned_by_id": request.user.id,
                 "description_json": request.data.get("description_json", {}),
                 "description_binary": request.data.get("description_binary", None),
@@ -146,18 +123,13 @@ class PageViewSet(BaseViewSet):
                 page_id=serializer.data["id"],
             )
             page = self.get_queryset().get(pk=serializer.data["id"])
-            serializer = PageDetailSerializer(page)
+            serializer = self.detail_serializer_class(page)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    def partial_update(self, request, slug, project_id, page_id):
+    def partial_update(self, request, slug, page_id, project_id=None):
         try:
-            page = Page.objects.get(
-                pk=page_id,
-                workspace__slug=slug,
-                projects__id=project_id,
-                project_pages__deleted_at__isnull=True,
-            )
+            page = self.get_page(page_id)
 
             if page.is_locked:
                 return Response({"error": "Page is locked"}, status=status.HTTP_400_BAD_REQUEST)
@@ -178,7 +150,7 @@ class PageViewSet(BaseViewSet):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-            serializer = PageDetailSerializer(page, data=request.data, partial=True)
+            serializer = self.detail_serializer_class(page, data=request.data, partial=True)
             page_description = page.description_html
             page_access = page.access
             if serializer.is_valid():
@@ -201,44 +173,34 @@ class PageViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-    def retrieve(self, request, slug, project_id, page_id=None):
+    def retrieve(self, request, slug, page_id=None, project_id=None):
         page = self.get_queryset().filter(pk=page_id).first()
         track_visit = request.query_params.get("track_visit", "true").lower() == "true"
 
-        # Guest access (guest_view_all_features) is enforced by ProjectPagePermission.
+        # Guest access is enforced by the permission class.
         if page is None:
             return Response({"error": "Page not found"}, status=status.HTTP_404_NOT_FOUND)
         else:
             issue_ids = PageLog.objects.filter(page_id=page_id, entity_name="issue").values_list(
                 "entity_identifier", flat=True
             )
-            data = PageDetailSerializer(page).data
+            data = self.detail_serializer_class(page).data
             data["issue_ids"] = issue_ids
             if track_visit:
                 recent_visited_task.delay(
                     slug=slug,
-                    entity_name="page",
+                    entity_name=self.scope.recent_visit_entity,
                     entity_identifier=page_id,
                     user_id=request.user.id,
                     project_id=project_id,
                 )
             return Response(data, status=status.HTTP_200_OK)
 
-    def lock(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def lock(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         # only the owner or an admin can lock the page, as for archive
-        if (
-            ProjectMember.objects.filter(
-                project_id=project_id, member=request.user, is_active=True, role__lte=15
-            ).exists()
-            and request.user.id != page.owned_by_id
-        ):
+        if not self.scope.can_manage(page):
             return Response(
                 {"error": "Only the owner or admin can lock the page"},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -249,13 +211,8 @@ class PageViewSet(BaseViewSet):
         refresh_live_page_access(page_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def unlock(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def unlock(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         page.is_locked = False
         page.save()
@@ -263,14 +220,9 @@ class PageViewSet(BaseViewSet):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def access(self, request, slug, project_id, page_id):
+    def access(self, request, slug, page_id, project_id=None):
         access = request.data.get("access", 0)
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+        page = self.get_page(page_id)
 
         # Only update access if the page owner is the requesting user
         if page.access != request.data.get("access", page.access) and page.owned_by_id != request.user.id:
@@ -284,38 +236,15 @@ class PageViewSet(BaseViewSet):
         refresh_live_page_access(page_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def list(self, request, slug, project_id):
-        queryset = self.get_queryset()
-        project = Project.objects.get(pk=project_id)
-        if (
-            ProjectMember.objects.filter(
-                workspace__slug=slug,
-                project_id=project_id,
-                member=request.user,
-                role=5,
-                is_active=True,
-            ).exists()
-            and not project.guest_view_all_features
-        ):
-            queryset = queryset.filter(owned_by=request.user)
-        pages = PageSerializer(queryset, many=True).data
+    def list(self, request, slug, project_id=None):
+        pages = self.serializer_class(self.get_queryset(), many=True).data
         return Response(pages, status=status.HTTP_200_OK)
 
-    def archive(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def archive(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         # only the owner or admin can archive the page
-        if (
-            ProjectMember.objects.filter(
-                project_id=project_id, member=request.user, is_active=True, role__lte=15
-            ).exists()
-            and request.user.id != page.owned_by_id
-        ):
+        if not self.scope.can_manage(page):
             return Response(
                 {"error": "Only the owner or admin can archive the page"},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -333,21 +262,11 @@ class PageViewSet(BaseViewSet):
 
         return Response({"archived_at": str(datetime.now())}, status=status.HTTP_200_OK)
 
-    def unarchive(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def unarchive(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         # only the owner or admin can un archive the page
-        if (
-            ProjectMember.objects.filter(
-                project_id=project_id, member=request.user, is_active=True, role__lte=15
-            ).exists()
-            and request.user.id != page.owned_by_id
-        ):
+        if not self.scope.can_manage(page):
             return Response(
                 {"error": "Only the owner or admin can un archive the page"},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -358,13 +277,8 @@ class PageViewSet(BaseViewSet):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def destroy(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def destroy(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         if page.archived_at is None:
             return Response(
@@ -372,15 +286,7 @@ class PageViewSet(BaseViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if page.owned_by_id != request.user.id and (
-            not ProjectMember.objects.filter(
-                workspace__slug=slug,
-                member=request.user,
-                role=20,
-                project_id=project_id,
-                is_active=True,
-            ).exists()
-        ):
+        if not self.scope.can_manage(page):
             return Response(
                 {"error": "Only admin or owner can delete the page"},
                 status=status.HTTP_403_FORBIDDEN,
@@ -400,55 +306,29 @@ class PageViewSet(BaseViewSet):
             project_id=project_id,
             workspace__slug=slug,
             entity_identifier=page_id,
-            entity_name="page",
+            entity_name=self.scope.recent_visit_entity,
         ).delete(soft=False)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def summary(self, request, slug, project_id):
-        queryset = (
-            Page.objects.filter(workspace__slug=slug)
-            .filter(
-                projects__project_projectmember__member=self.request.user,
-                projects__project_projectmember__is_active=True,
-                projects__archived_at__isnull=True,
-            )
-            .filter(Q(owned_by=request.user) | Q(access=0))
-            .annotate(
-                project=Exists(
-                    ProjectPage.objects.filter(page_id=OuterRef("id"), project_id=self.kwargs.get("project_id"))
-                )
-            )
-            .filter(project=True)
+    def summary(self, request, slug, project_id=None):
+        stats = (
+            self.scope.visible_pages()
             .distinct()
-        )
-
-        project = Project.objects.get(pk=project_id)
-        if (
-            ProjectMember.objects.filter(
-                workspace__slug=slug,
-                project_id=project_id,
-                member=request.user,
-                role=ROLE.GUEST.value,
-                is_active=True,
-            ).exists()
-            and not project.guest_view_all_features
-        ):
-            queryset = queryset.filter(owned_by=request.user)
-
-        stats = queryset.aggregate(
-            public_pages=Count(
-                Case(
-                    When(access=Page.PUBLIC_ACCESS, archived_at__isnull=True, then=1),
-                    output_field=IntegerField(),
-                )
-            ),
-            private_pages=Count(
-                Case(
-                    When(access=Page.PRIVATE_ACCESS, archived_at__isnull=True, then=1),
-                    output_field=IntegerField(),
-                )
-            ),
-            archived_pages=Count(Case(When(archived_at__isnull=False, then=1), output_field=IntegerField())),
+            .aggregate(
+                public_pages=Count(
+                    Case(
+                        When(access=Page.PUBLIC_ACCESS, archived_at__isnull=True, then=1),
+                        output_field=IntegerField(),
+                    )
+                ),
+                private_pages=Count(
+                    Case(
+                        When(access=Page.PRIVATE_ACCESS, archived_at__isnull=True, then=1),
+                        output_field=IntegerField(),
+                    )
+                ),
+                archived_pages=Count(Case(When(archived_at__isnull=False, then=1), output_field=IntegerField())),
+            )
         )
 
         return Response(stats, status=status.HTTP_200_OK)
@@ -482,17 +362,9 @@ class PageFavoriteViewSet(BaseViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class PagesDescriptionViewSet(BaseViewSet):
-    permission_classes = [ProjectPagePermission]
-
-    def retrieve(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            Q(owned_by=self.request.user) | Q(access=0),
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+class PagesDescriptionViewSet(ProjectPageScopeMixin, BaseViewSet):
+    def retrieve(self, request, slug, page_id, project_id=None):
+        page = self.scope.pages().get(Q(owned_by=request.user) | Q(access=Page.PUBLIC_ACCESS), pk=page_id)
         binary_data = page.description_binary
 
         def stream_data():
@@ -505,14 +377,8 @@ class PagesDescriptionViewSet(BaseViewSet):
         response["Content-Disposition"] = 'attachment; filename="page_description.bin"'
         return response
 
-    def partial_update(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            Q(owned_by=self.request.user) | Q(access=0),
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+    def partial_update(self, request, slug, page_id, project_id=None):
+        page = self.scope.pages().get(Q(owned_by=request.user) | Q(access=Page.PUBLIC_ACCESS), pk=page_id)
 
         if page.is_locked:
             return Response(
@@ -562,16 +428,9 @@ class PagesDescriptionViewSet(BaseViewSet):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-class PageDuplicateEndpoint(BaseAPIView):
-    permission_classes = [ProjectPagePermission]
-
-    def post(self, request, slug, project_id, page_id):
-        page = Page.objects.get(
-            pk=page_id,
-            workspace__slug=slug,
-            projects__id=project_id,
-            project_pages__deleted_at__isnull=True,
-        )
+class PageDuplicateEndpoint(ProjectPageScopeMixin, BaseAPIView):
+    def post(self, request, slug, page_id, project_id=None):
+        page = self.get_page(page_id)
 
         # check for permission
         if page.access == Page.PRIVATE_ACCESS and page.owned_by_id != request.user.id:
@@ -585,14 +444,7 @@ class PageDuplicateEndpoint(BaseAPIView):
         page.updated_by = request.user
         page.save()
 
-        # link the copy only to the project it was duplicated in, where the caller's access was checked
-        ProjectPage.objects.create(
-            workspace_id=page.workspace_id,
-            project_id=project_id,
-            page_id=page.id,
-            created_by_id=page.created_by_id,
-            updated_by_id=page.updated_by_id,
-        )
+        self.scope.attach_copy(page)
 
         page_transaction.delay(
             new_description_html=page.description_html,
@@ -613,11 +465,23 @@ class PageDuplicateEndpoint(BaseAPIView):
             Page.objects.filter(pk=page.id)
             .annotate(
                 project_ids=Coalesce(
-                    ArrayAgg("projects__id", distinct=True, filter=~Q(projects__id=True)),
+                    ArrayAgg("projects__id", distinct=True, filter=Q(projects__id__isnull=False)),
                     Value([], output_field=ArrayField(UUIDField())),
                 )
             )
             .first()
         )
-        serializer = PageDetailSerializer(page)
+        serializer = self.detail_serializer_class(page)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+class WorkspacePageViewSet(WorkspacePageScopeMixin, PageViewSet):
+    """The pages of the workspace wiki."""
+
+
+class WorkspacePagesDescriptionViewSet(WorkspacePageScopeMixin, PagesDescriptionViewSet):
+    pass
+
+
+class WorkspacePageDuplicateEndpoint(WorkspacePageScopeMixin, PageDuplicateEndpoint):
+    pass

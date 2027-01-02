@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Bibliothek",
+    "trash": "Papierkorb",
+    "collection": "Sammlung",
+    "collections": "Sammlungen",
+    "new_collection": "Neue Sammlung",
+    "edit_collection": "Sammlung bearbeiten",
+    "delete_collection": "Sammlung löschen",
+    "delete_collection_description": "{name} wird gelöscht. Die enthaltenen Seiten werden nach {target} verschoben.",
+    "collection_name": "Name der Sammlung",
+    "collection_name_too_long": "Der Name darf höchstens {max} Zeichen lang sein.",
+    "new_page": "Neue Seite",
+    "new_private_page": "Neue private Seite",
+    "new_sub_page": "Neue Unterseite",
+    "move_to_collection": "In Sammlung verschieben",
+    "delete_page_description": "{name} wird in den Papierkorb verschoben. Sie können die Seite dort wiederherstellen.",
+    "page_create_error": "Die Seite konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "page_restored": "Seite wiederhergestellt.",
+    "recent": "Zuletzt geändert",
+    "owner": "Eigentümer",
+    "access": "Zugriff",
+    "page_count": "Anzahl der Seiten",
+    "last_activity": "Letzte Aktivität",
+    "sort_by": "Sortieren nach",
+    "deleted": "Gelöscht",
+    "trash_description": "Gelöschte Seiten können hier wiederhergestellt werden, bis sie endgültig entfernt werden.",
+    "expand": "{name} ausklappen",
+    "collapse": "{name} einklappen",
+    "empty": {
+      "private": "Keine privaten Seiten",
+      "archived": "Keine archivierten Seiten",
+      "collection": "Keine Seiten in dieser Sammlung",
+      "collections": "Keine Sammlungen gefunden",
+      "pages": "Keine Seiten gefunden",
+      "trash": "Der Papierkorb ist leer"
+    }
+  }
+}

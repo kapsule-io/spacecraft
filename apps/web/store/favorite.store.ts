@@ -56,7 +56,7 @@ export class FavoriteStore implements IFavoriteStore {
   rootStore;
   viewStore;
   projectStore;
-  pageStore;
+  pageStores;
   cycleStore;
   moduleStore;
 
@@ -87,7 +87,7 @@ export class FavoriteStore implements IFavoriteStore {
     this.projectStore = _rootStore.projectRoot.project;
     this.moduleStore = _rootStore.module;
     this.cycleStore = _rootStore.cycle;
-    this.pageStore = _rootStore.projectPages;
+    this.pageStores = [_rootStore.projectPages, _rootStore.wikiPages];
   }
 
   get currentWorkspaceFavorites() {
@@ -278,7 +278,9 @@ export class FavoriteStore implements IFavoriteStore {
           (this.moduleStore.moduleMap[entity_identifier].is_favorite = false)
         );
       case "page":
-        return this.pageStore.data[entity_identifier] && (this.pageStore.data[entity_identifier].is_favorite = false);
+        return this.pageStores.forEach((pageStore) => {
+          if (pageStore.data[entity_identifier]) pageStore.data[entity_identifier].is_favorite = false;
+        });
       case "cycle":
         return (
           this.cycleStore.cycleMap[entity_identifier] &&

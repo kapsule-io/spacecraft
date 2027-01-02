@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "资料库",
+    "trash": "回收站",
+    "collection": "合集",
+    "collections": "合集",
+    "new_collection": "新建合集",
+    "edit_collection": "编辑合集",
+    "delete_collection": "删除合集",
+    "delete_collection_description": "“{name}”将被删除，其中的页面会移至“{target}”。",
+    "collection_name": "合集名称",
+    "collection_name_too_long": "名称最多可包含 {max} 个字符。",
+    "new_page": "新建页面",
+    "new_private_page": "新建私有页面",
+    "new_sub_page": "新建子页面",
+    "move_to_collection": "移至合集",
+    "delete_page_description": "“{name}”将移至回收站，您可以从那里恢复。",
+    "page_create_error": "无法创建页面，请重试。",
+    "page_restored": "页面已恢复。",
+    "recent": "最近",
+    "owner": "所有者",
+    "access": "访问权限",
+    "page_count": "页面数",
+    "last_activity": "最近活动",
+    "sort_by": "排序方式",
+    "deleted": "已删除",
+    "trash_description": "已删除的页面在永久移除之前可以从这里恢复。",
+    "expand": "展开“{name}”",
+    "collapse": "收起“{name}”",
+    "empty": {
+      "private": "没有私有页面",
+      "archived": "没有已归档页面",
+      "collection": "此合集中没有页面",
+      "collections": "未找到合集",
+      "pages": "未找到页面",
+      "trash": "回收站为空"
+    }
+  }
+}

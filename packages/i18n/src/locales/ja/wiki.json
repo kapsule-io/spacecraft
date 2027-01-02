@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "ライブラリ",
+    "trash": "ゴミ箱",
+    "collection": "コレクション",
+    "collections": "コレクション",
+    "new_collection": "新規コレクション",
+    "edit_collection": "コレクションを編集",
+    "delete_collection": "コレクションを削除",
+    "delete_collection_description": "{name}を削除します。含まれるページは{target}に移動します。",
+    "collection_name": "コレクション名",
+    "collection_name_too_long": "名前は{max}文字以内で入力してください。",
+    "new_page": "新規ページ",
+    "new_private_page": "新規の非公開ページ",
+    "new_sub_page": "新規サブページ",
+    "move_to_collection": "コレクションに移動",
+    "delete_page_description": "{name}をゴミ箱に移動します。ゴミ箱から復元できます。",
+    "page_create_error": "ページを作成できませんでした。もう一度お試しください。",
+    "page_restored": "ページを復元しました。",
+    "recent": "最近",
+    "owner": "所有者",
+    "access": "アクセス",
+    "page_count": "ページ数",
+    "last_activity": "最終アクティビティ",
+    "sort_by": "並べ替え",
+    "deleted": "削除日時",
+    "trash_description": "削除したページは、完全に削除されるまでここから復元できます。",
+    "expand": "{name}を展開",
+    "collapse": "{name}を折りたたむ",
+    "empty": {
+      "private": "非公開ページはありません",
+      "archived": "アーカイブされたページはありません",
+      "collection": "このコレクションにページはありません",
+      "collections": "コレクションが見つかりません",
+      "pages": "ページが見つかりません",
+      "trash": "ゴミ箱は空です"
+    }
+  }
+}

@@ -319,6 +319,7 @@ def get_entity_model_and_serializer(entity_type):
     entity_map = {
         "issue": (Issue, IssueRecentVisitSerializer),
         "page": (Page, PageRecentVisitSerializer),
+        "workspace_page": (Page, PageRecentVisitSerializer),
         "project": (Project, ProjectRecentVisitSerializer),
     }
     return entity_map.get(entity_type, (None, None))
@@ -341,7 +342,8 @@ class WorkspaceRecentVisitSerializer(BaseSerializer):
         if entity_model and entity_serializer:
             try:
                 # Resolve like favorites do: only entities the visitor can still access
-                entities = get_favorite_entities(entity_name, obj.user_id, obj.project_id)
+                entity_type = "page" if entity_name == "workspace_page" else entity_name
+                entities = get_favorite_entities(entity_type, obj.user_id, obj.project_id)
                 if entity_name == "issue":
                     # Guests without guest_view_all_features only see the issues they created
                     restricted_guest = ProjectMember.objects.filter(

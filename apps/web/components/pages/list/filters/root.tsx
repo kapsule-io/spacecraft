@@ -15,10 +15,12 @@ type Props = {
   filters: TPageFilters;
   handleFiltersUpdate: <T extends keyof TPageFilters>(filterKey: T, filterValue: TPageFilters[T]) => void;
   memberIds?: string[] | undefined;
+  /** Hidden for a list whose items cannot be favorites. */
+  showFavorites?: boolean;
 };
 
 export const PageFiltersSelection = observer(function PageFiltersSelection(props: Props) {
-  const { filters, handleFiltersUpdate, memberIds } = props;
+  const { filters, handleFiltersUpdate, memberIds, showFavorites = true } = props;
 
   const handleFilters = (key: keyof TPageFilterProps, value: boolean | string | string[]) => {
     const newValues = filters.filters?.[key] ?? [];
@@ -45,18 +47,22 @@ export const PageFiltersSelection = observer(function PageFiltersSelection(props
 
   return (
     <>
-      <MenuCheckboxItem
-        label="Favorites"
-        checked={!!filters.filters?.favorites}
-        onCheckedChange={(checked) =>
-          handleFiltersUpdate("filters", {
-            ...filters.filters,
-            favorites: checked,
-          })
-        }
-      />
+      {showFavorites && (
+        <>
+          <MenuCheckboxItem
+            label="Favorites"
+            checked={!!filters.filters?.favorites}
+            onCheckedChange={(checked) =>
+              handleFiltersUpdate("filters", {
+                ...filters.filters,
+                favorites: checked,
+              })
+            }
+          />
 
-      <MenuSeparator />
+          <MenuSeparator />
+        </>
+      )}
 
       {/* created date */}
       <FilterCreatedDate

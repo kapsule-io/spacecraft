@@ -52,6 +52,16 @@ export const coreRoutes: RouteConfigEntry[] = [
     // ======================================================================
     layout("./(all)/[workspaceSlug]/layout.tsx", [
       // ====================================================================
+      // WIKI APP SECTION
+      // ====================================================================
+      layout("./(all)/[workspaceSlug]/(wiki)/layout.tsx", [
+        route(":workspaceSlug/wiki", "./(all)/[workspaceSlug]/(wiki)/wiki/page.tsx"),
+        route(":workspaceSlug/wiki/library", "./(all)/[workspaceSlug]/(wiki)/wiki/library/page.tsx"),
+        route(":workspaceSlug/wiki/trash", "./(all)/[workspaceSlug]/(wiki)/wiki/trash/page.tsx"),
+        route(":workspaceSlug/wiki/:pageId", "./(all)/[workspaceSlug]/(wiki)/wiki/[pageId]/page.tsx"),
+      ]),
+
+      // ====================================================================
       // PROJECTS APP SECTION - WORKSPACE LEVEL ROUTES
       // ====================================================================
       layout("./(all)/[workspaceSlug]/(projects)/layout.tsx", [

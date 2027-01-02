@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-from plane.db.models import ProjectMember, Page, Project
+from plane.db.models import ProjectMember, Page, Project, WorkspaceMember
 from plane.app.permissions import ROLE
 
 
@@ -15,10 +15,14 @@ MEMBER = ROLE.MEMBER.value
 GUEST = ROLE.GUEST.value
 
 
-class ProjectPagePermission(BasePermission):
+class PagePermission(BasePermission):
     """
     Custom permission to control access to pages within a workspace
     based on user roles, page visibility (public/private), and feature flags.
+
+    Where the pages live is left to the subclasses: which pages the URL reaches
+    (``_get_page``), which membership gives the role (``_get_member_role``) and
+    whether guests see the pages of others (``_guests_see_all_pages``).
     """
 
     def has_permission(self, request, view):
@@ -39,18 +43,7 @@ class ProjectPagePermission(BasePermission):
             return False
 
         if page_id:
-            # Scope the page to the project in the URL. Resolving the page by
-            # workspace + page_id alone allowed a member of one project to read
-            # pages belonging to another project in the same workspace
-            # (GHSA-g49r / GHSA-ghcr). Require an *active* ProjectPage link (both
-            # conditions on the same relation so they match one row) so a page
-            # removed from the project (soft-deleted link) is also denied.
-            page = Page.objects.filter(
-                id=page_id,
-                workspace__slug=slug,
-                project_pages__project_id=project_id,
-                project_pages__deleted_at__isnull=True,
-            ).first()
+            page = self._get_page(slug, project_id, page_id)
             if page is None:
                 return False
 
@@ -58,9 +51,7 @@ class ProjectPagePermission(BasePermission):
             if page.owned_by_id == user_id:
                 return True
 
-            # Guests can only access pages they own unless the project enables
-            # guest_view_all_features.
-            if role == GUEST and not Project.objects.filter(pk=project_id, guest_view_all_features=True).exists():
+            if role == GUEST and not self._guests_see_all_pages(project_id):
                 return False
 
             # Handle private page access
@@ -70,27 +61,30 @@ class ProjectPagePermission(BasePermission):
         # Handle public page access
         return self._has_public_page_action_access(request, role)
 
-    def _check_project_member_access(self, request, slug, project_id):
+    def _get_page(self, slug, project_id, page_id):
         """
-        Check if the user is a project member.
+        The page in the URL, or None when it does not live where the URL says.
         """
-        return (
-            ProjectMember.objects.filter(
-                member=request.user,
-                workspace__slug=slug,
-                is_active=True,
-                project_id=project_id,
-            )
-            .values_list("role", flat=True)
-            .first()
-        )
+        raise NotImplementedError
+
+    def _get_member_role(self, request, slug, project_id):
+        """
+        The user's role where the pages live, or None when they are not a member.
+        """
+        raise NotImplementedError
+
+    def _guests_see_all_pages(self, project_id):
+        """
+        Whether guests can access the pages they do not own.
+        """
+        return False
 
     def _check_access_and_get_role(self, request, slug, project_id):
         """
         Hook for extended access checking
         Returns: True (allow), False (deny), None (continue with normal flow)
         """
-        role = self._check_project_member_access(request, slug, project_id)
+        role = self._get_member_role(request, slug, project_id)
         if not role:
             return False, None
         return True, role
@@ -102,7 +96,7 @@ class ProjectPagePermission(BasePermission):
         # Base implementation: only owner can access private pages
         return False
 
-    def _check_project_action_access(self, request, role):
+    def _check_action_access(self, request, role):
         method = request.method
 
         # Only admins can create (POST) pages
@@ -137,7 +131,51 @@ class ProjectPagePermission(BasePermission):
         Check if the user has permission to access a public page
         and can perform operations on the page.
         """
-        project_member_exists = self._check_project_action_access(request, role)
-        if not project_member_exists:
-            return False
-        return True
+        return self._check_action_access(request, role)
+
+
+class ProjectPagePermission(PagePermission):
+    """Access to the pages of the project in the URL."""
+
+    def _get_page(self, slug, project_id, page_id):
+        # Scope the page to the project in the URL. Resolving the page by
+        # workspace + page_id alone allowed a member of one project to read
+        # pages belonging to another project in the same workspace
+        # (GHSA-g49r / GHSA-ghcr). Require an *active* ProjectPage link (both
+        # conditions on the same relation so they match one row) so a page
+        # removed from the project (soft-deleted link) is also denied.
+        return Page.objects.filter(
+            id=page_id,
+            workspace__slug=slug,
+            project_pages__project_id=project_id,
+            project_pages__deleted_at__isnull=True,
+        ).first()
+
+    def _get_member_role(self, request, slug, project_id):
+        return (
+            ProjectMember.objects.filter(
+                member=request.user,
+                workspace__slug=slug,
+                is_active=True,
+                project_id=project_id,
+            )
+            .values_list("role", flat=True)
+            .first()
+        )
+
+    def _guests_see_all_pages(self, project_id):
+        return Project.objects.filter(pk=project_id, guest_view_all_features=True).exists()
+
+
+class WorkspacePagePermission(PagePermission):
+    """Access to the pages of the workspace wiki."""
+
+    def _get_page(self, slug, project_id, page_id):
+        return Page.objects.filter(id=page_id, workspace__slug=slug, is_global=True).first()
+
+    def _get_member_role(self, request, slug, project_id):
+        return (
+            WorkspaceMember.objects.filter(member=request.user, workspace__slug=slug, is_active=True)
+            .values_list("role", flat=True)
+            .first()
+        )

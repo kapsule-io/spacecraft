@@ -219,11 +219,22 @@ class GlobalSearchEndpoint(BaseAPIView):
 
             pages = pages.annotate(project_id=Subquery(project_subquery)).filter(project_id=project_id)
 
-        return (
+        results = list(
             pages.order_by("-created_at")
             .distinct()
             .values("name", "id", "project_ids", "project_identifiers", "workspace__slug")
         )
+        if workspace_search == "false" and project_id:
+            return results
+
+        # Wiki pages belong to the workspace, not to a project
+        wiki_pages = (
+            Page.wiki_pages_visible_to(self.request.user.id)
+            .filter(q, workspace__slug=slug)
+            .order_by("-created_at")
+            .values("name", "id", "workspace__slug")
+        )
+        return results + [{**page, "project_ids": [], "project_identifiers": []} for page in wiki_pages]
 
     def filter_views(self, query, slug, project_id, workspace_search):
         fields = ["name"]
@@ -772,21 +783,25 @@ class SearchEndpoint(BaseAPIView):
                         for field in fields:
                             q |= Q(**{f"{field}__icontains": query})
 
+                    # Global pages reached through a project, and those of the wiki
+                    project_pages = Page.objects.filter(
+                        Q(projects__project_projectmember__role__gt=ROLE.GUEST.value)
+                        | Q(projects__guest_view_all_features=True)
+                        | Q(owned_by=self.request.user),
+                        projects__project_projectmember__member=self.request.user,
+                        projects__project_projectmember__is_active=True,
+                        projects__project_projectmember__deleted_at__isnull=True,
+                        is_global=True,
+                    )
+                    wiki_pages = Page.wiki_pages_visible_to(self.request.user.id)
                     pages = (
                         Page.objects.filter(
                             q,
-                            Q(projects__project_projectmember__role__gt=ROLE.GUEST.value)
-                            | Q(projects__guest_view_all_features=True)
-                            | Q(owned_by=self.request.user),
-                            projects__project_projectmember__member=self.request.user,
-                            projects__project_projectmember__is_active=True,
-                            projects__project_projectmember__deleted_at__isnull=True,
+                            Q(pk__in=project_pages.values("pk")) | Q(pk__in=wiki_pages.values("pk")),
                             workspace__slug=slug,
-                            access=0,
-                            is_global=True,
+                            access=Page.PUBLIC_ACCESS,
                         )
                         .order_by("-created_at")
-                        .distinct()
                         .values(
                             "name",
                             "id",

@@ -38,8 +38,8 @@ export class UserService extends APIService {
   }
 
   /**
-   * Asks Django whether the cookie's user may open a page, and returns the page's project, whether the user
-   * may only read it, and whether it is locked or archived. Rejects (404) when they may not open it. Both ids go
+   * Asks Django whether the cookie's user may open a page, and returns the page's project (null for a page of the
+   * workspace wiki), whether the user may only read it, and whether it is locked or archived. Rejects (404) when they may not open it. Both ids go
    * into the URL path: the slug is encoded, and the page id must be a UUID.
    */
   async getPageAccess(
@@ -47,7 +47,7 @@ export class UserService extends APIService {
     workspaceSlug: string,
     pageId: string,
     action: "view" | "edit" = "view"
-  ): Promise<{ project_id: string; read_only?: boolean; frozen?: boolean }> {
+  ): Promise<{ project_id: string | null; read_only?: boolean; frozen?: boolean }> {
     if (
       typeof workspaceSlug !== "string" ||
       !WORKSPACE_SLUG_PATTERN.test(workspaceSlug) ||

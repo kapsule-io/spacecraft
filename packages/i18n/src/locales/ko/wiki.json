@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "라이브러리",
+    "trash": "휴지통",
+    "collection": "컬렉션",
+    "collections": "컬렉션",
+    "new_collection": "새 컬렉션",
+    "edit_collection": "컬렉션 편집",
+    "delete_collection": "컬렉션 삭제",
+    "delete_collection_description": "{name} 컬렉션이 삭제됩니다. 포함된 페이지는 {target} 컬렉션으로 이동합니다.",
+    "collection_name": "컬렉션 이름",
+    "collection_name_too_long": "이름은 최대 {max}자까지 입력할 수 있습니다.",
+    "new_page": "새 페이지",
+    "new_private_page": "새 비공개 페이지",
+    "new_sub_page": "새 하위 페이지",
+    "move_to_collection": "컬렉션으로 이동",
+    "delete_page_description": "{name} 페이지가 휴지통으로 이동합니다. 휴지통에서 복원할 수 있습니다.",
+    "page_create_error": "페이지를 만들 수 없습니다. 다시 시도해 주세요.",
+    "page_restored": "페이지가 복원되었습니다.",
+    "recent": "최근",
+    "owner": "소유자",
+    "access": "액세스",
+    "page_count": "페이지 수",
+    "last_activity": "마지막 활동",
+    "sort_by": "정렬 기준",
+    "deleted": "삭제됨",
+    "trash_description": "삭제된 페이지는 영구적으로 제거될 때까지 여기에서 복원할 수 있습니다.",
+    "expand": "{name} 펼치기",
+    "collapse": "{name} 접기",
+    "empty": {
+      "private": "비공개 페이지 없음",
+      "archived": "보관된 페이지 없음",
+      "collection": "이 컬렉션에 페이지가 없습니다",
+      "collections": "컬렉션을 찾을 수 없습니다",
+      "pages": "페이지를 찾을 수 없습니다",
+      "trash": "휴지통이 비어 있습니다"
+    }
+  }
+}

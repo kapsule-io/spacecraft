@@ -172,8 +172,12 @@ from .page.base import (
     PageFavoriteViewSet,
     PagesDescriptionViewSet,
     PageDuplicateEndpoint,
+    WorkspacePageViewSet,
+    WorkspacePagesDescriptionViewSet,
+    WorkspacePageDuplicateEndpoint,
 )
-from .page.version import PageVersionEndpoint
+from .page.version import PageVersionEndpoint, WorkspacePageVersionEndpoint
+from .page.wiki import PageCollectionViewSet, WorkspacePageTrashViewSet
 from .page.live import PageLiveAccessEndpoint
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint

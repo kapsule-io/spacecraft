@@ -1,0 +1,39 @@
+{
+  "wiki": {
+    "library": "Bibliothèque",
+    "trash": "Corbeille",
+    "collection": "Collection",
+    "collections": "Collections",
+    "new_collection": "Nouvelle collection",
+    "edit_collection": "Modifier la collection",
+    "delete_collection": "Supprimer la collection",
+    "delete_collection_description": "{name} sera supprimée. Ses pages seront déplacées vers {target}.",
+    "collection_name": "Nom de la collection",
+    "collection_name_too_long": "Le nom peut comporter au maximum {max} caractères.",
+    "new_page": "Nouvelle page",
+    "new_private_page": "Nouvelle page privée",
+    "new_sub_page": "Nouvelle sous-page",
+    "move_to_collection": "Déplacer vers une collection",
+    "delete_page_description": "{name} sera placée dans la corbeille. Vous pourrez la restaurer depuis celle-ci.",
+    "page_create_error": "La page n'a pas pu être créée. Veuillez réessayer.",
+    "page_restored": "Page restaurée.",
+    "recent": "Récentes",
+    "owner": "Propriétaire",
+    "access": "Accès",
+    "page_count": "Nombre de pages",
+    "last_activity": "Dernière activité",
+    "sort_by": "Trier par",
+    "deleted": "Supprimée",
+    "trash_description": "Les pages supprimées peuvent être restaurées ici jusqu'à leur suppression définitive.",
+    "expand": "Développer {name}",
+    "collapse": "Réduire {name}",
+    "empty": {
+      "private": "Aucune page privée",
+      "archived": "Aucune page archivée",
+      "collection": "Aucune page dans cette collection",
+      "collections": "Aucune collection trouvée",
+      "pages": "Aucune page trouvée",
+      "trash": "La corbeille est vide"
+    }
+  }
+}
