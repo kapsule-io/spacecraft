@@ -52,6 +52,7 @@ export const WikiLibraryRoot = observer(function WikiLibraryRoot() {
     { key: "favorites", text: t("favorites") },
     { key: "private", text: t("common.access.private") },
   ];
+  const openCollectionId = searchParams.get("collection");
   const activeTab = tabs.find((tab) => tab.key === searchParams.get("tab"))?.key ?? "collections";
 
   // a search belongs to the visit of the library it was typed in
@@ -121,7 +122,7 @@ export const WikiLibraryRoot = observer(function WikiLibraryRoot() {
       </div>
       <div className="min-h-0 flex-1 overflow-auto">
         {activeTab === "collections" ? (
-          <CollectionsTable openCollectionId={searchParams.get("collection")} />
+          <CollectionsTable key={openCollectionId} openCollectionId={openCollectionId} />
         ) : (
           <WikiPagesList tab={activeTab} />
         )}

@@ -82,6 +82,7 @@ const CollectionForm = observer(function CollectionForm({ collection, onClose }:
       onClose();
     } catch {
       setToast({ type: "error", title: t("error"), message: t("something_went_wrong") });
+    } finally {
       setIsSubmitting(false);
     }
   };

@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // plane imports
@@ -21,13 +21,13 @@ import { usePageCollection } from "@/hooks/store/use-page-collection";
 import { COLLECTION_COLUMNS, CollectionRow } from "./collection-row";
 
 type Props = {
-  /** Opened from a link to that collection. */
+  /** Open at first, from a link to that collection. Key the table by it so that another link opens its own. */
   openCollectionId: string | null;
 };
 
 export const CollectionsTable = observer(function CollectionsTable({ openCollectionId }: Props) {
   // states
-  const [openIds, setOpenIds] = useState<string[]>([]);
+  const [openIds, setOpenIds] = useState<string[]>(openCollectionId ? [openCollectionId] : []);
   // router
   const { workspaceSlug } = useParams();
   // plane hooks
@@ -40,10 +40,6 @@ export const CollectionsTable = observer(function CollectionsTable({ openCollect
   const collections = getFilteredCollections();
   // dragging writes the manual order, so the whole list has to be displayed in that order
   const isReorderable = sort.key === "manual" && sort.order === "asc" && !filters.searchQuery && collections.length > 1;
-
-  useEffect(() => {
-    if (openCollectionId) setOpenIds((prev) => (prev.includes(openCollectionId) ? prev : [...prev, openCollectionId]));
-  }, [openCollectionId]);
 
   const handleReorder = async (collectionId: string, orderedIds: string[]) => {
     try {
