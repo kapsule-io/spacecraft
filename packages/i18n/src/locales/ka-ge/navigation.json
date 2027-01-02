@@ -15,6 +15,10 @@
     "cycles": "ციკლები",
     "modules": "მოდულები",
     "intake": "Intake",
-    "drafts": "მონახაზები"
+    "drafts": "მონახაზები",
+    "app_rail": {
+      "icon_only": "მხოლოდ ხატულა",
+      "icon_with_name": "ხატულა სახელით"
+    }
   }
 }

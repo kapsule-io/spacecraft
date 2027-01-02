@@ -15,6 +15,10 @@
     "cycles": "Cykler",
     "modules": "Moduler",
     "intake": "Intake",
-    "drafts": "Utkast"
+    "drafts": "Utkast",
+    "app_rail": {
+      "icon_only": "Endast ikon",
+      "icon_with_name": "Ikon med namn"
+    }
   }
 }

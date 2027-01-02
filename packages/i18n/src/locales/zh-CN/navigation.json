@@ -15,6 +15,10 @@
     "cycles": "周期",
     "modules": "模块",
     "intake": "收集",
-    "drafts": "草稿"
+    "drafts": "草稿",
+    "app_rail": {
+      "icon_only": "仅图标",
+      "icon_with_name": "图标和名称"
+    }
   }
 }

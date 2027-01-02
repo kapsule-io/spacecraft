@@ -15,6 +15,10 @@
     "cycles": "Cykle",
     "modules": "Moduły",
     "intake": "Zgłoszenia",
-    "drafts": "Szkice"
+    "drafts": "Szkice",
+    "app_rail": {
+      "icon_only": "Tylko ikona",
+      "icon_with_name": "Ikona z nazwą"
+    }
   }
 }

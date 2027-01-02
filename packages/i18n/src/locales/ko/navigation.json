@@ -15,6 +15,10 @@
     "cycles": "주기",
     "modules": "모듈",
     "intake": "접수",
-    "drafts": "초안"
+    "drafts": "초안",
+    "app_rail": {
+      "icon_only": "아이콘만",
+      "icon_with_name": "아이콘과 이름"
+    }
   }
 }

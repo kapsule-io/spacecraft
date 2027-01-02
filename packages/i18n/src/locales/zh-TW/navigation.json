@@ -15,6 +15,10 @@
     "cycles": "週期",
     "modules": "模組",
     "intake": "接收",
-    "drafts": "草稿"
+    "drafts": "草稿",
+    "app_rail": {
+      "icon_only": "僅圖示",
+      "icon_with_name": "圖示和名稱"
+    }
   }
 }

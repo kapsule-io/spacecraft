@@ -15,6 +15,10 @@
     "cycles": "Cicluri",
     "modules": "Module",
     "intake": "Cereri",
-    "drafts": "Schițe"
+    "drafts": "Schițe",
+    "app_rail": {
+      "icon_only": "Doar pictogramă",
+      "icon_with_name": "Pictogramă cu nume"
+    }
   }
 }

@@ -15,6 +15,10 @@
     "cycles": "Цикли",
     "modules": "Модули",
     "intake": "Intake",
-    "drafts": "Чернови"
+    "drafts": "Чернови",
+    "app_rail": {
+      "icon_only": "Само икона",
+      "icon_with_name": "Икона с име"
+    }
   }
 }
