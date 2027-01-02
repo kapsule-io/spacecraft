@@ -9,4 +9,10 @@ from .github import (
     GithubIssueSync,
     GithubCommentSync,
 )
+from .pull_request import (
+    IntegrationDelivery,
+    PullRequestEvent,
+    PullRequestLink,
+    PullRequestStateMapping,
+)
 from .slack import SlackProjectSync

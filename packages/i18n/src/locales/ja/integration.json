@@ -12,12 +12,31 @@
     "disconnect": "接続を解除",
     "disconnecting": "接続を解除しています",
     "disconnect_title": "{provider}との接続を解除しますか？",
-    "disconnect_description": "{account}とこのワークスペースとの連携が解除されます。アプリは{provider}にインストールされたままです。{provider}で削除できます。",
+    "disconnect_description": "{account}とこのワークスペースとの連携が解除されます。プルリクエスト用に選択したステータスは削除されます。アプリは{provider}にインストールされたままです。{provider}で削除できます。",
     "disconnect_error": "アカウントの接続を解除できませんでした。もう一度お試しください。",
     "back": "インテグレーションに戻る",
     "load_error": "読み込めませんでした。ページを更新してください。",
     "github": {
       "description": "GitHubの組織をこのワークスペースに連携します。"
+    },
+    "state_mappings": {
+      "title": "プルリクエストのステータス",
+      "description": "プルリクエストは、タイトルまたはブランチに記載された作業項目（{example}など）のステータスを変更します。",
+      "add": "プロジェクトを追加",
+      "select_project": "プロジェクトを選択",
+      "empty_title": "プロジェクトはまだありません",
+      "empty_description": "プルリクエストは記載された作業項目にリンクされますが、ステータスは変わりません。",
+      "no_change": "変更なし",
+      "events": {
+        "draft": "下書き",
+        "opened": "オープン",
+        "review_requested": "レビュー依頼済み",
+        "merged": "マージ済み",
+        "closed": "マージせずにクローズ"
+      },
+      "delete_title": "{project}の作業項目のステータス変更を停止しますか？",
+      "delete_description": "プルリクエストは引き続き作業項目にリンクされます。",
+      "save_error": "ステータスを保存できませんでした。もう一度お試しください。"
     },
     "errors": {
       "access_denied": "{provider}でアクセスが拒否されました。何も接続されていません。",
@@ -40,6 +59,10 @@
       "client_secret_hint": "GitHub Appの設定で生成してください。",
       "callback_url": "コールバックURLとセットアップURL",
       "callback_url_hint": "このアドレスをGitHub Appの両方の欄に貼り付けてください。",
+      "webhook_url": "Webhook URL",
+      "webhook_url_hint": "GitHub AppのWebhookを有効にして、このアドレスを貼り付けてください。",
+      "webhook_secret": "Webhookシークレット",
+      "webhook_secret_hint": "長いランダムな値を決めて、GitHub Appにも入力してください。",
       "saved": "GitHubインテグレーションを設定しました。ワークスペースを接続できます。"
     }
   }

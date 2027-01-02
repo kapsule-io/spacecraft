@@ -22,6 +22,17 @@ export type TWorkspaceIntegration = {
   connection: TWorkspaceIntegrationConnection | null;
 };
 
+/** What happens to a pull request that a project can map to a state. */
+export type TPullRequestEvent = "draft" | "opened" | "review_requested" | "merged" | "closed";
+
+/** The state ids a project gives its work items by event. An event left out keeps the state as it is. */
+export type TPullRequestStates = Partial<Record<TPullRequestEvent, string>>;
+
+export type TProjectStateMapping = {
+  project_id: string;
+  states: TPullRequestStates;
+};
+
 // slack integration
 export interface ISlackIntegration {
   id: string;

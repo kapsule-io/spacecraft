@@ -12,12 +12,31 @@
     "disconnect": "Desconectar",
     "disconnecting": "Desconectando",
     "disconnect_title": "¿Desconectar {provider}?",
-    "disconnect_description": "{account} dejará de estar vinculada a este espacio de trabajo. La aplicación sigue instalada en {provider}, donde puede eliminarla.",
+    "disconnect_description": "{account} dejará de estar vinculada a este espacio de trabajo. Se eliminan los estados elegidos para las pull requests. La aplicación sigue instalada en {provider}, donde puede eliminarla.",
     "disconnect_error": "No se pudo desconectar la cuenta. Inténtelo de nuevo.",
     "back": "Volver a las integraciones",
     "load_error": "No se pudo cargar. Actualice la página.",
     "github": {
       "description": "Vincule una organización de GitHub a este espacio de trabajo."
+    },
+    "state_mappings": {
+      "title": "Estados de las pull requests",
+      "description": "Una pull request mueve los elementos de trabajo citados en su título o su rama, como {example}.",
+      "add": "Añadir un proyecto",
+      "select_project": "Elegir un proyecto",
+      "empty_title": "Todavía no hay ningún proyecto",
+      "empty_description": "Las pull requests se vinculan a los elementos de trabajo que citan, pero los estados no cambian.",
+      "no_change": "Sin cambios",
+      "events": {
+        "draft": "Borrador",
+        "opened": "Abierta",
+        "review_requested": "Revisión solicitada",
+        "merged": "Fusionada",
+        "closed": "Cerrada sin fusionar"
+      },
+      "delete_title": "¿Dejar de mover los elementos de trabajo de {project}?",
+      "delete_description": "Las pull requests seguirán vinculadas a ellos.",
+      "save_error": "No se pudieron guardar los estados. Inténtelo de nuevo."
     },
     "errors": {
       "access_denied": "Ha rechazado el acceso en {provider}. No se ha conectado nada.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Genérelo en la configuración de su GitHub App.",
       "callback_url": "URL de retorno y URL de configuración",
       "callback_url_hint": "Pegue esta dirección en los dos campos de su GitHub App.",
+      "webhook_url": "URL del webhook",
+      "webhook_url_hint": "Active el webhook de su GitHub App y pegue en él esta dirección.",
+      "webhook_secret": "Secreto del webhook",
+      "webhook_secret_hint": "Elija un valor aleatorio largo e introdúzcalo también en su GitHub App.",
       "saved": "La integración con GitHub está configurada. Ya puede conectar un espacio de trabajo."
     }
   }

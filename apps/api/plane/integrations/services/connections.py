@@ -48,6 +48,11 @@ def connect_workspace(workspace, provider: IntegrationProvider, account: Connect
         raise IntegrationError("already_connected") from None
 
 
+def disconnect(connection: WorkspaceIntegration):
+    """Forget the account. Its state mappings go with it, the links on the work items stay."""
+    connection.delete()
+
+
 def _get_or_create_bot(workspace, provider):
     """The user that signs what the provider changes. A workspace keeps it across connections."""
     username = f"bot_{provider.key}_{workspace.id}"

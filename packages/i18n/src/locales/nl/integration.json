@@ -12,12 +12,31 @@
     "disconnect": "Verbinding verbreken",
     "disconnecting": "Verbinding wordt verbroken",
     "disconnect_title": "Verbinding met {provider} verbreken?",
-    "disconnect_description": "{account} is dan niet meer aan deze werkruimte gekoppeld. De app blijft geïnstalleerd op {provider}, waar u deze kunt verwijderen.",
+    "disconnect_description": "{account} is dan niet meer aan deze werkruimte gekoppeld. De statussen die voor pull requests zijn gekozen, worden verwijderd. De app blijft geïnstalleerd op {provider}, waar u deze kunt verwijderen.",
     "disconnect_error": "De verbinding met het account kon niet worden verbroken. Probeer het opnieuw.",
     "back": "Terug naar integraties",
     "load_error": "Het laden is mislukt. Vernieuw de pagina.",
     "github": {
       "description": "Koppel een GitHub-organisatie aan deze werkruimte."
+    },
+    "state_mappings": {
+      "title": "Statussen van pull requests",
+      "description": "Een pull request verplaatst de werkitems die in de titel of branch worden genoemd, zoals {example}.",
+      "add": "Project toevoegen",
+      "select_project": "Kies een project",
+      "empty_title": "Nog geen project",
+      "empty_description": "Pull requests worden gekoppeld aan de werkitems die ze noemen, maar de statussen veranderen niet.",
+      "no_change": "Geen wijziging",
+      "events": {
+        "draft": "Concept",
+        "opened": "Geopend",
+        "review_requested": "Review gevraagd",
+        "merged": "Samengevoegd",
+        "closed": "Gesloten zonder samenvoegen"
+      },
+      "delete_title": "De werkitems van {project} niet meer verplaatsen?",
+      "delete_description": "Pull requests blijven eraan gekoppeld worden.",
+      "save_error": "De statussen konden niet worden opgeslagen. Probeer het opnieuw."
     },
     "errors": {
       "access_denied": "U hebt de toegang op {provider} geweigerd. Er is niets verbonden.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Genereer dit in de instellingen van uw GitHub App.",
       "callback_url": "Callback-URL en setup-URL",
       "callback_url_hint": "Plak dit adres in beide velden van uw GitHub App.",
+      "webhook_url": "Webhook-URL",
+      "webhook_url_hint": "Activeer de webhook van uw GitHub App en plak dit adres daarin.",
+      "webhook_secret": "Webhookgeheim",
+      "webhook_secret_hint": "Kies een lange willekeurige waarde en vul deze ook in uw GitHub App in.",
       "saved": "De GitHub-integratie is geconfigureerd. U kunt nu een werkruimte verbinden."
     }
   }

@@ -115,6 +115,12 @@ github_app_config_variables = [
         "category": "GITHUB_APP",
         "is_encrypted": True,
     },
+    {
+        "key": "GITHUB_APP_WEBHOOK_SECRET",
+        "value": os.environ.get("GITHUB_APP_WEBHOOK_SECRET", ""),
+        "category": "GITHUB_APP",
+        "is_encrypted": True,
+    },
 ]
 
 gitlab_config_variables = [

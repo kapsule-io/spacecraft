@@ -12,12 +12,31 @@
     "disconnect": "Bağlantıyı kes",
     "disconnecting": "Bağlantı kesiliyor",
     "disconnect_title": "{provider} bağlantısı kesilsin mi?",
-    "disconnect_description": "{account} artık bu çalışma alanına bağlı olmayacak. Uygulama {provider} üzerinde yüklü kalır; oradan kaldırabilirsiniz.",
+    "disconnect_description": "{account} artık bu çalışma alanına bağlı olmayacak. Pull request'ler için seçilen durumlar silinir. Uygulama {provider} üzerinde yüklü kalır; oradan kaldırabilirsiniz.",
     "disconnect_error": "Hesabın bağlantısı kesilemedi. Lütfen tekrar deneyin.",
     "back": "Entegrasyonlara dön",
     "load_error": "Yüklenemedi. Lütfen sayfayı yenileyin.",
     "github": {
       "description": "Bir GitHub kuruluşunu bu çalışma alanına bağlayın."
+    },
+    "state_mappings": {
+      "title": "Pull request durumları",
+      "description": "Bir pull request, başlığında veya dalında adı geçen iş öğelerini taşır; örneğin {example}.",
+      "add": "Proje ekle",
+      "select_project": "Proje seçin",
+      "empty_title": "Henüz proje yok",
+      "empty_description": "Pull request'ler adını andıkları iş öğelerine bağlanır, ancak durumlar değişmez.",
+      "no_change": "Değişiklik yok",
+      "events": {
+        "draft": "Taslak",
+        "opened": "Açıldı",
+        "review_requested": "İnceleme istendi",
+        "merged": "Birleştirildi",
+        "closed": "Birleştirilmeden kapatıldı"
+      },
+      "delete_title": "{project} iş öğeleri artık taşınmasın mı?",
+      "delete_description": "Pull request'ler bunlara bağlanmaya devam eder.",
+      "save_error": "Durumlar kaydedilemedi. Lütfen tekrar deneyin."
     },
     "errors": {
       "access_denied": "{provider} üzerinde erişimi reddettiniz. Hiçbir şey bağlanmadı.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "GitHub App ayarlarınızda oluşturun.",
       "callback_url": "Geri çağırma URL'si ve kurulum URL'si",
       "callback_url_hint": "Bu adresi GitHub App içindeki iki alana da yapıştırın.",
+      "webhook_url": "Webhook URL'si",
+      "webhook_url_hint": "GitHub App içindeki webhook'u etkinleştirin ve bu adresi oraya yapıştırın.",
+      "webhook_secret": "Webhook gizli anahtarı",
+      "webhook_secret_hint": "Uzun ve rastgele bir değer seçin ve bunu GitHub App içine de girin.",
       "saved": "GitHub entegrasyonu yapılandırıldı. Artık bir çalışma alanı bağlayabilirsiniz."
     }
   }

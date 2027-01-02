@@ -5,6 +5,8 @@
 # Python imports
 import base64
 import hashlib
+import hmac
+import json
 import os
 import secrets
 from urllib.parse import quote, urlencode
@@ -12,7 +14,8 @@ from urllib.parse import quote, urlencode
 # Module imports
 from plane.integrations.exceptions import IntegrationError
 from plane.integrations.github.client import GitHubClient
-from plane.integrations.provider import ConnectedAccount, IntegrationProvider, Redirection
+from plane.integrations.github.events import translate
+from plane.integrations.provider import ConnectedAccount, IntegrationProvider, Redirection, SignedEvent
 from plane.license.utils.instance_value import get_configuration_value
 
 AUTHORIZE_URL = "https://github.com/login/oauth/authorize"
@@ -41,7 +44,7 @@ class GitHubProvider(IntegrationProvider):
         self.client = client or GitHubClient()
 
     def is_configured(self):
-        return all(self._credentials())
+        return all(self._credentials()) and bool(self._webhook_secret())
 
     def begin_connection(self, state, redirect_uri):
         return self._authorize(state, redirect_uri)
@@ -68,6 +71,29 @@ class GitHubProvider(IntegrationProvider):
         if len(installations) == 1:
             return self._account(installations[0])
         return self._install(state)
+
+    def read_event(self, headers, body):
+        secret = self._webhook_secret()
+        # Anyone can sign with an empty secret
+        if not secret:
+            raise IntegrationError("not_configured")
+        expected = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+        # Compared as bytes: a header can hold characters that compare_digest refuses in a str
+        if not hmac.compare_digest(expected.encode(), headers.get("X-Hub-Signature-256", "").encode()):
+            raise IntegrationError("invalid_signature")
+
+        delivery_id = headers.get("X-GitHub-Delivery")
+        name = headers.get("X-GitHub-Event")
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            payload = None
+        if not delivery_id or not name or not isinstance(payload, dict):
+            raise IntegrationError("invalid_payload")
+        return SignedEvent(delivery_id=delivery_id, name=name, payload=payload)
+
+    def translate_event(self, name, payload):
+        return translate(name, payload)
 
     def _resume_from_installation(self, params, state, redirect_uri):
         installation_id = params.get("installation_id")
@@ -99,12 +125,15 @@ class GitHubProvider(IntegrationProvider):
         return Redirection(url=f"https://github.com/apps/{quote(app_name, safe='')}/installations/new?{query}")
 
     def _credentials(self):
-        return get_configuration_value(
-            [
-                {"key": key, "default": os.environ.get(key, "")}
-                for key in ("GITHUB_APP_NAME", "GITHUB_APP_CLIENT_ID", "GITHUB_APP_CLIENT_SECRET")
-            ]
-        )
+        return self._configuration("GITHUB_APP_NAME", "GITHUB_APP_CLIENT_ID", "GITHUB_APP_CLIENT_SECRET")
+
+    def _webhook_secret(self):
+        """Empty when there is none, or when it can no longer be decrypted."""
+        (secret,) = self._configuration("GITHUB_APP_WEBHOOK_SECRET")
+        return secret
+
+    def _configuration(self, *keys):
+        return get_configuration_value([{"key": key, "default": os.environ.get(key, "")} for key in keys])
 
     def _account(self, installation):
         account = installation.get("account") or {}

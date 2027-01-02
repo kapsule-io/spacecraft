@@ -12,12 +12,31 @@
     "disconnect": "Odpojiť",
     "disconnecting": "Odpájanie",
     "disconnect_title": "Odpojiť {provider}?",
-    "disconnect_description": "{account} už nebude prepojený s týmto pracovným priestorom. Aplikácia zostane nainštalovaná na {provider}, kde ju môžete odstrániť.",
+    "disconnect_description": "{account} už nebude prepojený s týmto pracovným priestorom. Stavy zvolené pre pull requesty sa odstránia. Aplikácia zostane nainštalovaná na {provider}, kde ju môžete odstrániť.",
     "disconnect_error": "Účet sa nepodarilo odpojiť. Skúste to prosím znova.",
     "back": "Späť na integrácie",
     "load_error": "Načítanie zlyhalo. Obnovte prosím stránku.",
     "github": {
       "description": "Prepojte organizáciu GitHub s týmto pracovným priestorom."
+    },
+    "state_mappings": {
+      "title": "Stavy pull requestov",
+      "description": "Pull request presúva pracovné položky uvedené v jeho názve alebo vetve, napríklad {example}.",
+      "add": "Pridať projekt",
+      "select_project": "Vyberte projekt",
+      "empty_title": "Zatiaľ žiadny projekt",
+      "empty_description": "Pull requesty sa prepájajú s pracovnými položkami, ktoré uvádzajú, ale stavy sa nemenia.",
+      "no_change": "Bez zmeny",
+      "events": {
+        "draft": "Koncept",
+        "opened": "Otvorený",
+        "review_requested": "Vyžiadaná revízia",
+        "merged": "Zlúčený",
+        "closed": "Zatvorený bez zlúčenia"
+      },
+      "delete_title": "Prestať presúvať pracovné položky projektu {project}?",
+      "delete_description": "Pull requesty s nimi budú naďalej prepájané.",
+      "save_error": "Stavy sa nepodarilo uložiť. Skúste to prosím znova."
     },
     "errors": {
       "access_denied": "Odmietli ste prístup na {provider}. Nič nebolo pripojené.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Vygenerujte ho v nastaveniach svojej GitHub App.",
       "callback_url": "Adresa URL spätného volania a adresa URL nastavenia",
       "callback_url_hint": "Vložte túto adresu do oboch polí svojej GitHub App.",
+      "webhook_url": "URL webhooku",
+      "webhook_url_hint": "Aktivujte webhook svojej GitHub App a vložte doň túto adresu.",
+      "webhook_secret": "Tajný kľúč webhooku",
+      "webhook_secret_hint": "Zvoľte dlhú náhodnú hodnotu a zadajte ju aj do svojej GitHub App.",
       "saved": "Integrácia GitHub je nakonfigurovaná. Teraz môžete pripojiť pracovný priestor."
     }
   }

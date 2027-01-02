@@ -20,10 +20,11 @@ from uuid import uuid4
 from plane.bgtasks.cleanup_task import (
     delete_api_logs,
     delete_email_notification_logs,
+    delete_integration_deliveries,
     delete_webhook_logs,
     process_cleanup_task,
 )
-from plane.db.models import APIActivityLog, EmailNotificationLog, WebhookLog
+from plane.db.models import APIActivityLog, EmailNotificationLog, IntegrationDelivery, WebhookLog
 from plane.tests.factories import UserFactory, WorkspaceFactory
 
 
@@ -80,6 +81,23 @@ class TestDeleteApiLogs:
         delete_api_logs()
 
         assert APIActivityLog.all_objects.filter(pk=recent.pk).exists()
+
+
+@pytest.mark.unit
+@pytest.mark.django_db
+class TestDeleteIntegrationDeliveries:
+    def test_only_expired_deliveries_are_hard_deleted(self):
+        retention_days = settings.INTEGRATION_DELIVERY_RETENTION_DAYS
+        expired, recent = (
+            IntegrationDelivery.objects.create(provider="github", delivery_id=str(uuid4()), event="ping")
+            for _ in range(2)
+        )
+        for delivery, age in ((expired, retention_days + 1), (recent, retention_days - 1)):
+            IntegrationDelivery.objects.filter(pk=delivery.pk).update(created_at=timezone.now() - timedelta(days=age))
+
+        delete_integration_deliveries()
+
+        assert list(IntegrationDelivery.all_objects.all()) == [recent]
 
 
 @pytest.mark.unit

@@ -235,7 +235,9 @@ from .integration.base import (
     IntegrationCallbackEndpoint,
     IntegrationConnectionEndpoint,
     IntegrationsEndpoint,
+    IntegrationWebhookEndpoint,
 )
+from .integration.state_mapping import IntegrationStateMappingsEndpoint
 
 from .webhook.base import (
     WebhookEndpoint,

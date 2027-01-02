@@ -19,6 +19,7 @@ from celery import shared_task
 # Module imports
 from plane.db.models import (
     EmailNotificationLog,
+    IntegrationDelivery,
     PageVersion,
     APIActivityLog,
     IssueDescriptionVersion,
@@ -158,6 +159,18 @@ def get_webhook_logs_queryset():
     )
 
 
+def get_integration_deliveries_queryset():
+    """Get integration deliveries older than their retention window."""
+    cutoff_time = timezone.now() - timedelta(days=settings.INTEGRATION_DELIVERY_RETENTION_DAYS)
+    logger.info(f"Integration deliveries cutoff time: {cutoff_time}")
+    return (
+        IntegrationDelivery.all_objects.filter(created_at__lte=cutoff_time)
+        .order_by("created_at")
+        .values_list("id", flat=True)
+        .iterator(chunk_size=BATCH_SIZE)
+    )
+
+
 @shared_task
 def delete_api_logs():
     """Delete old API activity logs."""
@@ -205,4 +218,14 @@ def delete_webhook_logs():
         queryset_func=get_webhook_logs_queryset,
         model=WebhookLog,
         task_name="Webhook Log",
+    )
+
+
+@shared_task
+def delete_integration_deliveries():
+    """Delete old integration deliveries."""
+    process_cleanup_task(
+        queryset_func=get_integration_deliveries_queryset,
+        model=IntegrationDelivery,
+        task_name="Integration Delivery",
     )

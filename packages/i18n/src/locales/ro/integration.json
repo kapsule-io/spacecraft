@@ -12,12 +12,31 @@
     "disconnect": "Deconectează",
     "disconnecting": "Se deconectează",
     "disconnect_title": "Deconectați {provider}?",
-    "disconnect_description": "{account} nu va mai fi asociat cu acest spațiu de lucru. Aplicația rămâne instalată pe {provider}, de unde o puteți elimina.",
+    "disconnect_description": "{account} nu va mai fi asociat cu acest spațiu de lucru. Stările alese pentru pull requesturi sunt șterse. Aplicația rămâne instalată pe {provider}, de unde o puteți elimina.",
     "disconnect_error": "Contul nu a putut fi deconectat. Încercați din nou.",
     "back": "Înapoi la integrări",
     "load_error": "Încărcarea a eșuat. Reîmprospătați pagina.",
     "github": {
       "description": "Asociați o organizație GitHub cu acest spațiu de lucru."
+    },
+    "state_mappings": {
+      "title": "Stările pull requesturilor",
+      "description": "Un pull request mută activitățile menționate în titlul sau în ramura sa, de exemplu {example}.",
+      "add": "Adăugați un proiect",
+      "select_project": "Alegeți un proiect",
+      "empty_title": "Niciun proiect deocamdată",
+      "empty_description": "Pull requesturile sunt asociate cu activitățile pe care le menționează, dar stările nu se schimbă.",
+      "no_change": "Nicio schimbare",
+      "events": {
+        "draft": "Ciornă",
+        "opened": "Deschis",
+        "review_requested": "Revizuire solicitată",
+        "merged": "Îmbinat",
+        "closed": "Închis fără îmbinare"
+      },
+      "delete_title": "Nu mai mutați activitățile din {project}?",
+      "delete_description": "Pull requesturile vor fi în continuare asociate cu acestea.",
+      "save_error": "Stările nu au putut fi salvate. Încercați din nou."
     },
     "errors": {
       "access_denied": "Ați refuzat accesul pe {provider}. Nu s-a conectat nimic.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Generați-l în setările aplicației dumneavoastră GitHub App.",
       "callback_url": "URL de callback și URL de configurare",
       "callback_url_hint": "Lipiți această adresă în ambele câmpuri din GitHub App.",
+      "webhook_url": "URL-ul webhookului",
+      "webhook_url_hint": "Activați webhookul din GitHub App și lipiți această adresă în el.",
+      "webhook_secret": "Secretul webhookului",
+      "webhook_secret_hint": "Alegeți o valoare aleatorie lungă și introduceți-o și în GitHub App.",
       "saved": "Integrarea GitHub este configurată. Acum puteți conecta un spațiu de lucru."
     }
   }

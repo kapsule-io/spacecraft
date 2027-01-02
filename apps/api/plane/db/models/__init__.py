@@ -25,6 +25,10 @@ from .integration import (
     GithubRepository,
     GithubRepositorySync,
     Integration,
+    IntegrationDelivery,
+    PullRequestEvent,
+    PullRequestLink,
+    PullRequestStateMapping,
     SlackProjectSync,
     WorkspaceIntegration,
 )

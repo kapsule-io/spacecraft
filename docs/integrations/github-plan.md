@@ -1,6 +1,6 @@
 # Plan : intégration GitHub
 
-État : proposition du 2 janvier 2027. Rien n'est encore développé.
+État au 2 janvier 2027 : la PR 1 (connexion) est fusionnée, la PR 2 (liens et états) est développée. L'essai avec un vrai compte GitHub reste à faire.
 
 ## 1. Résultat attendu
 
@@ -37,14 +37,21 @@ Une ligne par projet et par événement. Un événement sans état choisi ne cha
 
 ### Choix proposés
 
-| Sujet                                   | Choix                                                                 | Pourquoi                                                        |
-| --------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Où chercher l'identifiant               | Titre et branche : lien et état. Description : lien seulement         | Une description cite souvent d'autres éléments sans les traiter |
-| Plusieurs PR pour un élément            | « Fusionnée » ne s'applique que si aucune autre PR liée n'est ouverte | Évite de terminer un élément trop tôt                           |
-| Élément archivé, brouillon ou en triage | Ignoré                                                                | Même règle que l'API publique (`Issue.issue_objects`)           |
-| Élément annulé                          | Lien ajouté, état inchangé                                            | Une PR ne doit pas ressusciter un élément annulé                |
-| Identifiant retiré du titre             | Le lien reste                                                         | Un lien se retire à la main, sans surprise                      |
-| Une installation GitHub                 | Un seul espace de travail                                             | Évite qu'une PR modifie deux espaces                            |
+| Sujet                                   | Choix                                                                    | Pourquoi                                                        |
+| --------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| Où chercher l'identifiant               | Titre et branche : lien et état. Description : lien seulement            | Une description cite souvent d'autres éléments sans les traiter |
+| Plusieurs PR pour un élément            | « Fusionnée » ne s'applique que si aucune autre PR liée n'est ouverte    | Évite de terminer un élément trop tôt                           |
+| Élément archivé, brouillon ou en triage | Ignoré                                                                   | Même règle que l'API publique (`Issue.issue_objects`)           |
+| Élément annulé                          | Lien ajouté, état inchangé                                               | Une PR ne doit pas ressusciter un élément annulé                |
+| Identifiant retiré du titre             | Le lien reste                                                            | Un lien se retire à la main, sans surprise                      |
+| Une installation GitHub                 | Un seul espace de travail                                                | Évite qu'une PR modifie deux espaces                            |
+| PR venant d'un fork                     | Ignorée, sauf si GitHub indique un propriétaire, membre ou collaborateur | Le dépôt est public : n'importe qui peut y ouvrir une PR        |
+| Lien retiré à la main                   | La PR ne touche plus cet élément, et ne compte plus comme ouverte        | La décision prise à la main est respectée                       |
+| PR citée seulement dans la description  | Ne retient pas « Fusionnée »                                             | Elle ne change pas l'état, donc elle ne doit pas le bloquer     |
+
+Limite connue : si une PR est fusionnée pendant qu'une autre, liée au même élément, est encore ouverte, l'élément attend. Fermer ensuite la seconde sans la fusionner ne le passe pas à « Fusionnée ».
+
+GitHub présente un membre **privé** de l'organisation comme un simple contributeur. Sa PR venant d'un fork est donc ignorée. Une branche du dépôt lui-même n'a pas cette limite.
 
 ## 3. Ce qu'on réutilise
 
@@ -78,18 +85,21 @@ GitHub ──> POST /api/integrations/github/webhook/
 
 Nouveau paquet `apps/api/plane/integrations/`. Les modèles restent dans `plane/db/models/integration/`.
 
-| Fichier                            | Seule responsabilité                                                                                                                |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `provider.py`                      | Contrat commun : configuration, départ et retour de connexion. La signature et le traitement des événements s'ajoutent avec la PR 2 |
-| `registry.py`                      | Associe `"github"` à son connecteur                                                                                                 |
-| `github/provider.py`               | Applique le contrat pour GitHub                                                                                                     |
-| `github/client.py`                 | Appels à l'API GitHub (autorisation, installations)                                                                                 |
-| `services/connections.py`          | Relie un compte à un espace et crée le compte « GitHub »                                                                            |
-| `services/pending_connection.py`   | Garde en session la connexion en cours, avec son `state` à usage unique                                                             |
-| `github/events.py` (PR 2)          | Traduit la requête GitHub en événement interne                                                                                      |
-| `services/references.py` (PR 2)    | Trouve les éléments cités dans un texte                                                                                             |
-| `services/pull_requests.py` (PR 2) | Applique les règles de la section 2                                                                                                 |
-| `services/work_items.py` (PR 2)    | Change un état ou ajoute un lien, avec l'activité                                                                                   |
+| Fichier                          | Seule responsabilité                                                                                            |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `provider.py`                    | Contrat commun : configuration, départ et retour de connexion. Aussi la lecture et la traduction des événements |
+| `registry.py`                    | Associe `"github"` à son connecteur                                                                             |
+| `github/provider.py`             | Applique le contrat pour GitHub                                                                                 |
+| `github/client.py`               | Appels à l'API GitHub (autorisation, installations)                                                             |
+| `services/connections.py`        | Relie un compte à un espace et crée le compte « GitHub »                                                        |
+| `services/pending_connection.py` | Garde en session la connexion en cours, avec son `state` à usage unique                                         |
+| `events.py`                      | Événements internes, communs à tous les services                                                                |
+| `github/events.py`               | Traduit la requête GitHub en événement interne                                                                  |
+| `services/references.py`         | Trouve les éléments cités dans un texte                                                                         |
+| `services/pull_requests.py`      | Applique les règles de la section 2                                                                             |
+| `services/work_items.py`         | Change un état ou ajoute un lien, avec l'activité                                                               |
+| `services/state_mappings.py`     | Lit et enregistre les correspondances d'un projet                                                               |
+| `services/deliveries.py`         | Enregistre les livraisons et écarte les doublons                                                                |
 
 GitLab ajoutera un dossier et une ligne au registre : les services, les routes et l'écran de liste ne changent pas.
 
@@ -114,7 +124,9 @@ Une migration, produite par `makemigrations`, avec son lockfile.
 | `PullRequestLink`         | connexion, dépôt, numéro, élément, `IssueLink`, statut, date GitHub | connexion + dépôt + numéro + élément |
 | `IntegrationDelivery`     | service, numéro de livraison, événement, résultat, erreur           | service + numéro de livraison        |
 
-`IntegrationDelivery` ne garde pas le contenu des requêtes. Il est purgé par une tâche, comme les journaux de webhooks.
+`IntegrationDelivery` ne garde pas le contenu des requêtes : en cas d'échec, seul le type de l'erreur est noté. Il est purgé chaque nuit après 14 jours (`INTEGRATION_DELIVERY_RETENTION_DAYS`). Cette durée doit rester supérieure à 3 jours, le délai pendant lequel GitHub permet de renvoyer un événement.
+
+Déconnecter supprime les correspondances. Les liens déjà ajoutés aux éléments restent.
 
 Les tables `Github*Sync` restent en place pour la synchronisation des issues. `SlackProjectSync` n'est pas touchée.
 
@@ -122,7 +134,7 @@ Les tables `Github*Sync` restent en place pour la synchronisation des issues. `S
 
 - **Signature** : `X-Hub-Signature-256` vérifiée sur le corps brut, avant toute lecture, par comparaison à temps constant. Sans secret configuré, tout est refusé.
 - **Rejeu** : `X-GitHub-Delivery` enregistré. Une livraison réussie n'est jamais rejouée ; une livraison en échec peut l'être.
-- **Ordre** : un événement plus ancien que le dernier traité (`updated_at` de la PR) est ignoré.
+- **Ordre** : un événement plus ancien que le dernier traité (`updated_at` de la PR) est ignoré. À la même seconde, l'ordre est brouillon, ouverte, relecture demandée, puis fusionnée ou fermée. `edited` et `synchronize` ne font pas avancer cette date.
 - **Connexion** : GitHub prévient que l'`installation_id` reçu au retour peut être falsifié. Le parcours est donc :
   1. autorisation OAuth, avec PKCE et un `state` à usage unique, lié à la session et à l'espace ;
   2. lecture de `GET /user/installations` : s'il n'y a qu'une installation, elle est reliée tout de suite ;
@@ -132,20 +144,21 @@ Les tables `Github*Sync` restent en place pour la synchronisation des issues. `S
 - **Pas de clé privée** : lire les installations et recevoir les événements n'en demande pas. Elle viendra avec la synchronisation des issues, qui écrira sur GitHub.
 - **Limite connue** : cette vérification prouve l'accès à l'installation, pas le rôle d'administrateur GitHub. C'est acceptable si l'app est limitée à `kapsule-io` et l'action réservée aux administrateurs de l'espace.
 - **Cloisonnement** : projets, états et éléments sont toujours cherchés dans l'espace lié à l'installation. Un état doit appartenir au projet choisi.
-- **Droits** : connexion, correspondance et déconnexion réservées aux administrateurs de l'espace.
+- **Droits** : connexion, correspondance et déconnexion réservées aux administrateurs de l'espace. Un administrateur ne voit et ne règle que les projets dont il est membre, pour que les projets secrets le restent.
 - **Secrets** : `decrypt_data` renvoie une chaîne vide en cas d'échec. Une clé vide doit donner une erreur claire, pas une signature calculée avec un secret vide.
 - **Limite de débit** : la limite par défaut des requêtes anonymes (30 par minute) bloquerait GitHub. La route a sa propre limite.
 
 ## 7. Routes et écrans
 
-| Route                                                                        | Usage                             |
-| ---------------------------------------------------------------------------- | --------------------------------- |
-| `GET /api/workspaces/<slug>/integrations/`                                   | Services disponibles et connectés |
-| `POST /api/workspaces/<slug>/integrations/<provider>/`                       | Donne l'adresse GitHub où aller   |
-| `DELETE /api/workspaces/<slug>/integrations/<provider>/`                     | Déconnecte                        |
-| `GET`, `POST`, `PATCH`, `DELETE .../integrations/<provider>/state-mappings/` | Correspondances                   |
-| `GET /api/integrations/<provider>/callback/`                                 | Tous les retours de GitHub        |
-| `POST /api/integrations/<provider>/webhook/`                                 | Événements                        |
+| Route                                                                    | Usage                                                    |
+| ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `GET /api/workspaces/<slug>/integrations/`                               | Services disponibles et connectés                        |
+| `POST /api/workspaces/<slug>/integrations/<provider>/`                   | Donne l'adresse GitHub où aller                          |
+| `DELETE /api/workspaces/<slug>/integrations/<provider>/`                 | Déconnecte                                               |
+| `GET .../integrations/<provider>/state-mappings/`                        | Correspondances, par projet                              |
+| `PUT`, `DELETE .../integrations/<provider>/state-mappings/<project_id>/` | Remplace ou supprime toute la correspondance d'un projet |
+| `GET /api/integrations/<provider>/callback/`                             | Tous les retours de GitHub                               |
+| `POST /api/integrations/<provider>/webhook/`                             | Événements                                               |
 
 Le proxy envoie déjà `/api/*` à l'API : aucun changement.
 
@@ -156,7 +169,7 @@ Le proxy envoie déjà `/api/*` à l'API : aucun changement.
 - Déconnecter oublie le compte dans Spacecraft. L'app reste installée sur GitHub : la fenêtre le dit, et c'est là-bas qu'on la retire.
 - Si la GitHub App n'est pas configurée, la carte l'indique au lieu de proposer un bouton qui échoue.
 
-**Administration** : formulaire des identifiants de la GitHub App. Nom, identifiant client et secret client (chiffré) ; le secret de webhook s'ajoute avec la PR 2. `GITHUB_APP_NAME`, déjà lu par `license/api/views/instance.py` mais déclaré nulle part, est enfin défini.
+**Administration** : formulaire des identifiants de la GitHub App. Nom, identifiant client, secret client et secret de webhook (chiffrés). Les quatre sont nécessaires pour que l'intégration soit considérée comme configurée. `GITHUB_APP_NAME`, déjà lu par `license/api/views/instance.py` mais déclaré nulle part, est enfin défini.
 
 Textes traduits dans les 23 langues, dans le fichier `integration.json` existant.
 
@@ -181,7 +194,7 @@ Réception des événements, recherche des identifiants, liens, correspondances,
 - Identifiant d'un autre espace, projet sans correspondance, état supprimé.
 - Identifiants en minuscules dans une branche, et identifiants de projet non latins : les caractères autorisés sont larges, donc la recherche part des projets de l'espace et non d'un motif `A-Z`.
 - Droits : membre et invité refusés.
-- Une commande locale rejoue des événements signés, sans dépendre de GitHub.
+- `python manage.py send_github_event <espace> <action> --title "ALP-12 …"` envoie un événement signé à l'API locale, sans dépendre de GitHub.
 
 ## 9. Ensuite
 
@@ -192,14 +205,14 @@ Réception des événements, recherche des identifiants, liens, correspondances,
 
 À faire par un propriétaire de l'organisation `kapsule-io`, avant la fin de la PR 1.
 
-| Réglage de la GitHub App                           | Valeur                                                                      |
-| -------------------------------------------------- | --------------------------------------------------------------------------- |
-| Installation                                       | « Only on this account »                                                    |
-| Droit                                              | Pull requests : lecture (Metadata est inclus)                               |
-| Événement (PR 2)                                   | Pull request                                                                |
-| Callback URL et Setup URL                          | `<adresse>/api/integrations/github/callback/`, la même dans les deux champs |
-| Webhook                                            | À activer avec la PR 2 : `<adresse>/api/integrations/github/webhook/`       |
-| « Request user authorization during installation » | Décoché, sinon la Setup URL est désactivée                                  |
+| Réglage de la GitHub App                           | Valeur                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Installation                                       | « Only on this account »                                                                   |
+| Droit                                              | Pull requests : lecture (Metadata est inclus)                                              |
+| Événement                                          | Pull request                                                                               |
+| Callback URL et Setup URL                          | `<adresse>/api/integrations/github/callback/`, la même dans les deux champs                |
+| Webhook                                            | À activer : `<adresse>/api/integrations/github/webhook/`, avec un secret long et aléatoire |
+| « Request user authorization during installation » | Décoché, sinon la Setup URL est désactivée                                                 |
 
 Les identifiants se saisissent dans l'administration de Spacecraft. Ils ne doivent jamais aller dans le dépôt, qui est public.
 

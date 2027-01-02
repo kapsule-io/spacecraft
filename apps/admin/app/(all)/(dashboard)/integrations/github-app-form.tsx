@@ -35,6 +35,7 @@ export function GithubAppConfigForm(props: Props) {
       GITHUB_APP_NAME: config["GITHUB_APP_NAME"],
       GITHUB_APP_CLIENT_ID: config["GITHUB_APP_CLIENT_ID"],
       GITHUB_APP_CLIENT_SECRET: config["GITHUB_APP_CLIENT_SECRET"],
+      GITHUB_APP_WEBHOOK_SECRET: config["GITHUB_APP_WEBHOOK_SECRET"],
     },
     t("integrations.admin.saved")
   );
@@ -74,6 +75,15 @@ export function GithubAppConfigForm(props: Props) {
           error: Boolean(errors.GITHUB_APP_CLIENT_SECRET),
           required: true,
         },
+        {
+          key: "GITHUB_APP_WEBHOOK_SECRET",
+          type: "password",
+          label: t("integrations.admin.webhook_secret"),
+          description: t("integrations.admin.webhook_secret_hint"),
+          placeholder: "3f9a1c0e7b52d8466a0c",
+          error: Boolean(errors.GITHUB_APP_WEBHOOK_SECRET),
+          required: true,
+        },
       ]}
       onSave={onSave}
       serviceDetails={[
@@ -82,6 +92,12 @@ export function GithubAppConfigForm(props: Props) {
           label: t("integrations.admin.callback_url"),
           url: `${originURL}/api/integrations/github/callback/`,
           description: t("integrations.admin.callback_url_hint"),
+        },
+        {
+          key: "webhook_url",
+          label: t("integrations.admin.webhook_url"),
+          url: `${originURL}/api/integrations/github/webhook/`,
+          description: t("integrations.admin.webhook_url_hint"),
         },
       ]}
       backHref={null}

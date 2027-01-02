@@ -12,12 +12,31 @@
     "disconnect": "Disconnect",
     "disconnecting": "Disconnecting",
     "disconnect_title": "Disconnect {provider}?",
-    "disconnect_description": "{account} will no longer be linked to this workspace. The app stays installed on {provider}, where you can remove it.",
+    "disconnect_description": "{account} will no longer be linked to this workspace. The states chosen for pull requests are deleted. The app stays installed on {provider}, where you can remove it.",
     "disconnect_error": "The account could not be disconnected. Please try again.",
     "back": "Back to integrations",
     "load_error": "This could not be loaded. Please refresh the page.",
     "github": {
       "description": "Link a GitHub organization to this workspace."
+    },
+    "state_mappings": {
+      "title": "Pull request states",
+      "description": "A pull request moves the work items named in its title or branch, such as {example}.",
+      "add": "Add a project",
+      "select_project": "Choose a project",
+      "empty_title": "No project yet",
+      "empty_description": "Pull requests are linked to the work items they name, but the states do not change.",
+      "no_change": "No change",
+      "events": {
+        "draft": "Draft",
+        "opened": "Opened",
+        "review_requested": "Review requested",
+        "merged": "Merged",
+        "closed": "Closed without merging"
+      },
+      "delete_title": "Stop moving the work items of {project}?",
+      "delete_description": "Pull requests will still be linked to them.",
+      "save_error": "The states could not be saved. Please try again."
     },
     "errors": {
       "access_denied": "You declined the access on {provider}. Nothing was connected.",
@@ -40,6 +59,10 @@
       "client_secret_hint": "Generate it in the settings of your GitHub App.",
       "callback_url": "Callback URL and setup URL",
       "callback_url_hint": "Paste this address into both fields of your GitHub App.",
+      "webhook_url": "Webhook URL",
+      "webhook_url_hint": "Activate the webhook of your GitHub App and paste this address into it.",
+      "webhook_secret": "Webhook secret",
+      "webhook_secret_hint": "Choose a long random value and enter it in your GitHub App as well.",
       "saved": "The GitHub integration is configured. You can now connect a workspace."
     }
   }
